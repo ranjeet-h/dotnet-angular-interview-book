@@ -350,16 +350,16 @@
 
 # Part 13. Security
 
-- [OWASP top 10 with .NET and Angular fixes]()
-- [Authentication vs authorization]()
-- [JWT in depth]()
-- [OAuth 2.0 and OpenID Connect flows]()
-- [Password hashing and Identity]()
-- [Secrets management]()
-- [XSS, CSRF and CORS across the stack]()
-- [SQL injection]()
-- [HTTPS, TLS, HSTS and security headers]()
-- [Protecting personal data]()
+- [OWASP top 10 with .NET and Angular fixes](13-security/owasp-top-10-with-dotnet-and-angular-fixes.md)
+- [Authentication vs authorization](13-security/authentication-vs-authorization.md)
+- [JWT in depth](13-security/jwt-in-depth.md)
+- [OAuth 2.0 and OpenID Connect flows](13-security/oauth-2-0-and-openid-connect-flows.md)
+- [Password hashing and Identity](13-security/password-hashing-and-identity.md)
+- [Secrets management](13-security/secrets-management.md)
+- [XSS, CSRF and CORS across the stack](13-security/xss-csrf-and-cors-across-the-stack.md)
+- [SQL injection](13-security/sql-injection.md)
+- [HTTPS, TLS, HSTS and security headers](13-security/https-tls-hsts-and-security-headers.md)
+- [Protecting personal data](13-security/protecting-personal-data.md)
 
 # Part 14. Performance and production troubleshooting
 

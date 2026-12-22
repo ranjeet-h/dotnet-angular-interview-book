@@ -134,15 +134,15 @@ ng lint                             # runs the rules
 steps:
 - checkout: self
   fetchDepth: 0                       # full history, so Sonar can find the new code
-- task: SonarQubePrepare@7
+- task: SonarQubePrepare@9
   inputs:
     SonarQube: 'sonar-connection'     # the service connection name
     scannerMode: 'dotnet'
     projectKey: 'orders-api'
 - script: dotnet build -c Release
 - script: dotnet test -c Release --no-build --collect "Code Coverage"
-- task: SonarQubeAnalyze@7
-- task: SonarQubePublish@7
+- task: SonarQubeAnalyze@9
+- task: SonarQubePublish@9
 ```
 
 Coverage needs a report in a format that Sonar can read. Check the Sonar docs for your coverage tool.

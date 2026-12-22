@@ -350,7 +350,5 @@ For deployment, all three run on Azure App Service. An Azure DevOps pipeline bui
 - .NET 8+: Blazor render modes are static SSR, Interactive Server, Interactive WebAssembly and Interactive Auto.
 - Blazor Server keeps state on the server over a SignalR circuit. WebAssembly runs .NET in the browser.
 - WebForms is not in modern .NET. Moving to Blazor or Razor Pages means rewriting the UI layer.
-</content>
-</invoke>
 <invoke name="Bash">
 <parameter name="command">cd /mnt/project-files/dotnet-angular-interview-book; python3 tools/check/check_pages.py src/05-aspnet-core/razor-pages-mvc-views-and-blazor.md

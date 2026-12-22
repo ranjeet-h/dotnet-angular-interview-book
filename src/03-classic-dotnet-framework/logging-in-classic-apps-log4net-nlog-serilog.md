@@ -117,7 +117,7 @@ protected void Application_Error()
 | .NET Framework 2.0 to 4.x | No standard logging abstraction. Teams pick log4net, NLog, Enterprise Library or ELMAH. `System.Diagnostics.Trace` is built in but basic. | "Our 4.6.1 app used log4net with a rolling file appender and ELMAH for unhandled errors." |
 | .NET Framework 4.6.1 and later | Can use `netstandard2.0` packages, like Serilog and `Microsoft.Extensions.Logging`. 4.7.2 and later is smoother for these packages. | "We added Serilog for structured logs without moving off .NET Framework." |
 | .NET Framework with Azure | Application Insights SDK for ASP.NET (`Microsoft.ApplicationInsights.Web`) collects requests, dependencies and exceptions. | "We sent errors to Application Insights and set alerts there." |
-| ASP.NET Core 1.0 to .NET 10 and later | `ILogger<T>` is built in. log4net, NLog and Serilog plug in as providers. OpenTelemetry is the modern standard for logs, traces and metrics. | "In Core we inject ILogger<T> and plug Serilog in, so code does not depend on the library." |
+| ASP.NET Core 1.0 to .NET 10 and later | `ILogger<T>` is built in. log4net, NLog and Serilog plug in as providers. OpenTelemetry is the modern standard for logs, traces and metrics. | "In Core we inject `ILogger<T>` and plug Serilog in, so code does not depend on the library." |
 
 ## Interview questions
 

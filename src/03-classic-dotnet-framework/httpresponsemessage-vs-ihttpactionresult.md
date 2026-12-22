@@ -143,7 +143,7 @@ public void Get_returns_NotFound_for_missing_order()
 | ASP.NET Web API 1 (2012) | Return `HttpResponseMessage`, a plain type, or `void`. Build responses with `Request.CreateResponse`. Throw `HttpResponseException` for errors. | "In Web API 1 we built HttpResponseMessage by hand." |
 | ASP.NET Web API 2 (2013) and 2.x | Adds **`IHttpActionResult`** and helpers like `Ok`, `NotFound`, `CreatedAtRoute`, `BadRequest`. `HttpResponseMessage` still works. | "In Web API 2 we returned IHttpActionResult. It is shorter and easy to unit test." |
 | ASP.NET MVC 5 (not Web API) | Uses its own `ActionResult` types, like `ViewResult`, `JsonResult` and `HttpStatusCodeResult`. | "MVC 5 has ActionResult; Web API 2 has IHttpActionResult. They are different types." |
-| ASP.NET Core 1.0 to 10 and later | `IActionResult` with helpers like `Ok()` and `NotFound()`. Core 2.1 adds **`ActionResult<T>`**, which gives a typed return and helpers together. Minimal APIs use `Results` and, since .NET 7, `TypedResults`. Returning `HttpResponseMessage` is not supported the same way: Core serializes it like a normal object. | "In Core, IHttpActionResult became IActionResult, and we use ActionResult<T> so Swagger knows the type." |
+| ASP.NET Core 1.0 to 10 and later | `IActionResult` with helpers like `Ok()` and `NotFound()`. Core 2.1 adds **`ActionResult<T>`**, which gives a typed return and helpers together. Minimal APIs use `Results` and, since .NET 7, `TypedResults`. Returning `HttpResponseMessage` is not supported the same way: Core serializes it like a normal object. | "In Core, IHttpActionResult became IActionResult, and we use `ActionResult<T>` so Swagger knows the type." |
 
 ## Interview questions
 

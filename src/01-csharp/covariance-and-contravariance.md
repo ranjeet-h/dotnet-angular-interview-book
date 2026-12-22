@@ -308,7 +308,7 @@ This needs runtime support, so it works on .NET 5 and later. It does not work on
 **Follow-ups:**
 - Does this work for interface methods? (no, only for class overrides)
 
-**Avoid saying:** "C# 9 made List<T> covariant." Nothing changed for generic classes.
+**Avoid saying:** "C# 9 made `List<T>` covariant." Nothing changed for generic classes.
 
 ## Mistakes in real projects
 

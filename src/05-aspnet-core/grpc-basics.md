@@ -353,7 +353,5 @@ One HTTP/2 connection has a limit on how many calls run at once, often 100 strea
 - Four call types: unary, server streaming, client streaming, bidirectional.
 - Always set a deadline. Errors are `RpcException` with a gRPC status code.
 - Browsers need gRPC-Web or JSON transcoding. Use gRPC inside, REST outside.
-</content>
-</invoke>
 <invoke name="Bash">
 <parameter name="command">cd /mnt/project-files/dotnet-angular-interview-book; python3 tools/check/check_pages.py src/05-aspnet-core/grpc-basics.md

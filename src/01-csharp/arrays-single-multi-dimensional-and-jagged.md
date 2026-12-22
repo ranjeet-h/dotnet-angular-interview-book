@@ -150,7 +150,7 @@ There is also LINQ's `Count()` method. On an array it works, but `Length` is dir
 
 **Avoid saying:** "`Length` of a 2D array is the number of rows." It is the total of all cells.
 
-### Q3. What is the difference between an array, an ArrayList and a List<T>?
+### Q3. What is the difference between an array, an ArrayList and a `List<T>`?
 
 **Say this first:** An array has a fixed size and one item type. `List<T>` is also typed, but it grows when you add items. `ArrayList` grows too, but it stores `object`, so value types get boxed and you need casts. In new code I use arrays or `List<T>`, never `ArrayList`.
 

@@ -162,7 +162,7 @@ LINQ methods like `Where` use `Func<T, bool>`. Older `List<T>` methods like `Fin
 - How many parameters can `Func` take? (up to 16 inputs)
 - Why would you declare your own delegate type today? (for a clear name, or for `ref` and `out` parameters)
 
-**Avoid saying:** "Predicate is the same type as Func<T, bool>." Same shape, different types.
+**Avoid saying:** "Predicate is the same type as `Func<T, bool>`." Same shape, different types.
 
 ### Q3. What is a multicast delegate?
 

@@ -324,7 +324,5 @@ In T-SQL, `OFFSET FETCH` is part of the `ORDER BY` clause, so you cannot write i
 - Offset paging is easy but slow on deep pages. Keyset paging is fast but has no page jumps.
 - Always sort by a unique order before you page, and clamp the page size.
 - Build filters on `IQueryable` so SQL Server filters, not C#.
-</content>
-</invoke>
 <invoke name="Bash">
 <parameter name="command">cd /mnt/project-files/dotnet-angular-interview-book; python3 tools/check/check_pages.py src/05-aspnet-core/api-versioning-pagination-and-filtering.md

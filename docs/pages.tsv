@@ -5,410 +5,410 @@ part	group	order	title	path	status
 0		4	How to answer a question	00-start-here/how-to-answer.md	written
 0		5	Glossary	00-start-here/glossary.md	written
 0		6	Interview log	00-start-here/interview-log.md	written
-1		7	Types and variables	01-csharp/types-and-variables.md	todo
-1		8	Value types vs reference types, boxing and unboxing	01-csharp/value-types-vs-reference-types-boxing-and-unboxing.md	todo
-1		9	Operators and null operators (?., ??, ??=)	01-csharp/operators-and-null-operators.md	todo
-1		10	Loops, break and continue	01-csharp/loops-break-and-continue.md	todo
-1		11	Arrays: single, multi-dimensional and jagged	01-csharp/arrays-single-multi-dimensional-and-jagged.md	todo
-1		12	Enums	01-csharp/enums.md	todo
-1		13	string vs StringBuilder, and immutability	01-csharp/string-vs-stringbuilder-and-immutability.md	todo
-1		14	String formatting, interpolation and parsing dates	01-csharp/string-formatting-interpolation-and-parsing-dates.md	todo
-1		15	Classes, objects, structs and records	01-csharp/classes-objects-structs-and-records.md	todo
-1		16	Encapsulation and properties (get, set, init, required)	01-csharp/encapsulation-and-properties-get-set-init-required.md	todo
-1		17	Abstraction	01-csharp/abstraction.md	todo
-1		18	Inheritance, its types, sealed classes and base calls	01-csharp/inheritance-its-types-sealed-classes-and-base-calls.md	todo
-1		19	Polymorphism: overloading, overriding, hiding, early and late binding	01-csharp/polymorphism-overloading-overriding-hiding-early-and-late-binding.md	todo
-1		20	Abstract class vs interface	01-csharp/abstract-class-vs-interface.md	todo
-1		21	Constructors and destructors	01-csharp/constructors-and-destructors.md	todo
-1		22	Access modifiers	01-csharp/access-modifiers.md	todo
-1		23	Static, partial, nested and anonymous types	01-csharp/static-partial-nested-and-anonymous-types.md	todo
-1		24	Extension methods	01-csharp/extension-methods.md	todo
-1		25	Indexers	01-csharp/indexers.md	todo
-1		26	Operator overloading	01-csharp/operator-overloading.md	todo
-1		27	const vs readonly vs static readonly	01-csharp/const-vs-readonly-vs-static-readonly.md	todo
-1		28	ref, out, in, params, optional and named arguments	01-csharp/ref-out-in-params-optional-and-named-arguments.md	todo
-1		29	Nullable value types and nullable reference types	01-csharp/nullable-value-types-and-nullable-reference-types.md	todo
-1		30	var vs dynamic vs object; is, as, casting and pattern matching	01-csharp/var-vs-dynamic-vs-object-is-as-casting-and-pattern-matching.md	todo
-1		31	Tuples and deconstruction	01-csharp/tuples-and-deconstruction.md	todo
-1		32	Exceptions: try, catch, finally, throw vs throw ex	01-csharp/exceptions-try-catch-finally-throw-vs-throw-ex.md	todo
-1		33	Custom exceptions and best practices	01-csharp/custom-exceptions-and-best-practices.md	todo
-1		34	Collections: List, Dictionary, HashSet	01-csharp/collections-list-dictionary-hashset.md	todo
-1		35	Collections: Stack, Queue, LinkedList, sorted and legacy collections	01-csharp/collections-stack-queue-linkedlist-sorted-and-legacy-collections.md	todo
-1		36	Concurrent and immutable collections	01-csharp/concurrent-and-immutable-collections.md	todo
-1		37	Generics and constraints	01-csharp/generics-and-constraints.md	todo
-1		38	Covariance and contravariance	01-csharp/covariance-and-contravariance.md	todo
-1		39	Delegates, Func, Action, Predicate and lambdas	01-csharp/delegates-func-action-predicate-and-lambdas.md	todo
-1		40	Events	01-csharp/events.md	todo
-1		41	IEnumerable vs IEnumerator vs IQueryable, and yield return	01-csharp/ienumerable-vs-ienumerator-vs-iqueryable-and-yield-return.md	todo
-1		42	LINQ: deferred execution and common operators	01-csharp/linq-deferred-execution-and-common-operators.md	todo
-1		43	LINQ coding questions	01-csharp/linq-coding-questions.md	todo
-1		44	async and await, Task, ValueTask, Task vs Thread	01-csharp/async-and-await-task-valuetask-task-vs-thread.md	todo
-1		45	Async pitfalls: deadlocks, async void, ConfigureAwait, cancellation	01-csharp/async-pitfalls-deadlocks-async-void-configureawait-cancellation.md	todo
-1		46	Threads, ThreadPool, lock, race conditions and deadlocks	01-csharp/threads-threadpool-lock-race-conditions-and-deadlocks.md	todo
-1		47	Parallel class and PLINQ	01-csharp/parallel-class-and-plinq.md	todo
-1		48	IDisposable, using, Dispose vs Finalize	01-csharp/idisposable-using-dispose-vs-finalize.md	todo
-1		49	Reflection and attributes	01-csharp/reflection-and-attributes.md	todo
-1		50	Serialization: System.Text.Json, Newtonsoft.Json, XML	01-csharp/serialization-system-text-json-newtonsoft-json-xml.md	todo
-1		51	Regular expressions	01-csharp/regular-expressions.md	todo
-1		52	Span and Memory in plain words	01-csharp/span-and-memory-in-plain-words.md	todo
-1		53	Modern C# in one place	01-csharp/modern-csharp-in-one-place.md	todo
-1		54	C# output questions 1: classes and virtual methods	01-csharp/csharp-output-questions-1-classes-and-virtual-methods.md	todo
-1		55	C# output questions 2: value types, strings and equality	01-csharp/csharp-output-questions-2-value-types-strings-and-equality.md	todo
-1		56	C# output questions 3: async, exceptions and LINQ	01-csharp/csharp-output-questions-3-async-exceptions-and-linq.md	todo
-2		57	The .NET family	02-dotnet-runtime/the-dotnet-family.md	todo
-2		58	CLR, CTS, CLS, IL, JIT and AOT	02-dotnet-runtime/clr-cts-cls-il-jit-and-aot.md	todo
-2		59	Managed vs unmanaged code, P/Invoke	02-dotnet-runtime/managed-vs-unmanaged-code-p-invoke.md	todo
-2		60	Garbage collection	02-dotnet-runtime/garbage-collection.md	todo
-2		61	Memory leaks in .NET and how to find them	02-dotnet-runtime/memory-leaks-in-dotnet-and-how-to-find-them.md	todo
-2		62	Assemblies, manifest, strong names, GAC and versioning	02-dotnet-runtime/assemblies-manifest-strong-names-gac-and-versioning.md	todo
-2		63	NuGet, .csproj styles and MSBuild	02-dotnet-runtime/nuget-csproj-styles-and-msbuild.md	todo
-2		64	App domains vs AssemblyLoadContext	02-dotnet-runtime/app-domains-vs-assemblyloadcontext.md	todo
-2		65	Support lifecycle: LTS, STS and end-of-support dates	02-dotnet-runtime/support-lifecycle-lts-sts-and-end-of-support-dates.md	todo
-3	ASP.NET MVC 5	66	MVC 5 request lifecycle	03-classic-dotnet-framework/mvc5-request-lifecycle.md	todo
-3	ASP.NET MVC 5	67	Routing in MVC 5	03-classic-dotnet-framework/routing-in-mvc-5.md	todo
-3	ASP.NET MVC 5	68	Controllers, action results, NonAction and child actions	03-classic-dotnet-framework/controllers-action-results-nonaction-and-child-actions.md	todo
-3	ASP.NET MVC 5	69	Razor syntax and HTML helpers	03-classic-dotnet-framework/razor-syntax-and-html-helpers.md	todo
-3	ASP.NET MVC 5	70	Layouts, sections, partial views and _ViewStart	03-classic-dotnet-framework/layouts-sections-partial-views-and-viewstart.md	todo
-3	ASP.NET MVC 5	71	ViewData, ViewBag, TempData and view models	03-classic-dotnet-framework/viewdata-viewbag-tempdata-and-view-models.md	todo
-3	ASP.NET MVC 5	72	Model binding and validation in MVC 5	03-classic-dotnet-framework/model-binding-and-validation-in-mvc-5.md	todo
-3	ASP.NET MVC 5	73	Filters in MVC 5	03-classic-dotnet-framework/filters-in-mvc-5.md	todo
-3	ASP.NET MVC 5	74	Areas	03-classic-dotnet-framework/areas.md	todo
-3	ASP.NET MVC 5	75	Bundling and minification	03-classic-dotnet-framework/bundling-and-minification.md	todo
-3	ASP.NET MVC 5	76	Authentication and authorization in MVC 5	03-classic-dotnet-framework/authentication-and-authorization-in-mvc-5.md	todo
-3	ASP.NET MVC 5	77	Error handling and custom error pages	03-classic-dotnet-framework/error-handling-and-custom-error-pages.md	todo
-3	ASP.NET MVC 5	78	Output caching	03-classic-dotnet-framework/output-caching.md	todo
-3	ASP.NET MVC 5	79	Dependency injection in MVC 5: Unity, Autofac, Ninject	03-classic-dotnet-framework/dependency-injection-in-mvc-5-unity-autofac-ninject.md	todo
-3	ASP.NET MVC 5	80	Global.asax and application events	03-classic-dotnet-framework/global-asax-and-application-events.md	todo
-3	ASP.NET Web API 2	81	Web API vs MVC controller, routing and HTTP verbs	03-classic-dotnet-framework/web-api-vs-mvc-controller-routing-and-http-verbs.md	todo
-3	ASP.NET Web API 2	82	HttpResponseMessage vs IHttpActionResult	03-classic-dotnet-framework/httpresponsemessage-vs-ihttpactionresult.md	todo
-3	ASP.NET Web API 2	83	Content negotiation and media type formatters	03-classic-dotnet-framework/content-negotiation-and-media-type-formatters.md	todo
-3	ASP.NET Web API 2	84	Exception filters and global error handling	03-classic-dotnet-framework/exception-filters-and-global-error-handling.md	todo
-3	ASP.NET Web API 2	85	Authentication in Web API 2	03-classic-dotnet-framework/authentication-in-web-api-2.md	todo
-3	ASP.NET Web API 2	86	HttpClient and CORS in Web API 2	03-classic-dotnet-framework/httpclient-and-cors-in-web-api-2.md	todo
-3	ASP.NET WebForms	87	Page lifecycle and events	03-classic-dotnet-framework/page-lifecycle-and-events.md	todo
-3	ASP.NET WebForms	88	ViewState, postback, server controls and validators	03-classic-dotnet-framework/viewstate-postback-server-controls-and-validators.md	todo
-3	ASP.NET WebForms	89	State management in WebForms	03-classic-dotnet-framework/state-management-in-webforms.md	todo
-3	ASP.NET WebForms	90	Server.Transfer vs Response.Redirect, cross-page posting	03-classic-dotnet-framework/server-transfer-vs-response-redirect-cross-page-posting.md	todo
-3	ASP.NET WebForms	91	Master pages, user controls and themes	03-classic-dotnet-framework/master-pages-user-controls-and-themes.md	todo
-3	WCF and web services	92	SOAP, WSDL, UDDI and ASMX web services	03-classic-dotnet-framework/soap-wsdl-uddi-and-asmx-web-services.md	todo
-3	WCF and web services	93	WCF basics: address, binding, contract	03-classic-dotnet-framework/wcf-basics-address-binding-contract.md	todo
-3	WCF and web services	94	WCF contracts, instance modes, concurrency and transactions	03-classic-dotnet-framework/wcf-contracts-instance-modes-concurrency-and-transactions.md	todo
-3	WCF and web services	95	WCF vs Web API vs gRPC	03-classic-dotnet-framework/wcf-vs-web-api-vs-grpc.md	todo
-3	Configuration and hosting	96	web.config, machine.config and config transforms	03-classic-dotnet-framework/web-config-machine-config-and-config-transforms.md	todo
-3	Configuration and hosting	97	IIS: app pools, pipelines, modules and handlers	03-classic-dotnet-framework/iis-app-pools-pipelines-modules-and-handlers.md	todo
-3	Configuration and hosting	98	Deploying to IIS	03-classic-dotnet-framework/deploying-to-iis.md	todo
-3	Configuration and hosting	99	Windows services and scheduled jobs	03-classic-dotnet-framework/windows-services-and-scheduled-jobs.md	todo
-3	Configuration and hosting	100	Logging in classic apps: log4net, NLog, Serilog	03-classic-dotnet-framework/logging-in-classic-apps-log4net-nlog-serilog.md	todo
-3	Configuration and hosting	101	WinForms and WPF in brief	03-classic-dotnet-framework/winforms-and-wpf-in-brief.md	todo
-4		102	Why teams move to modern .NET	04-moving-to-modern-dotnet/why-teams-move-to-modern-dotnet.md	todo
-4		103	First safe step: 4.6.1 to 4.8	04-moving-to-modern-dotnet/first-safe-step-4-6-1-to-4-8.md	todo
-4		104	What does not move as is	04-moving-to-modern-dotnet/what-does-not-move-as-is.md	todo
-4		105	Migration strategies: rewrite, side by side, strangler fig	04-moving-to-modern-dotnet/migration-strategies-rewrite-side-by-side-strangler-fig.md	todo
-4		106	.NET Standard and multi-targeting	04-moving-to-modern-dotnet/dotnet-standard-and-multi-targeting.md	todo
-4		107	Upgrade tools and a step-by-step checklist	04-moving-to-modern-dotnet/upgrade-tools-and-a-step-by-step-checklist.md	todo
-4		108	MVC 5 to ASP.NET Core MVC	04-moving-to-modern-dotnet/mvc-5-to-aspdotnet-core-mvc.md	todo
-4		109	Web API 2 to ASP.NET Core Web API	04-moving-to-modern-dotnet/web-api-2-to-aspdotnet-core-web-api.md	todo
-4		110	EF6 to EF Core	04-moving-to-modern-dotnet/ef6-to-ef-core.md	todo
-4		111	web.config to appsettings.json and options	04-moving-to-modern-dotnet/web-config-to-appsettings-json-and-options.md	todo
-4		112	Talking about a migration project in an interview	04-moving-to-modern-dotnet/talking-about-a-migration-project-in-an-interview.md	todo
-5		113	Program.cs, the host and WebApplication	05-aspnet-core/program-cs-the-host-and-webapplication.md	todo
-5		114	Middleware pipeline	05-aspnet-core/middleware-pipeline.md	todo
+1		7	Types and variables	01-csharp/types-and-variables.md	written
+1		8	Value types vs reference types, boxing and unboxing	01-csharp/value-types-vs-reference-types-boxing-and-unboxing.md	written
+1		9	Operators and null operators (?., ??, ??=)	01-csharp/operators-and-null-operators.md	written
+1		10	Loops, break and continue	01-csharp/loops-break-and-continue.md	written
+1		11	Arrays: single, multi-dimensional and jagged	01-csharp/arrays-single-multi-dimensional-and-jagged.md	written
+1		12	Enums	01-csharp/enums.md	written
+1		13	string vs StringBuilder, and immutability	01-csharp/string-vs-stringbuilder-and-immutability.md	written
+1		14	String formatting, interpolation and parsing dates	01-csharp/string-formatting-interpolation-and-parsing-dates.md	written
+1		15	Classes, objects, structs and records	01-csharp/classes-objects-structs-and-records.md	written
+1		16	Encapsulation and properties (get, set, init, required)	01-csharp/encapsulation-and-properties-get-set-init-required.md	written
+1		17	Abstraction	01-csharp/abstraction.md	written
+1		18	Inheritance, its types, sealed classes and base calls	01-csharp/inheritance-its-types-sealed-classes-and-base-calls.md	written
+1		19	Polymorphism: overloading, overriding, hiding, early and late binding	01-csharp/polymorphism-overloading-overriding-hiding-early-and-late-binding.md	written
+1		20	Abstract class vs interface	01-csharp/abstract-class-vs-interface.md	written
+1		21	Constructors and destructors	01-csharp/constructors-and-destructors.md	written
+1		22	Access modifiers	01-csharp/access-modifiers.md	written
+1		23	Static, partial, nested and anonymous types	01-csharp/static-partial-nested-and-anonymous-types.md	written
+1		24	Extension methods	01-csharp/extension-methods.md	written
+1		25	Indexers	01-csharp/indexers.md	written
+1		26	Operator overloading	01-csharp/operator-overloading.md	written
+1		27	const vs readonly vs static readonly	01-csharp/const-vs-readonly-vs-static-readonly.md	written
+1		28	ref, out, in, params, optional and named arguments	01-csharp/ref-out-in-params-optional-and-named-arguments.md	written
+1		29	Nullable value types and nullable reference types	01-csharp/nullable-value-types-and-nullable-reference-types.md	written
+1		30	var vs dynamic vs object; is, as, casting and pattern matching	01-csharp/var-vs-dynamic-vs-object-is-as-casting-and-pattern-matching.md	written
+1		31	Tuples and deconstruction	01-csharp/tuples-and-deconstruction.md	written
+1		32	Exceptions: try, catch, finally, throw vs throw ex	01-csharp/exceptions-try-catch-finally-throw-vs-throw-ex.md	written
+1		33	Custom exceptions and best practices	01-csharp/custom-exceptions-and-best-practices.md	written
+1		34	Collections: List, Dictionary, HashSet	01-csharp/collections-list-dictionary-hashset.md	written
+1		35	Collections: Stack, Queue, LinkedList, sorted and legacy collections	01-csharp/collections-stack-queue-linkedlist-sorted-and-legacy-collections.md	written
+1		36	Concurrent and immutable collections	01-csharp/concurrent-and-immutable-collections.md	written
+1		37	Generics and constraints	01-csharp/generics-and-constraints.md	written
+1		38	Covariance and contravariance	01-csharp/covariance-and-contravariance.md	written
+1		39	Delegates, Func, Action, Predicate and lambdas	01-csharp/delegates-func-action-predicate-and-lambdas.md	written
+1		40	Events	01-csharp/events.md	written
+1		41	IEnumerable vs IEnumerator vs IQueryable, and yield return	01-csharp/ienumerable-vs-ienumerator-vs-iqueryable-and-yield-return.md	written
+1		42	LINQ: deferred execution and common operators	01-csharp/linq-deferred-execution-and-common-operators.md	written
+1		43	LINQ coding questions	01-csharp/linq-coding-questions.md	written
+1		44	async and await, Task, ValueTask, Task vs Thread	01-csharp/async-and-await-task-valuetask-task-vs-thread.md	written
+1		45	Async pitfalls: deadlocks, async void, ConfigureAwait, cancellation	01-csharp/async-pitfalls-deadlocks-async-void-configureawait-cancellation.md	written
+1		46	Threads, ThreadPool, lock, race conditions and deadlocks	01-csharp/threads-threadpool-lock-race-conditions-and-deadlocks.md	written
+1		47	Parallel class and PLINQ	01-csharp/parallel-class-and-plinq.md	written
+1		48	IDisposable, using, Dispose vs Finalize	01-csharp/idisposable-using-dispose-vs-finalize.md	written
+1		49	Reflection and attributes	01-csharp/reflection-and-attributes.md	written
+1		50	Serialization: System.Text.Json, Newtonsoft.Json, XML	01-csharp/serialization-system-text-json-newtonsoft-json-xml.md	written
+1		51	Regular expressions	01-csharp/regular-expressions.md	written
+1		52	Span and Memory in plain words	01-csharp/span-and-memory-in-plain-words.md	written
+1		53	Modern C# in one place	01-csharp/modern-csharp-in-one-place.md	written
+1		54	C# output questions 1: classes and virtual methods	01-csharp/csharp-output-questions-1-classes-and-virtual-methods.md	written
+1		55	C# output questions 2: value types, strings and equality	01-csharp/csharp-output-questions-2-value-types-strings-and-equality.md	written
+1		56	C# output questions 3: async, exceptions and LINQ	01-csharp/csharp-output-questions-3-async-exceptions-and-linq.md	written
+2		57	The .NET family	02-dotnet-runtime/the-dotnet-family.md	written
+2		58	CLR, CTS, CLS, IL, JIT and AOT	02-dotnet-runtime/clr-cts-cls-il-jit-and-aot.md	written
+2		59	Managed vs unmanaged code, P/Invoke	02-dotnet-runtime/managed-vs-unmanaged-code-p-invoke.md	written
+2		60	Garbage collection	02-dotnet-runtime/garbage-collection.md	written
+2		61	Memory leaks in .NET and how to find them	02-dotnet-runtime/memory-leaks-in-dotnet-and-how-to-find-them.md	written
+2		62	Assemblies, manifest, strong names, GAC and versioning	02-dotnet-runtime/assemblies-manifest-strong-names-gac-and-versioning.md	written
+2		63	NuGet, .csproj styles and MSBuild	02-dotnet-runtime/nuget-csproj-styles-and-msbuild.md	written
+2		64	App domains vs AssemblyLoadContext	02-dotnet-runtime/app-domains-vs-assemblyloadcontext.md	written
+2		65	Support lifecycle: LTS, STS and end-of-support dates	02-dotnet-runtime/support-lifecycle-lts-sts-and-end-of-support-dates.md	written
+3	ASP.NET MVC 5	66	MVC 5 request lifecycle	03-classic-dotnet-framework/mvc5-request-lifecycle.md	written
+3	ASP.NET MVC 5	67	Routing in MVC 5	03-classic-dotnet-framework/routing-in-mvc-5.md	written
+3	ASP.NET MVC 5	68	Controllers, action results, NonAction and child actions	03-classic-dotnet-framework/controllers-action-results-nonaction-and-child-actions.md	written
+3	ASP.NET MVC 5	69	Razor syntax and HTML helpers	03-classic-dotnet-framework/razor-syntax-and-html-helpers.md	written
+3	ASP.NET MVC 5	70	Layouts, sections, partial views and _ViewStart	03-classic-dotnet-framework/layouts-sections-partial-views-and-viewstart.md	written
+3	ASP.NET MVC 5	71	ViewData, ViewBag, TempData and view models	03-classic-dotnet-framework/viewdata-viewbag-tempdata-and-view-models.md	written
+3	ASP.NET MVC 5	72	Model binding and validation in MVC 5	03-classic-dotnet-framework/model-binding-and-validation-in-mvc-5.md	written
+3	ASP.NET MVC 5	73	Filters in MVC 5	03-classic-dotnet-framework/filters-in-mvc-5.md	written
+3	ASP.NET MVC 5	74	Areas	03-classic-dotnet-framework/areas.md	written
+3	ASP.NET MVC 5	75	Bundling and minification	03-classic-dotnet-framework/bundling-and-minification.md	written
+3	ASP.NET MVC 5	76	Authentication and authorization in MVC 5	03-classic-dotnet-framework/authentication-and-authorization-in-mvc-5.md	written
+3	ASP.NET MVC 5	77	Error handling and custom error pages	03-classic-dotnet-framework/error-handling-and-custom-error-pages.md	written
+3	ASP.NET MVC 5	78	Output caching	03-classic-dotnet-framework/output-caching.md	written
+3	ASP.NET MVC 5	79	Dependency injection in MVC 5: Unity, Autofac, Ninject	03-classic-dotnet-framework/dependency-injection-in-mvc-5-unity-autofac-ninject.md	written
+3	ASP.NET MVC 5	80	Global.asax and application events	03-classic-dotnet-framework/global-asax-and-application-events.md	written
+3	ASP.NET Web API 2	81	Web API vs MVC controller, routing and HTTP verbs	03-classic-dotnet-framework/web-api-vs-mvc-controller-routing-and-http-verbs.md	written
+3	ASP.NET Web API 2	82	HttpResponseMessage vs IHttpActionResult	03-classic-dotnet-framework/httpresponsemessage-vs-ihttpactionresult.md	written
+3	ASP.NET Web API 2	83	Content negotiation and media type formatters	03-classic-dotnet-framework/content-negotiation-and-media-type-formatters.md	written
+3	ASP.NET Web API 2	84	Exception filters and global error handling	03-classic-dotnet-framework/exception-filters-and-global-error-handling.md	written
+3	ASP.NET Web API 2	85	Authentication in Web API 2	03-classic-dotnet-framework/authentication-in-web-api-2.md	written
+3	ASP.NET Web API 2	86	HttpClient and CORS in Web API 2	03-classic-dotnet-framework/httpclient-and-cors-in-web-api-2.md	written
+3	ASP.NET WebForms	87	Page lifecycle and events	03-classic-dotnet-framework/page-lifecycle-and-events.md	written
+3	ASP.NET WebForms	88	ViewState, postback, server controls and validators	03-classic-dotnet-framework/viewstate-postback-server-controls-and-validators.md	written
+3	ASP.NET WebForms	89	State management in WebForms	03-classic-dotnet-framework/state-management-in-webforms.md	written
+3	ASP.NET WebForms	90	Server.Transfer vs Response.Redirect, cross-page posting	03-classic-dotnet-framework/server-transfer-vs-response-redirect-cross-page-posting.md	written
+3	ASP.NET WebForms	91	Master pages, user controls and themes	03-classic-dotnet-framework/master-pages-user-controls-and-themes.md	written
+3	WCF and web services	92	SOAP, WSDL, UDDI and ASMX web services	03-classic-dotnet-framework/soap-wsdl-uddi-and-asmx-web-services.md	written
+3	WCF and web services	93	WCF basics: address, binding, contract	03-classic-dotnet-framework/wcf-basics-address-binding-contract.md	written
+3	WCF and web services	94	WCF contracts, instance modes, concurrency and transactions	03-classic-dotnet-framework/wcf-contracts-instance-modes-concurrency-and-transactions.md	written
+3	WCF and web services	95	WCF vs Web API vs gRPC	03-classic-dotnet-framework/wcf-vs-web-api-vs-grpc.md	written
+3	Configuration and hosting	96	web.config, machine.config and config transforms	03-classic-dotnet-framework/web-config-machine-config-and-config-transforms.md	written
+3	Configuration and hosting	97	IIS: app pools, pipelines, modules and handlers	03-classic-dotnet-framework/iis-app-pools-pipelines-modules-and-handlers.md	written
+3	Configuration and hosting	98	Deploying to IIS	03-classic-dotnet-framework/deploying-to-iis.md	written
+3	Configuration and hosting	99	Windows services and scheduled jobs	03-classic-dotnet-framework/windows-services-and-scheduled-jobs.md	written
+3	Configuration and hosting	100	Logging in classic apps: log4net, NLog, Serilog	03-classic-dotnet-framework/logging-in-classic-apps-log4net-nlog-serilog.md	written
+3	Configuration and hosting	101	WinForms and WPF in brief	03-classic-dotnet-framework/winforms-and-wpf-in-brief.md	written
+4		102	Why teams move to modern .NET	04-moving-to-modern-dotnet/why-teams-move-to-modern-dotnet.md	written
+4		103	First safe step: 4.6.1 to 4.8	04-moving-to-modern-dotnet/first-safe-step-4-6-1-to-4-8.md	written
+4		104	What does not move as is	04-moving-to-modern-dotnet/what-does-not-move-as-is.md	written
+4		105	Migration strategies: rewrite, side by side, strangler fig	04-moving-to-modern-dotnet/migration-strategies-rewrite-side-by-side-strangler-fig.md	written
+4		106	.NET Standard and multi-targeting	04-moving-to-modern-dotnet/dotnet-standard-and-multi-targeting.md	written
+4		107	Upgrade tools and a step-by-step checklist	04-moving-to-modern-dotnet/upgrade-tools-and-a-step-by-step-checklist.md	written
+4		108	MVC 5 to ASP.NET Core MVC	04-moving-to-modern-dotnet/mvc-5-to-aspdotnet-core-mvc.md	written
+4		109	Web API 2 to ASP.NET Core Web API	04-moving-to-modern-dotnet/web-api-2-to-aspdotnet-core-web-api.md	written
+4		110	EF6 to EF Core	04-moving-to-modern-dotnet/ef6-to-ef-core.md	written
+4		111	web.config to appsettings.json and options	04-moving-to-modern-dotnet/web-config-to-appsettings-json-and-options.md	written
+4		112	Talking about a migration project in an interview	04-moving-to-modern-dotnet/talking-about-a-migration-project-in-an-interview.md	written
+5		113	Program.cs, the host and WebApplication	05-aspnet-core/program-cs-the-host-and-webapplication.md	written
+5		114	Middleware pipeline	05-aspnet-core/middleware-pipeline.md	written
 5		115	Dependency injection and service lifetimes	05-aspnet-core/dependency-injection.md	written
-5		116	Configuration and the options pattern	05-aspnet-core/configuration-and-the-options-pattern.md	todo
-5		117	Routing and constraints	05-aspnet-core/routing-and-constraints.md	todo
-5		118	Controllers vs minimal APIs	05-aspnet-core/controllers-vs-minimal-apis.md	todo
-5		119	Model binding, validation and ProblemDetails	05-aspnet-core/model-binding-validation-and-problemdetails.md	todo
-5		120	Filters vs middleware	05-aspnet-core/filters-vs-middleware.md	todo
-5		121	Return types and status codes	05-aspnet-core/return-types-and-status-codes.md	todo
-5		122	Global error handling	05-aspnet-core/global-error-handling.md	todo
-5		123	Authentication: JWT bearer, cookies, refresh tokens	05-aspnet-core/authentication-jwt-bearer-cookies-refresh-tokens.md	todo
-5		124	Authorization: roles, claims and policies	05-aspnet-core/authorization-roles-claims-and-policies.md	todo
-5		125	ASP.NET Core Identity	05-aspnet-core/aspdotnet-core-identity.md	todo
-5		126	CORS, antiforgery and security headers	05-aspnet-core/cors-antiforgery-and-security-headers.md	todo
-5		127	Caching in ASP.NET Core	05-aspnet-core/caching-in-aspdotnet-core.md	todo
-5		128	Logging, monitoring and health checks	05-aspnet-core/logging-monitoring-and-health-checks.md	todo
-5		129	Background work: BackgroundService, Hangfire, queues	05-aspnet-core/background-work-backgroundservice-hangfire-queues.md	todo
-5		130	API versioning, pagination and filtering	05-aspnet-core/api-versioning-pagination-and-filtering.md	todo
-5		131	Rate limiting	05-aspnet-core/rate-limiting.md	todo
-5		132	HttpClient, IHttpClientFactory and resilience	05-aspnet-core/httpclient-ihttpclientfactory-and-resilience.md	todo
-5		133	Kestrel, IIS and hosting models	05-aspnet-core/kestrel-iis-and-hosting-models.md	todo
-5		134	SignalR	05-aspnet-core/signalr.md	todo
-5		135	gRPC basics	05-aspnet-core/grpc-basics.md	todo
-5		136	GraphQL basics in .NET	05-aspnet-core/graphql-basics-in-dotnet.md	todo
-5		137	Razor Pages, MVC views and Blazor	05-aspnet-core/razor-pages-mvc-views-and-blazor.md	todo
-5		138	REST API design	05-aspnet-core/rest-api-design.md	todo
-5		139	OpenAPI and Swagger	05-aspnet-core/openapi-and-swagger.md	todo
-5		140	Native AOT and trimming	05-aspnet-core/native-aot-and-trimming.md	todo
-5		141	Coding round: build a CRUD API	05-aspnet-core/coding-round-build-a-crud-api.md	todo
-5		142	Coding round: add tests to the CRUD API	05-aspnet-core/coding-round-add-tests-to-the-crud-api.md	todo
-6	SQL Server	143	RDBMS basics, keys and constraints	06-data/rdbms-basics-keys-and-constraints.md	todo
-6	SQL Server	144	Normalization and denormalization	06-data/normalization-and-denormalization.md	todo
-6	SQL Server	145	Joins	06-data/joins.md	todo
-6	SQL Server	146	GROUP BY, HAVING vs WHERE, aggregate and scalar functions	06-data/group-by-having-vs-where-aggregate-and-scalar-functions.md	todo
-6	SQL Server	147	Window functions	06-data/window-functions.md	todo
-6	SQL Server	148	Subqueries and CTEs	06-data/subqueries-and-ctes.md	todo
-6	SQL Server	149	Temp tables vs table variables	06-data/temp-tables-vs-table-variables.md	todo
-6	SQL Server	150	Views	06-data/views.md	todo
-6	SQL Server	151	Stored procedures vs functions	06-data/stored-procedures-vs-functions.md	todo
-6	SQL Server	152	Triggers and magic tables	06-data/triggers-and-magic-tables.md	todo
-6	SQL Server	153	Indexes	06-data/indexes.md	todo
-6	SQL Server	154	Execution plans and query tuning	06-data/execution-plans-and-query-tuning.md	todo
-6	SQL Server	155	Transactions, ACID and isolation levels	06-data/transactions-acid-and-isolation-levels.md	todo
-6	SQL Server	156	Locks, blocking and deadlocks	06-data/locks-blocking-and-deadlocks.md	todo
-6	SQL Server	157	DELETE vs TRUNCATE vs DROP, identity values	06-data/delete-vs-truncate-vs-drop-identity-values.md	todo
-6	SQL Server	158	UNION, INTERSECT and EXCEPT	06-data/union-intersect-and-except.md	todo
-6	SQL Server	159	Collation	06-data/collation.md	todo
-6	SQL Server	160	Cursors and why to avoid them	06-data/cursors-and-why-to-avoid-them.md	todo
-6	SQL Server	161	SQL Server tools: SSMS, Query Store, Profiler, SSIS, SSRS	06-data/sql-server-tools-ssms-query-store-profiler-ssis-ssrs.md	todo
-6	SQL Server	162	Database design round	06-data/database-design-round.md	todo
-6	SQL Server	163	SQL coding 1: Nth highest salary and duplicates	06-data/sql-coding-1-nth-highest-salary-and-duplicates.md	todo
-6	SQL Server	164	SQL coding 2: employees and managers, alternate rows	06-data/sql-coding-2-employees-and-managers-alternate-rows.md	todo
-6	SQL Server	165	SQL coding 3: top N per group and running totals	06-data/sql-coding-3-top-n-per-group-and-running-totals.md	todo
-6	Data access in .NET	166	ADO.NET: connected vs disconnected, DataReader vs DataSet	06-data/adodotnet-connected-vs-disconnected-datareader-vs-dataset.md	todo
-6	Data access in .NET	167	ADO.NET: commands, execute methods and connection pooling	06-data/adodotnet-commands-execute-methods-and-connection-pooling.md	todo
-6	Data access in .NET	168	SQL injection and parameterized queries	06-data/sql-injection-and-parameterized-queries.md	todo
-6	Data access in .NET	169	ORM basics	06-data/orm-basics.md	todo
-6	Data access in .NET	170	EF6: DbContext, EDMX and the three approaches	06-data/ef6-dbcontext-edmx-and-the-three-approaches.md	todo
-6	Data access in .NET	171	EF Core: DbContext, DbSet and change tracking	06-data/ef-core-dbcontext-dbset-and-change-tracking.md	todo
-6	Data access in .NET	172	EF Core: code-first, migrations and scaffolding	06-data/ef-core-code-first-migrations-and-scaffolding.md	todo
-6	Data access in .NET	173	Relationships and the Fluent API	06-data/relationships-and-the-fluent-api.md	todo
-6	Data access in .NET	174	Loading data and the N+1 problem	06-data/loading-data-and-the-n-1-problem.md	todo
-6	Data access in .NET	175	Tracking vs AsNoTracking and EF Core performance	06-data/tracking-vs-asnotracking-and-ef-core-performance.md	todo
-6	Data access in .NET	176	Raw SQL and Dapper vs EF Core	06-data/raw-sql-and-dapper-vs-ef-core.md	todo
-6	Data access in .NET	177	Concurrency: rowversion and optimistic locking	06-data/concurrency-rowversion-and-optimistic-locking.md	todo
-6	Data access in .NET	178	Repository and Unit of Work	06-data/repository-and-unit-of-work.md	todo
-6	Other data stores	179	PostgreSQL and MySQL vs SQL Server	06-data/postgresql-and-mysql-vs-sql-server.md	todo
-6	Other data stores	180	NoSQL basics: MongoDB and Cosmos DB	06-data/nosql-basics-mongodb-and-cosmos-db.md	todo
-6	Other data stores	181	Redis as a cache and data store	06-data/redis-as-a-cache-and-data-store.md	todo
-6	Other data stores	182	SQL vs NoSQL: how to choose	06-data/sql-vs-nosql-how-to-choose.md	todo
-7	Core Angular	183	How Angular works	07-angular/how-angular-works.md	todo
-7	Core Angular	184	Standalone components vs NgModules	07-angular/standalone-components-vs-ngmodules.md	todo
-7	Core Angular	185	Data binding	07-angular/data-binding.md	todo
-7	Core Angular	186	Component communication	07-angular/component-communication.md	todo
-7	Core Angular	187	Lifecycle hooks	07-angular/lifecycle-hooks.md	todo
-7	Core Angular	188	Change detection: zone.js, zoneless, OnPush	07-angular/change-detection-zone-js-zoneless-onpush.md	todo
-7	Core Angular	189	Control flow: old and new syntax	07-angular/control-flow-old-and-new-syntax.md	todo
-7	Core Angular	190	@defer	07-angular/at-defer.md	todo
-7	Core Angular	191	Directives	07-angular/directives.md	todo
-7	Core Angular	192	Pipes	07-angular/pipes.md	todo
-7	Core Angular	193	Signals	07-angular/signals.md	todo
-7	Core Angular	194	resource and httpResource	07-angular/resource-and-httpresource.md	todo
-7	Core Angular	195	Dependency injection in Angular	07-angular/dependency-injection-in-angular.md	todo
-7	Core Angular	196	Routing and lazy loading	07-angular/routing-and-lazy-loading.md	todo
-7	Core Angular	197	Guards and resolvers	07-angular/guards-and-resolvers.md	todo
-7	Core Angular	198	Template-driven vs reactive forms	07-angular/template-driven-vs-reactive-forms.md	todo
-7	Core Angular	199	Validators and dynamic forms	07-angular/validators-and-dynamic-forms.md	todo
-7	Core Angular	200	Signal Forms	07-angular/signal-forms.md	todo
-7	Core Angular	201	HttpClient and interceptors	07-angular/httpclient-and-interceptors.md	todo
-7	Core Angular	202	State management: services, NgRx Store, NgRx Signal Store	07-angular/state-management-services-ngrx-store-ngrx-signal-store.md	todo
-7	Core Angular	203	Performance in Angular	07-angular/performance-in-angular.md	todo
-7	Core Angular	204	SSR and hydration	07-angular/ssr-and-hydration.md	todo
-7	Core Angular	205	Security in Angular	07-angular/security-in-angular.md	todo
-7	Core Angular	206	Angular Material and component libraries	07-angular/angular-material-and-component-libraries.md	todo
-7	Core Angular	207	Internationalization and accessibility	07-angular/internationalization-and-accessibility.md	todo
-7	Core Angular	208	Angular CLI, builds, environments and proxy config	07-angular/angular-cli-builds-environments-and-proxy-config.md	todo
-7	Core Angular	209	Monorepos with Nx	07-angular/monorepos-with-nx.md	todo
-7	Core Angular	210	Angular output questions 1	07-angular/angular-output-questions-1.md	todo
-7	Core Angular	211	Angular output questions 2	07-angular/angular-output-questions-2.md	todo
-7	Core Angular	212	Machine coding: search with debounce, paginated table	07-angular/machine-coding-search-with-debounce-paginated-table.md	todo
-7	Core Angular	213	Machine coding: form with validation	07-angular/machine-coding-form-with-validation.md	todo
-7	Core Angular	214	Machine coding: todo with signals, infinite scroll	07-angular/machine-coding-todo-with-signals-infinite-scroll.md	todo
-7	RxJS	215	Observable vs Promise, hot vs cold	07-angular/observable-vs-promise-hot-vs-cold.md	todo
-7	RxJS	216	Subjects	07-angular/subjects.md	todo
+5		116	Configuration and the options pattern	05-aspnet-core/configuration-and-the-options-pattern.md	written
+5		117	Routing and constraints	05-aspnet-core/routing-and-constraints.md	written
+5		118	Controllers vs minimal APIs	05-aspnet-core/controllers-vs-minimal-apis.md	written
+5		119	Model binding, validation and ProblemDetails	05-aspnet-core/model-binding-validation-and-problemdetails.md	written
+5		120	Filters vs middleware	05-aspnet-core/filters-vs-middleware.md	written
+5		121	Return types and status codes	05-aspnet-core/return-types-and-status-codes.md	written
+5		122	Global error handling	05-aspnet-core/global-error-handling.md	written
+5		123	Authentication: JWT bearer, cookies, refresh tokens	05-aspnet-core/authentication-jwt-bearer-cookies-refresh-tokens.md	written
+5		124	Authorization: roles, claims and policies	05-aspnet-core/authorization-roles-claims-and-policies.md	written
+5		125	ASP.NET Core Identity	05-aspnet-core/aspdotnet-core-identity.md	written
+5		126	CORS, antiforgery and security headers	05-aspnet-core/cors-antiforgery-and-security-headers.md	written
+5		127	Caching in ASP.NET Core	05-aspnet-core/caching-in-aspdotnet-core.md	written
+5		128	Logging, monitoring and health checks	05-aspnet-core/logging-monitoring-and-health-checks.md	written
+5		129	Background work: BackgroundService, Hangfire, queues	05-aspnet-core/background-work-backgroundservice-hangfire-queues.md	written
+5		130	API versioning, pagination and filtering	05-aspnet-core/api-versioning-pagination-and-filtering.md	written
+5		131	Rate limiting	05-aspnet-core/rate-limiting.md	written
+5		132	HttpClient, IHttpClientFactory and resilience	05-aspnet-core/httpclient-ihttpclientfactory-and-resilience.md	written
+5		133	Kestrel, IIS and hosting models	05-aspnet-core/kestrel-iis-and-hosting-models.md	written
+5		134	SignalR	05-aspnet-core/signalr.md	written
+5		135	gRPC basics	05-aspnet-core/grpc-basics.md	written
+5		136	GraphQL basics in .NET	05-aspnet-core/graphql-basics-in-dotnet.md	written
+5		137	Razor Pages, MVC views and Blazor	05-aspnet-core/razor-pages-mvc-views-and-blazor.md	written
+5		138	REST API design	05-aspnet-core/rest-api-design.md	written
+5		139	OpenAPI and Swagger	05-aspnet-core/openapi-and-swagger.md	written
+5		140	Native AOT and trimming	05-aspnet-core/native-aot-and-trimming.md	written
+5		141	Coding round: build a CRUD API	05-aspnet-core/coding-round-build-a-crud-api.md	written
+5		142	Coding round: add tests to the CRUD API	05-aspnet-core/coding-round-add-tests-to-the-crud-api.md	written
+6	SQL Server	143	RDBMS basics, keys and constraints	06-data/rdbms-basics-keys-and-constraints.md	written
+6	SQL Server	144	Normalization and denormalization	06-data/normalization-and-denormalization.md	written
+6	SQL Server	145	Joins	06-data/joins.md	written
+6	SQL Server	146	GROUP BY, HAVING vs WHERE, aggregate and scalar functions	06-data/group-by-having-vs-where-aggregate-and-scalar-functions.md	written
+6	SQL Server	147	Window functions	06-data/window-functions.md	written
+6	SQL Server	148	Subqueries and CTEs	06-data/subqueries-and-ctes.md	written
+6	SQL Server	149	Temp tables vs table variables	06-data/temp-tables-vs-table-variables.md	written
+6	SQL Server	150	Views	06-data/views.md	written
+6	SQL Server	151	Stored procedures vs functions	06-data/stored-procedures-vs-functions.md	written
+6	SQL Server	152	Triggers and magic tables	06-data/triggers-and-magic-tables.md	written
+6	SQL Server	153	Indexes	06-data/indexes.md	written
+6	SQL Server	154	Execution plans and query tuning	06-data/execution-plans-and-query-tuning.md	written
+6	SQL Server	155	Transactions, ACID and isolation levels	06-data/transactions-acid-and-isolation-levels.md	written
+6	SQL Server	156	Locks, blocking and deadlocks	06-data/locks-blocking-and-deadlocks.md	written
+6	SQL Server	157	DELETE vs TRUNCATE vs DROP, identity values	06-data/delete-vs-truncate-vs-drop-identity-values.md	written
+6	SQL Server	158	UNION, INTERSECT and EXCEPT	06-data/union-intersect-and-except.md	written
+6	SQL Server	159	Collation	06-data/collation.md	written
+6	SQL Server	160	Cursors and why to avoid them	06-data/cursors-and-why-to-avoid-them.md	written
+6	SQL Server	161	SQL Server tools: SSMS, Query Store, Profiler, SSIS, SSRS	06-data/sql-server-tools-ssms-query-store-profiler-ssis-ssrs.md	written
+6	SQL Server	162	Database design round	06-data/database-design-round.md	written
+6	SQL Server	163	SQL coding 1: Nth highest salary and duplicates	06-data/sql-coding-1-nth-highest-salary-and-duplicates.md	written
+6	SQL Server	164	SQL coding 2: employees and managers, alternate rows	06-data/sql-coding-2-employees-and-managers-alternate-rows.md	written
+6	SQL Server	165	SQL coding 3: top N per group and running totals	06-data/sql-coding-3-top-n-per-group-and-running-totals.md	written
+6	Data access in .NET	166	ADO.NET: connected vs disconnected, DataReader vs DataSet	06-data/adodotnet-connected-vs-disconnected-datareader-vs-dataset.md	written
+6	Data access in .NET	167	ADO.NET: commands, execute methods and connection pooling	06-data/adodotnet-commands-execute-methods-and-connection-pooling.md	written
+6	Data access in .NET	168	SQL injection and parameterized queries	06-data/sql-injection-and-parameterized-queries.md	written
+6	Data access in .NET	169	ORM basics	06-data/orm-basics.md	written
+6	Data access in .NET	170	EF6: DbContext, EDMX and the three approaches	06-data/ef6-dbcontext-edmx-and-the-three-approaches.md	written
+6	Data access in .NET	171	EF Core: DbContext, DbSet and change tracking	06-data/ef-core-dbcontext-dbset-and-change-tracking.md	written
+6	Data access in .NET	172	EF Core: code-first, migrations and scaffolding	06-data/ef-core-code-first-migrations-and-scaffolding.md	written
+6	Data access in .NET	173	Relationships and the Fluent API	06-data/relationships-and-the-fluent-api.md	written
+6	Data access in .NET	174	Loading data and the N+1 problem	06-data/loading-data-and-the-n-1-problem.md	written
+6	Data access in .NET	175	Tracking vs AsNoTracking and EF Core performance	06-data/tracking-vs-asnotracking-and-ef-core-performance.md	written
+6	Data access in .NET	176	Raw SQL and Dapper vs EF Core	06-data/raw-sql-and-dapper-vs-ef-core.md	written
+6	Data access in .NET	177	Concurrency: rowversion and optimistic locking	06-data/concurrency-rowversion-and-optimistic-locking.md	written
+6	Data access in .NET	178	Repository and Unit of Work	06-data/repository-and-unit-of-work.md	written
+6	Other data stores	179	PostgreSQL and MySQL vs SQL Server	06-data/postgresql-and-mysql-vs-sql-server.md	written
+6	Other data stores	180	NoSQL basics: MongoDB and Cosmos DB	06-data/nosql-basics-mongodb-and-cosmos-db.md	written
+6	Other data stores	181	Redis as a cache and data store	06-data/redis-as-a-cache-and-data-store.md	written
+6	Other data stores	182	SQL vs NoSQL: how to choose	06-data/sql-vs-nosql-how-to-choose.md	written
+7	Core Angular	183	How Angular works	07-angular/how-angular-works.md	written
+7	Core Angular	184	Standalone components vs NgModules	07-angular/standalone-components-vs-ngmodules.md	written
+7	Core Angular	185	Data binding	07-angular/data-binding.md	written
+7	Core Angular	186	Component communication	07-angular/component-communication.md	written
+7	Core Angular	187	Lifecycle hooks	07-angular/lifecycle-hooks.md	written
+7	Core Angular	188	Change detection: zone.js, zoneless, OnPush	07-angular/change-detection-zone-js-zoneless-onpush.md	written
+7	Core Angular	189	Control flow: old and new syntax	07-angular/control-flow-old-and-new-syntax.md	written
+7	Core Angular	190	@defer	07-angular/at-defer.md	written
+7	Core Angular	191	Directives	07-angular/directives.md	written
+7	Core Angular	192	Pipes	07-angular/pipes.md	written
+7	Core Angular	193	Signals	07-angular/signals.md	written
+7	Core Angular	194	resource and httpResource	07-angular/resource-and-httpresource.md	written
+7	Core Angular	195	Dependency injection in Angular	07-angular/dependency-injection-in-angular.md	written
+7	Core Angular	196	Routing and lazy loading	07-angular/routing-and-lazy-loading.md	written
+7	Core Angular	197	Guards and resolvers	07-angular/guards-and-resolvers.md	written
+7	Core Angular	198	Template-driven vs reactive forms	07-angular/template-driven-vs-reactive-forms.md	written
+7	Core Angular	199	Validators and dynamic forms	07-angular/validators-and-dynamic-forms.md	written
+7	Core Angular	200	Signal Forms	07-angular/signal-forms.md	written
+7	Core Angular	201	HttpClient and interceptors	07-angular/httpclient-and-interceptors.md	written
+7	Core Angular	202	State management: services, NgRx Store, NgRx Signal Store	07-angular/state-management-services-ngrx-store-ngrx-signal-store.md	written
+7	Core Angular	203	Performance in Angular	07-angular/performance-in-angular.md	written
+7	Core Angular	204	SSR and hydration	07-angular/ssr-and-hydration.md	written
+7	Core Angular	205	Security in Angular	07-angular/security-in-angular.md	written
+7	Core Angular	206	Angular Material and component libraries	07-angular/angular-material-and-component-libraries.md	written
+7	Core Angular	207	Internationalization and accessibility	07-angular/internationalization-and-accessibility.md	written
+7	Core Angular	208	Angular CLI, builds, environments and proxy config	07-angular/angular-cli-builds-environments-and-proxy-config.md	written
+7	Core Angular	209	Monorepos with Nx	07-angular/monorepos-with-nx.md	written
+7	Core Angular	210	Angular output questions 1	07-angular/angular-output-questions-1.md	written
+7	Core Angular	211	Angular output questions 2	07-angular/angular-output-questions-2.md	written
+7	Core Angular	212	Machine coding: search with debounce, paginated table	07-angular/machine-coding-search-with-debounce-paginated-table.md	written
+7	Core Angular	213	Machine coding: form with validation	07-angular/machine-coding-form-with-validation.md	written
+7	Core Angular	214	Machine coding: todo with signals, infinite scroll	07-angular/machine-coding-todo-with-signals-infinite-scroll.md	written
+7	RxJS	215	Observable vs Promise, hot vs cold	07-angular/observable-vs-promise-hot-vs-cold.md	written
+7	RxJS	216	Subjects	07-angular/subjects.md	written
 7	RxJS	217	switchMap vs mergeMap vs concatMap vs exhaustMap	07-angular/rxjs-flattening-operators.md	written
-7	RxJS	218	Other operators interviewers ask	07-angular/other-operators-interviewers-ask.md	todo
-7	RxJS	219	Unsubscribing and memory leaks	07-angular/unsubscribing-and-memory-leaks.md	todo
-7	RxJS	220	Signals vs RxJS	07-angular/signals-vs-rxjs.md	todo
-7	Older Angular and moving forward	221	AngularJS 1.x: $scope, controllers, directives	07-angular/angularjs-1-x-scope-controllers-directives.md	todo
-7	Older Angular and moving forward	222	AngularJS 1.x: the digest cycle	07-angular/angularjs-1-x-the-digest-cycle.md	todo
-7	Older Angular and moving forward	223	AngularJS vs Angular, and hybrid migration	07-angular/angularjs-vs-angular-and-hybrid-migration.md	todo
-7	Older Angular and moving forward	224	Moving from NgModules to standalone	07-angular/moving-from-ngmodules-to-standalone.md	todo
-7	Older Angular and moving forward	225	Moving from zone.js to zoneless	07-angular/moving-from-zone-js-to-zoneless.md	todo
-7	Older Angular and moving forward	226	Upgrading Angular with ng update	07-angular/upgrading-angular-with-ng-update.md	todo
-8		227	HTML: semantic tags, forms, accessibility	08-web-basics/html-semantic-tags-forms-accessibility.md	todo
-8		228	CSS: box model, specificity, positioning	08-web-basics/css-box-model-specificity-positioning.md	todo
-8		229	CSS: flexbox, grid, responsive design, Bootstrap	08-web-basics/css-flexbox-grid-responsive-design-bootstrap.md	todo
-8		230	JavaScript: scope, closures, this, hoisting	08-web-basics/javascript-scope-closures-this-hoisting.md	todo
-8		231	JavaScript: event loop, promises, async and await	08-web-basics/javascript-event-loop-promises-async-and-await.md	todo
-8		232	JavaScript: arrays, objects, copying, ES6+	08-web-basics/javascript-arrays-objects-copying-es6.md	todo
-8		233	DOM, events and event delegation	08-web-basics/dom-events-and-event-delegation.md	todo
-8		234	jQuery in classic .NET apps	08-web-basics/jquery-in-classic-dotnet-apps.md	todo
-8		235	Browser storage and cookies	08-web-basics/browser-storage-and-cookies.md	todo
-8		236	How the browser loads and renders a page	08-web-basics/how-the-browser-loads-and-renders-a-page.md	todo
-8		237	TypeScript: types, interfaces, unions, narrowing	08-web-basics/typescript-types-interfaces-unions-narrowing.md	todo
-8		238	TypeScript: generics, utility types, decorators	08-web-basics/typescript-generics-utility-types-decorators.md	todo
-8		239	JavaScript output questions 1	08-web-basics/javascript-output-questions-1.md	todo
-8		240	JavaScript output questions 2	08-web-basics/javascript-output-questions-2.md	todo
-8		241	Web performance and Core Web Vitals	08-web-basics/web-performance-and-core-web-vitals.md	todo
-8		242	HTTP basics from the browser's side	08-web-basics/http-basics-from-the-browser-s-side.md	todo
-9		243	The life of a request	09-full-stack/the-life-of-a-request.md	todo
-9		244	Login end to end	09-full-stack/login-end-to-end.md	todo
-9		245	A CRUD feature end to end	09-full-stack/a-crud-feature-end-to-end.md	todo
-9		246	Pagination, sorting and filtering end to end	09-full-stack/pagination-sorting-and-filtering-end-to-end.md	todo
-9		247	File upload and download end to end	09-full-stack/file-upload-and-download-end-to-end.md	todo
-9		248	Error handling end to end	09-full-stack/error-handling-end-to-end.md	todo
-9		249	Real-time updates with SignalR and Angular	09-full-stack/real-time-updates-with-signalr-and-angular.md	todo
-9		250	API contracts and generated TypeScript clients	09-full-stack/api-contracts-and-generated-typescript-clients.md	todo
-9		251	Configuration across environments	09-full-stack/configuration-across-environments.md	todo
-9		252	Logging and correlation IDs across the stack	09-full-stack/logging-and-correlation-ids-across-the-stack.md	todo
-10		253	The testing pyramid	10-testing/the-testing-pyramid.md	todo
-10		254	Unit tests: xUnit, NUnit, MSTest	10-testing/unit-tests-xunit-nunit-mstest.md	todo
-10		255	Mocking: Moq and NSubstitute	10-testing/mocking-moq-and-nsubstitute.md	todo
-10		256	Integration tests: WebApplicationFactory and Testcontainers	10-testing/integration-tests-webapplicationfactory-and-testcontainers.md	todo
-10		257	Testing classic MVC 5 and Web API 2 code	10-testing/testing-classic-mvc-5-and-web-api-2-code.md	todo
-10		258	Test-driven development in practice	10-testing/test-driven-development-in-practice.md	todo
-10		259	Angular unit tests: Jasmine, Karma and Vitest	10-testing/angular-unit-tests-jasmine-karma-and-vitest.md	todo
-10		260	Testing Angular components, services and HTTP calls	10-testing/testing-angular-components-services-and-http-calls.md	todo
-10		261	End-to-end tests: Playwright, Cypress, Selenium	10-testing/end-to-end-tests-playwright-cypress-selenium.md	todo
-10		262	Code quality: analyzers, SonarQube, code review	10-testing/code-quality-analyzers-sonarqube-code-review.md	todo
-11		263	Single responsibility principle	11-design-architecture/single-responsibility-principle.md	todo
-11		264	Open-closed principle	11-design-architecture/open-closed-principle.md	todo
-11		265	Liskov substitution principle	11-design-architecture/liskov-substitution-principle.md	todo
-11		266	Interface segregation principle	11-design-architecture/interface-segregation-principle.md	todo
-11		267	Dependency inversion principle	11-design-architecture/dependency-inversion-principle.md	todo
-11		268	DRY, KISS and YAGNI	11-design-architecture/dry-kiss-and-yagni.md	todo
-11		269	Design patterns overview	11-design-architecture/design-patterns-overview.md	todo
-11		270	Singleton	11-design-architecture/singleton.md	todo
-11		271	Factory, Abstract Factory and Builder	11-design-architecture/factory-abstract-factory-and-builder.md	todo
-11		272	Strategy and Observer	11-design-architecture/strategy-and-observer.md	todo
-11		273	Decorator, Adapter and Facade	11-design-architecture/decorator-adapter-and-facade.md	todo
-11		274	Mediator and CQRS	11-design-architecture/mediator-and-cqrs.md	todo
-11		275	Layered, clean and onion architecture	11-design-architecture/layered-clean-and-onion-architecture.md	todo
-11		276	Domain-driven design basics	11-design-architecture/domain-driven-design-basics.md	todo
-11		277	Monolith vs microservices	11-design-architecture/monolith-vs-microservices.md	todo
-11		278	Messaging and the outbox pattern	11-design-architecture/messaging-and-the-outbox-pattern.md	todo
-11		279	Event-driven design and sagas	11-design-architecture/event-driven-design-and-sagas.md	todo
-11		280	API gateway and backend for frontend	11-design-architecture/api-gateway-and-backend-for-frontend.md	todo
-12		281	Git: branching, merge vs rebase, pull requests	12-cloud-devops/git-branching-merge-vs-rebase-pull-requests.md	todo
-12		282	CI/CD concepts	12-cloud-devops/ci-cd-concepts.md	todo
-12		283	Azure DevOps: Boards and Repos	12-cloud-devops/azure-devops-boards-and-repos.md	todo
-12		284	Azure DevOps: YAML and classic pipelines	12-cloud-devops/azure-devops-yaml-and-classic-pipelines.md	todo
-12		285	Azure DevOps: Artifacts, environments and approvals	12-cloud-devops/azure-devops-artifacts-environments-and-approvals.md	todo
-12		286	GitHub Actions	12-cloud-devops/github-actions.md	todo
-12		287	Docker for .NET and Angular apps	12-cloud-devops/docker-for-dotnet-and-angular-apps.md	todo
-12		288	Kubernetes basics	12-cloud-devops/kubernetes-basics.md	todo
-12		289	Azure App Service	12-cloud-devops/azure-app-service.md	todo
-12		290	Azure Functions	12-cloud-devops/azure-functions.md	todo
-12		291	Azure SQL, Blob Storage and Table Storage	12-cloud-devops/azure-sql-blob-storage-and-table-storage.md	todo
-12		292	Key Vault and managed identity	12-cloud-devops/key-vault-and-managed-identity.md	todo
-12		293	Service Bus and Event Grid	12-cloud-devops/service-bus-and-event-grid.md	todo
-12		294	Application Insights and Azure Monitor	12-cloud-devops/application-insights-and-azure-monitor.md	todo
-12		295	Microsoft Entra ID for apps	12-cloud-devops/microsoft-entra-id-for-apps.md	todo
-12		296	Azure basics: subscriptions, resource groups, regions and cost	12-cloud-devops/azure-basics-subscriptions-resource-groups-regions-and-cost.md	todo
-13		297	OWASP top 10 with .NET and Angular fixes	13-security/owasp-top-10-with-dotnet-and-angular-fixes.md	todo
-13		298	Authentication vs authorization	13-security/authentication-vs-authorization.md	todo
-13		299	JWT in depth	13-security/jwt-in-depth.md	todo
-13		300	OAuth 2.0 and OpenID Connect flows	13-security/oauth-2-0-and-openid-connect-flows.md	todo
-13		301	Password hashing and Identity	13-security/password-hashing-and-identity.md	todo
-13		302	Secrets management	13-security/secrets-management.md	todo
-13		303	XSS, CSRF and CORS across the stack	13-security/xss-csrf-and-cors-across-the-stack.md	todo
-13		304	SQL injection	13-security/sql-injection.md	todo
-13		305	HTTPS, TLS, HSTS and security headers	13-security/https-tls-hsts-and-security-headers.md	todo
-13		306	Protecting personal data	13-security/protecting-personal-data.md	todo
-14		307	"""The API is slow"""	14-troubleshooting/the-api-is-slow.md	todo
-14		308	Memory leak in a .NET app	14-troubleshooting/memory-leak-in-a-dotnet-app.md	todo
-14		309	High CPU and thread pool starvation	14-troubleshooting/high-cpu-and-thread-pool-starvation.md	todo
-14		310	Deadlocks in code and in the database	14-troubleshooting/deadlocks-in-code-and-in-the-database.md	todo
-14		311	A slow SQL query in production	14-troubleshooting/a-slow-sql-query-in-production.md	todo
-14		312	A slow Angular page and a large bundle	14-troubleshooting/a-slow-angular-page-and-a-large-bundle.md	todo
-14		313	Diagnostic tools	14-troubleshooting/diagnostic-tools.md	todo
-14		314	Caching to reduce load	14-troubleshooting/caching-to-reduce-load.md	todo
-14		315	Handling a production incident	14-troubleshooting/handling-a-production-incident.md	todo
-14		316	Writing a postmortem	14-troubleshooting/writing-a-postmortem.md	todo
-15		317	How to run a design round	15-system-design/how-to-run-a-design-round.md	todo
-15		318	Building blocks: load balancers and CDN	15-system-design/building-blocks-load-balancers-and-cdn.md	todo
-15		319	Building blocks: caches and queues	15-system-design/building-blocks-caches-and-queues.md	todo
-15		320	Databases at scale: replication and sharding	15-system-design/databases-at-scale-replication-and-sharding.md	todo
-15		321	Databases at scale: CAP and consistency	15-system-design/databases-at-scale-cap-and-consistency.md	todo
-15		322	Design a URL shortener	15-system-design/design-a-url-shortener.md	todo
-15		323	Design a rate limiter	15-system-design/design-a-rate-limiter.md	todo
-15		324	Design a notification service	15-system-design/design-a-notification-service.md	todo
-15		325	Design e-commerce orders	15-system-design/design-e-commerce-orders.md	todo
-15		326	Design file storage	15-system-design/design-file-storage.md	todo
-15		327	Design a leave and attendance system	15-system-design/design-a-leave-and-attendance-system.md	todo
-15		328	Design ticket booking	15-system-design/design-ticket-booking.md	todo
-15		329	Design a chat app	15-system-design/design-a-chat-app.md	todo
-15		330	LLD: parking lot	15-system-design/lld-parking-lot.md	todo
-15		331	LLD: library management	15-system-design/lld-library-management.md	todo
-15		332	LLD: elevator	15-system-design/lld-elevator.md	todo
-15		333	LLD: splitting expenses	15-system-design/lld-splitting-expenses.md	todo
-16		334	How to approach a problem	16-coding-round/how-to-approach-a-problem.md	todo
-16		335	Time and space complexity	16-coding-round/time-and-space-complexity.md	todo
-16		336	Arrays and strings	16-coding-round/arrays-and-strings.md	todo
-16		337	Hashing and dictionaries	16-coding-round/hashing-and-dictionaries.md	todo
-16		338	Two pointers and sliding window	16-coding-round/two-pointers-and-sliding-window.md	todo
-16		339	Stacks and queues	16-coding-round/stacks-and-queues.md	todo
-16		340	Linked lists	16-coding-round/linked-lists.md	todo
-16		341	Trees and graphs	16-coding-round/trees-and-graphs.md	todo
-16		342	Recursion and simple dynamic programming	16-coding-round/recursion-and-simple-dynamic-programming.md	todo
-16		343	Sorting and searching	16-coding-round/sorting-and-searching.md	todo
-16		344	Must-do problems 1 to 25	16-coding-round/must-do-problems-1-to-25.md	todo
-16		345	Must-do problems 26 to 50	16-coding-round/must-do-problems-26-to-50.md	todo
-17		346	Tell me about yourself	17-behavioural/tell-me-about-yourself.md	todo
-17		347	Explaining your current project	17-behavioural/explaining-your-current-project.md	todo
-17		348	The STAR method	17-behavioural/the-star-method.md	todo
-17		349	Behavioural: conflict and disagreement	17-behavioural/behavioural-conflict-and-disagreement.md	todo
-17		350	Behavioural: failure and production incidents	17-behavioural/behavioural-failure-and-production-incidents.md	todo
-17		351	Behavioural: deadlines and pressure	17-behavioural/behavioural-deadlines-and-pressure.md	todo
-17		352	Behavioural: ownership, mentoring and learning	17-behavioural/behavioural-ownership-mentoring-and-learning.md	todo
-17		353	Why are you leaving; gaps and breaks	17-behavioural/why-are-you-leaving-gaps-and-breaks.md	todo
-17		354	Strengths and weaknesses	17-behavioural/strengths-and-weaknesses.md	todo
-17		355	Agile and Scrum	17-behavioural/agile-and-scrum.md	todo
-17		356	Working with clients in service companies	17-behavioural/working-with-clients-in-service-companies.md	todo
-17		357	Salary, offers, notice period and counter-offers	17-behavioural/salary-offers-notice-period-and-counter-offers.md	todo
-17		358	Questions to ask the interviewer	17-behavioural/questions-to-ask-the-interviewer.md	todo
-17		359	HR round basics	17-behavioural/hr-round-basics.md	todo
-18		360	What changes in a lead-level interview	18-lead-architect/what-changes-in-a-lead-level-interview.md	todo
-18		361	Code reviews and coding standards	18-lead-architect/code-reviews-and-coding-standards.md	todo
-18		362	Mentoring and hiring	18-lead-architect/mentoring-and-hiring.md	todo
-18		363	Estimation and planning	18-lead-architect/estimation-and-planning.md	todo
-18		364	Leading through a production incident	18-lead-architect/leading-through-a-production-incident.md	todo
-18		365	Technical decisions and ADRs	18-lead-architect/technical-decisions-and-adrs.md	todo
-18		366	Talking with managers, clients and other teams	18-lead-architect/talking-with-managers-clients-and-other-teams.md	todo
-18		367	Presenting a system you built	18-lead-architect/presenting-a-system-you-built.md	todo
-18		368	Choosing technology	18-lead-architect/choosing-technology.md	todo
-18		369	Using AI coding assistants at work	18-lead-architect/using-ai-coding-assistants-at-work.md	todo
-19		370	"How to answer ""what's new"" questions"	19-versions/how-to-answer-what-s-new-questions.md	todo
-19		371	.NET Framework 1.0 to 4.8.1 timeline	19-versions/dotnet-framework-1-0-to-4-8-1-timeline.md	todo
-19		372	.NET Framework 4.5 to 4.8: what changed	19-versions/dotnet-framework-4-5-to-4-8-what-changed.md	todo
-19		373	.NET Core 1.0 to 3.1	19-versions/dotnet-core-1-0-to-3-1.md	todo
-19		374	.NET 5	19-versions/dotnet-5.md	todo
-19		375	.NET 6	19-versions/dotnet-6.md	todo
-19		376	.NET 7	19-versions/dotnet-7.md	todo
-19		377	.NET 8	19-versions/dotnet-8.md	todo
-19		378	.NET 9	19-versions/dotnet-9.md	todo
-19		379	.NET 10	19-versions/dotnet-10.md	todo
-19		380	.NET 11	19-versions/dotnet-11.md	todo
-19		381	C# versions timeline	19-versions/csharp-versions-timeline.md	todo
-19		382	C# 2 to 6	19-versions/csharp-2-to-6.md	todo
-19		383	C# 7.x	19-versions/csharp-7-x.md	todo
-19		384	C# 8 to 10	19-versions/csharp-8-to-10.md	todo
-19		385	C# 11 and later	19-versions/csharp-11-and-later.md	todo
-19		386	ASP.NET history	19-versions/aspdotnet-history.md	todo
-19		387	Entity Framework history	19-versions/entity-framework-history.md	todo
-19		388	AngularJS to Angular 2: why the rewrite	19-versions/angularjs-to-angular-2-why-the-rewrite.md	todo
-19		389	Angular 2 to 14	19-versions/angular-2-to-14.md	todo
-19		390	Angular 15	19-versions/angular-15.md	todo
-19		391	Angular 16	19-versions/angular-16.md	todo
-19		392	Angular 17	19-versions/angular-17.md	todo
-19		393	Angular 18	19-versions/angular-18.md	todo
-19		394	Angular 19	19-versions/angular-19.md	todo
-19		395	Angular 20	19-versions/angular-20.md	todo
-19		396	Angular 21	19-versions/angular-21.md	todo
-19		397	Angular 22	19-versions/angular-22.md	todo
-19		398	TypeScript and RxJS versions that matter	19-versions/typescript-and-rxjs-versions-that-matter.md	todo
-19		399	SQL Server versions	19-versions/sql-server-versions.md	todo
-20		400	Cheat sheet: C#	20-revision/cheat-sheet-csharp.md	todo
-20		401	Cheat sheet: classic .NET Framework	20-revision/cheat-sheet-classic-dotnet-framework.md	todo
-20		402	Cheat sheet: ASP.NET Core	20-revision/cheat-sheet-aspdotnet-core.md	todo
-20		403	Cheat sheet: SQL	20-revision/cheat-sheet-sql.md	todo
-20		404	Cheat sheet: Entity Framework	20-revision/cheat-sheet-entity-framework.md	todo
-20		405	Cheat sheet: Angular	20-revision/cheat-sheet-angular.md	todo
-20		406	Cheat sheet: RxJS	20-revision/cheat-sheet-rxjs.md	todo
-20		407	Cheat sheet: JavaScript and TypeScript	20-revision/cheat-sheet-javascript-and-typescript.md	todo
-20		408	Cheat sheet: system design	20-revision/cheat-sheet-system-design.md	todo
-20		409	Mock interview: .NET backend	20-revision/mock-interview-dotnet-backend.md	todo
-20		410	Mock interview: Angular	20-revision/mock-interview-angular.md	todo
-20		411	Mock interview: full stack	20-revision/mock-interview-full-stack.md	todo
-20		412	Mock interview: tech lead	20-revision/mock-interview-tech-lead.md	todo
-20		413	Question index	20-revision/question-index.md	todo
+7	RxJS	218	Other operators interviewers ask	07-angular/other-operators-interviewers-ask.md	written
+7	RxJS	219	Unsubscribing and memory leaks	07-angular/unsubscribing-and-memory-leaks.md	written
+7	RxJS	220	Signals vs RxJS	07-angular/signals-vs-rxjs.md	written
+7	Older Angular and moving forward	221	AngularJS 1.x: $scope, controllers, directives	07-angular/angularjs-1-x-scope-controllers-directives.md	written
+7	Older Angular and moving forward	222	AngularJS 1.x: the digest cycle	07-angular/angularjs-1-x-the-digest-cycle.md	written
+7	Older Angular and moving forward	223	AngularJS vs Angular, and hybrid migration	07-angular/angularjs-vs-angular-and-hybrid-migration.md	written
+7	Older Angular and moving forward	224	Moving from NgModules to standalone	07-angular/moving-from-ngmodules-to-standalone.md	written
+7	Older Angular and moving forward	225	Moving from zone.js to zoneless	07-angular/moving-from-zone-js-to-zoneless.md	written
+7	Older Angular and moving forward	226	Upgrading Angular with ng update	07-angular/upgrading-angular-with-ng-update.md	written
+8		227	HTML: semantic tags, forms, accessibility	08-web-basics/html-semantic-tags-forms-accessibility.md	written
+8		228	CSS: box model, specificity, positioning	08-web-basics/css-box-model-specificity-positioning.md	written
+8		229	CSS: flexbox, grid, responsive design, Bootstrap	08-web-basics/css-flexbox-grid-responsive-design-bootstrap.md	written
+8		230	JavaScript: scope, closures, this, hoisting	08-web-basics/javascript-scope-closures-this-hoisting.md	written
+8		231	JavaScript: event loop, promises, async and await	08-web-basics/javascript-event-loop-promises-async-and-await.md	written
+8		232	JavaScript: arrays, objects, copying, ES6+	08-web-basics/javascript-arrays-objects-copying-es6.md	written
+8		233	DOM, events and event delegation	08-web-basics/dom-events-and-event-delegation.md	written
+8		234	jQuery in classic .NET apps	08-web-basics/jquery-in-classic-dotnet-apps.md	written
+8		235	Browser storage and cookies	08-web-basics/browser-storage-and-cookies.md	written
+8		236	How the browser loads and renders a page	08-web-basics/how-the-browser-loads-and-renders-a-page.md	written
+8		237	TypeScript: types, interfaces, unions, narrowing	08-web-basics/typescript-types-interfaces-unions-narrowing.md	written
+8		238	TypeScript: generics, utility types, decorators	08-web-basics/typescript-generics-utility-types-decorators.md	written
+8		239	JavaScript output questions 1	08-web-basics/javascript-output-questions-1.md	written
+8		240	JavaScript output questions 2	08-web-basics/javascript-output-questions-2.md	written
+8		241	Web performance and Core Web Vitals	08-web-basics/web-performance-and-core-web-vitals.md	written
+8		242	HTTP basics from the browser's side	08-web-basics/http-basics-from-the-browser-s-side.md	written
+9		243	The life of a request	09-full-stack/the-life-of-a-request.md	written
+9		244	Login end to end	09-full-stack/login-end-to-end.md	written
+9		245	A CRUD feature end to end	09-full-stack/a-crud-feature-end-to-end.md	written
+9		246	Pagination, sorting and filtering end to end	09-full-stack/pagination-sorting-and-filtering-end-to-end.md	written
+9		247	File upload and download end to end	09-full-stack/file-upload-and-download-end-to-end.md	written
+9		248	Error handling end to end	09-full-stack/error-handling-end-to-end.md	written
+9		249	Real-time updates with SignalR and Angular	09-full-stack/real-time-updates-with-signalr-and-angular.md	written
+9		250	API contracts and generated TypeScript clients	09-full-stack/api-contracts-and-generated-typescript-clients.md	written
+9		251	Configuration across environments	09-full-stack/configuration-across-environments.md	written
+9		252	Logging and correlation IDs across the stack	09-full-stack/logging-and-correlation-ids-across-the-stack.md	written
+10		253	The testing pyramid	10-testing/the-testing-pyramid.md	written
+10		254	Unit tests: xUnit, NUnit, MSTest	10-testing/unit-tests-xunit-nunit-mstest.md	written
+10		255	Mocking: Moq and NSubstitute	10-testing/mocking-moq-and-nsubstitute.md	written
+10		256	Integration tests: WebApplicationFactory and Testcontainers	10-testing/integration-tests-webapplicationfactory-and-testcontainers.md	written
+10		257	Testing classic MVC 5 and Web API 2 code	10-testing/testing-classic-mvc-5-and-web-api-2-code.md	written
+10		258	Test-driven development in practice	10-testing/test-driven-development-in-practice.md	written
+10		259	Angular unit tests: Jasmine, Karma and Vitest	10-testing/angular-unit-tests-jasmine-karma-and-vitest.md	written
+10		260	Testing Angular components, services and HTTP calls	10-testing/testing-angular-components-services-and-http-calls.md	written
+10		261	End-to-end tests: Playwright, Cypress, Selenium	10-testing/end-to-end-tests-playwright-cypress-selenium.md	written
+10		262	Code quality: analyzers, SonarQube, code review	10-testing/code-quality-analyzers-sonarqube-code-review.md	written
+11		263	Single responsibility principle	11-design-architecture/single-responsibility-principle.md	written
+11		264	Open-closed principle	11-design-architecture/open-closed-principle.md	written
+11		265	Liskov substitution principle	11-design-architecture/liskov-substitution-principle.md	written
+11		266	Interface segregation principle	11-design-architecture/interface-segregation-principle.md	written
+11		267	Dependency inversion principle	11-design-architecture/dependency-inversion-principle.md	written
+11		268	DRY, KISS and YAGNI	11-design-architecture/dry-kiss-and-yagni.md	written
+11		269	Design patterns overview	11-design-architecture/design-patterns-overview.md	written
+11		270	Singleton	11-design-architecture/singleton.md	written
+11		271	Factory, Abstract Factory and Builder	11-design-architecture/factory-abstract-factory-and-builder.md	written
+11		272	Strategy and Observer	11-design-architecture/strategy-and-observer.md	written
+11		273	Decorator, Adapter and Facade	11-design-architecture/decorator-adapter-and-facade.md	written
+11		274	Mediator and CQRS	11-design-architecture/mediator-and-cqrs.md	written
+11		275	Layered, clean and onion architecture	11-design-architecture/layered-clean-and-onion-architecture.md	written
+11		276	Domain-driven design basics	11-design-architecture/domain-driven-design-basics.md	written
+11		277	Monolith vs microservices	11-design-architecture/monolith-vs-microservices.md	written
+11		278	Messaging and the outbox pattern	11-design-architecture/messaging-and-the-outbox-pattern.md	written
+11		279	Event-driven design and sagas	11-design-architecture/event-driven-design-and-sagas.md	written
+11		280	API gateway and backend for frontend	11-design-architecture/api-gateway-and-backend-for-frontend.md	written
+12		281	Git: branching, merge vs rebase, pull requests	12-cloud-devops/git-branching-merge-vs-rebase-pull-requests.md	written
+12		282	CI/CD concepts	12-cloud-devops/ci-cd-concepts.md	written
+12		283	Azure DevOps: Boards and Repos	12-cloud-devops/azure-devops-boards-and-repos.md	written
+12		284	Azure DevOps: YAML and classic pipelines	12-cloud-devops/azure-devops-yaml-and-classic-pipelines.md	written
+12		285	Azure DevOps: Artifacts, environments and approvals	12-cloud-devops/azure-devops-artifacts-environments-and-approvals.md	written
+12		286	GitHub Actions	12-cloud-devops/github-actions.md	written
+12		287	Docker for .NET and Angular apps	12-cloud-devops/docker-for-dotnet-and-angular-apps.md	written
+12		288	Kubernetes basics	12-cloud-devops/kubernetes-basics.md	written
+12		289	Azure App Service	12-cloud-devops/azure-app-service.md	written
+12		290	Azure Functions	12-cloud-devops/azure-functions.md	written
+12		291	Azure SQL, Blob Storage and Table Storage	12-cloud-devops/azure-sql-blob-storage-and-table-storage.md	written
+12		292	Key Vault and managed identity	12-cloud-devops/key-vault-and-managed-identity.md	written
+12		293	Service Bus and Event Grid	12-cloud-devops/service-bus-and-event-grid.md	written
+12		294	Application Insights and Azure Monitor	12-cloud-devops/application-insights-and-azure-monitor.md	written
+12		295	Microsoft Entra ID for apps	12-cloud-devops/microsoft-entra-id-for-apps.md	written
+12		296	Azure basics: subscriptions, resource groups, regions and cost	12-cloud-devops/azure-basics-subscriptions-resource-groups-regions-and-cost.md	written
+13		297	OWASP top 10 with .NET and Angular fixes	13-security/owasp-top-10-with-dotnet-and-angular-fixes.md	written
+13		298	Authentication vs authorization	13-security/authentication-vs-authorization.md	written
+13		299	JWT in depth	13-security/jwt-in-depth.md	written
+13		300	OAuth 2.0 and OpenID Connect flows	13-security/oauth-2-0-and-openid-connect-flows.md	written
+13		301	Password hashing and Identity	13-security/password-hashing-and-identity.md	written
+13		302	Secrets management	13-security/secrets-management.md	written
+13		303	XSS, CSRF and CORS across the stack	13-security/xss-csrf-and-cors-across-the-stack.md	written
+13		304	SQL injection	13-security/sql-injection.md	written
+13		305	HTTPS, TLS, HSTS and security headers	13-security/https-tls-hsts-and-security-headers.md	written
+13		306	Protecting personal data	13-security/protecting-personal-data.md	written
+14		307	"""The API is slow"""	14-troubleshooting/the-api-is-slow.md	written
+14		308	Memory leak in a .NET app	14-troubleshooting/memory-leak-in-a-dotnet-app.md	written
+14		309	High CPU and thread pool starvation	14-troubleshooting/high-cpu-and-thread-pool-starvation.md	written
+14		310	Deadlocks in code and in the database	14-troubleshooting/deadlocks-in-code-and-in-the-database.md	written
+14		311	A slow SQL query in production	14-troubleshooting/a-slow-sql-query-in-production.md	written
+14		312	A slow Angular page and a large bundle	14-troubleshooting/a-slow-angular-page-and-a-large-bundle.md	written
+14		313	Diagnostic tools	14-troubleshooting/diagnostic-tools.md	written
+14		314	Caching to reduce load	14-troubleshooting/caching-to-reduce-load.md	written
+14		315	Handling a production incident	14-troubleshooting/handling-a-production-incident.md	written
+14		316	Writing a postmortem	14-troubleshooting/writing-a-postmortem.md	written
+15		317	How to run a design round	15-system-design/how-to-run-a-design-round.md	written
+15		318	Building blocks: load balancers and CDN	15-system-design/building-blocks-load-balancers-and-cdn.md	written
+15		319	Building blocks: caches and queues	15-system-design/building-blocks-caches-and-queues.md	written
+15		320	Databases at scale: replication and sharding	15-system-design/databases-at-scale-replication-and-sharding.md	written
+15		321	Databases at scale: CAP and consistency	15-system-design/databases-at-scale-cap-and-consistency.md	written
+15		322	Design a URL shortener	15-system-design/design-a-url-shortener.md	written
+15		323	Design a rate limiter	15-system-design/design-a-rate-limiter.md	written
+15		324	Design a notification service	15-system-design/design-a-notification-service.md	written
+15		325	Design e-commerce orders	15-system-design/design-e-commerce-orders.md	written
+15		326	Design file storage	15-system-design/design-file-storage.md	written
+15		327	Design a leave and attendance system	15-system-design/design-a-leave-and-attendance-system.md	written
+15		328	Design ticket booking	15-system-design/design-ticket-booking.md	written
+15		329	Design a chat app	15-system-design/design-a-chat-app.md	written
+15		330	LLD: parking lot	15-system-design/lld-parking-lot.md	written
+15		331	LLD: library management	15-system-design/lld-library-management.md	written
+15		332	LLD: elevator	15-system-design/lld-elevator.md	written
+15		333	LLD: splitting expenses	15-system-design/lld-splitting-expenses.md	written
+16		334	How to approach a problem	16-coding-round/how-to-approach-a-problem.md	written
+16		335	Time and space complexity	16-coding-round/time-and-space-complexity.md	written
+16		336	Arrays and strings	16-coding-round/arrays-and-strings.md	written
+16		337	Hashing and dictionaries	16-coding-round/hashing-and-dictionaries.md	written
+16		338	Two pointers and sliding window	16-coding-round/two-pointers-and-sliding-window.md	written
+16		339	Stacks and queues	16-coding-round/stacks-and-queues.md	written
+16		340	Linked lists	16-coding-round/linked-lists.md	written
+16		341	Trees and graphs	16-coding-round/trees-and-graphs.md	written
+16		342	Recursion and simple dynamic programming	16-coding-round/recursion-and-simple-dynamic-programming.md	written
+16		343	Sorting and searching	16-coding-round/sorting-and-searching.md	written
+16		344	Must-do problems 1 to 25	16-coding-round/must-do-problems-1-to-25.md	written
+16		345	Must-do problems 26 to 50	16-coding-round/must-do-problems-26-to-50.md	written
+17		346	Tell me about yourself	17-behavioural/tell-me-about-yourself.md	written
+17		347	Explaining your current project	17-behavioural/explaining-your-current-project.md	written
+17		348	The STAR method	17-behavioural/the-star-method.md	written
+17		349	Behavioural: conflict and disagreement	17-behavioural/behavioural-conflict-and-disagreement.md	written
+17		350	Behavioural: failure and production incidents	17-behavioural/behavioural-failure-and-production-incidents.md	written
+17		351	Behavioural: deadlines and pressure	17-behavioural/behavioural-deadlines-and-pressure.md	written
+17		352	Behavioural: ownership, mentoring and learning	17-behavioural/behavioural-ownership-mentoring-and-learning.md	written
+17		353	Why are you leaving; gaps and breaks	17-behavioural/why-are-you-leaving-gaps-and-breaks.md	written
+17		354	Strengths and weaknesses	17-behavioural/strengths-and-weaknesses.md	written
+17		355	Agile and Scrum	17-behavioural/agile-and-scrum.md	written
+17		356	Working with clients in service companies	17-behavioural/working-with-clients-in-service-companies.md	written
+17		357	Salary, offers, notice period and counter-offers	17-behavioural/salary-offers-notice-period-and-counter-offers.md	written
+17		358	Questions to ask the interviewer	17-behavioural/questions-to-ask-the-interviewer.md	written
+17		359	HR round basics	17-behavioural/hr-round-basics.md	written
+18		360	What changes in a lead-level interview	18-lead-architect/what-changes-in-a-lead-level-interview.md	written
+18		361	Code reviews and coding standards	18-lead-architect/code-reviews-and-coding-standards.md	written
+18		362	Mentoring and hiring	18-lead-architect/mentoring-and-hiring.md	written
+18		363	Estimation and planning	18-lead-architect/estimation-and-planning.md	written
+18		364	Leading through a production incident	18-lead-architect/leading-through-a-production-incident.md	written
+18		365	Technical decisions and ADRs	18-lead-architect/technical-decisions-and-adrs.md	written
+18		366	Talking with managers, clients and other teams	18-lead-architect/talking-with-managers-clients-and-other-teams.md	written
+18		367	Presenting a system you built	18-lead-architect/presenting-a-system-you-built.md	written
+18		368	Choosing technology	18-lead-architect/choosing-technology.md	written
+18		369	Using AI coding assistants at work	18-lead-architect/using-ai-coding-assistants-at-work.md	written
+19		370	"How to answer ""what's new"" questions"	19-versions/how-to-answer-what-s-new-questions.md	written
+19		371	.NET Framework 1.0 to 4.8.1 timeline	19-versions/dotnet-framework-1-0-to-4-8-1-timeline.md	written
+19		372	.NET Framework 4.5 to 4.8: what changed	19-versions/dotnet-framework-4-5-to-4-8-what-changed.md	written
+19		373	.NET Core 1.0 to 3.1	19-versions/dotnet-core-1-0-to-3-1.md	written
+19		374	.NET 5	19-versions/dotnet-5.md	written
+19		375	.NET 6	19-versions/dotnet-6.md	written
+19		376	.NET 7	19-versions/dotnet-7.md	written
+19		377	.NET 8	19-versions/dotnet-8.md	written
+19		378	.NET 9	19-versions/dotnet-9.md	written
+19		379	.NET 10	19-versions/dotnet-10.md	written
+19		380	.NET 11	19-versions/dotnet-11.md	written
+19		381	C# versions timeline	19-versions/csharp-versions-timeline.md	written
+19		382	C# 2 to 6	19-versions/csharp-2-to-6.md	written
+19		383	C# 7.x	19-versions/csharp-7-x.md	written
+19		384	C# 8 to 10	19-versions/csharp-8-to-10.md	written
+19		385	C# 11 and later	19-versions/csharp-11-and-later.md	written
+19		386	ASP.NET history	19-versions/aspdotnet-history.md	written
+19		387	Entity Framework history	19-versions/entity-framework-history.md	written
+19		388	AngularJS to Angular 2: why the rewrite	19-versions/angularjs-to-angular-2-why-the-rewrite.md	written
+19		389	Angular 2 to 14	19-versions/angular-2-to-14.md	written
+19		390	Angular 15	19-versions/angular-15.md	written
+19		391	Angular 16	19-versions/angular-16.md	written
+19		392	Angular 17	19-versions/angular-17.md	written
+19		393	Angular 18	19-versions/angular-18.md	written
+19		394	Angular 19	19-versions/angular-19.md	written
+19		395	Angular 20	19-versions/angular-20.md	written
+19		396	Angular 21	19-versions/angular-21.md	written
+19		397	Angular 22	19-versions/angular-22.md	written
+19		398	TypeScript and RxJS versions that matter	19-versions/typescript-and-rxjs-versions-that-matter.md	written
+19		399	SQL Server versions	19-versions/sql-server-versions.md	written
+20		400	Cheat sheet: C#	20-revision/cheat-sheet-csharp.md	written
+20		401	Cheat sheet: classic .NET Framework	20-revision/cheat-sheet-classic-dotnet-framework.md	written
+20		402	Cheat sheet: ASP.NET Core	20-revision/cheat-sheet-aspdotnet-core.md	written
+20		403	Cheat sheet: SQL	20-revision/cheat-sheet-sql.md	written
+20		404	Cheat sheet: Entity Framework	20-revision/cheat-sheet-entity-framework.md	written
+20		405	Cheat sheet: Angular	20-revision/cheat-sheet-angular.md	written
+20		406	Cheat sheet: RxJS	20-revision/cheat-sheet-rxjs.md	written
+20		407	Cheat sheet: JavaScript and TypeScript	20-revision/cheat-sheet-javascript-and-typescript.md	written
+20		408	Cheat sheet: system design	20-revision/cheat-sheet-system-design.md	written
+20		409	Mock interview: .NET backend	20-revision/mock-interview-dotnet-backend.md	written
+20		410	Mock interview: Angular	20-revision/mock-interview-angular.md	written
+20		411	Mock interview: full stack	20-revision/mock-interview-full-stack.md	written
+20		412	Mock interview: tech lead	20-revision/mock-interview-tech-lead.md	written
+20		413	Question index	20-revision/question-index.md	written

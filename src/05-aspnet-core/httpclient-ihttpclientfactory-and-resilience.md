@@ -361,7 +361,5 @@ In a controller, add a `CancellationToken ct` parameter. ASP.NET Core binds it t
 - Prefer typed clients. They are transient; do not keep them in a singleton.
 - Retry short errors with backoff; use a circuit breaker for longer outages; set timeouts.
 - .NET 8+: `AddStandardResilienceHandler()`. Retry only idempotent calls.
-</content>
-</invoke>
 <invoke name="Bash">
 <parameter name="command">cd /mnt/project-files/dotnet-angular-interview-book; python3 tools/check/check_pages.py src/05-aspnet-core/httpclient-ihttpclientfactory-and-resilience.md

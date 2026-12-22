@@ -1,0 +1,5 @@
+/* Small additions for an easy-to-read reference. */
+.content main { font-size: 1.02em; line-height: 1.7; }
+.content blockquote:first-of-type { font-size: 0.9em; }
+details { margin: 0.5em 0 1em; padding: 0.4em 0.8em; border-left: 3px solid var(--quote-border); background: var(--quote-bg); }
+details > summary { cursor: pointer; font-weight: 600; }

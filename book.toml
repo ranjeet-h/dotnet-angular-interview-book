@@ -1,0 +1,26 @@
+[book]
+title = ".NET and Angular Interview Book"
+authors = ["Ranjeet Harishchandre"]
+description = "An easy-English interview reference for .NET (Framework 4.x to the latest) and Angular full stack developers"
+language = "en"
+src = "src"
+
+[build]
+build-dir = "book"
+create-missing = false
+
+[output.html]
+no-section-label = true
+smart-punctuation = true
+git-repository-url = "https://github.com/ranjeet-h/dotnet-angular-interview-book"
+git-repository-icon = "fa-github"
+site-url = "/dotnet-angular-interview-book/"
+additional-css = ["styles/navigation.css", "styles/book.css"]
+additional-js = ["theme/mermaid.min.js", "theme/mermaid-init.js"]
+
+[output.html.fold]
+enable = true
+level = 0
+
+[output.html.search]
+enable = true

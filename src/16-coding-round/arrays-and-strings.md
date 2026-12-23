@@ -366,6 +366,22 @@ Ask before you change the input. The caller may still need the old values. At wo
 
 **Avoid saying:** "In place means no variables."
 
+### Q4. What does `ref` change when you pass an array to a method?
+
+**Say this first:** Without `ref`, the method can change the items but cannot replace the array. With `ref`, it can point the caller to a new array.
+
+<details>
+<summary>Deeper answer</summary>
+
+An array is a reference type. The method gets a copy of the reference. `Array.Resize` takes `ref` because it creates a new array.
+
+</details>
+
+**Follow-ups:**
+- What happens if the method assigns a new array without `ref`?
+
+**Avoid saying:** "Arrays are passed by value, so changes are lost."
+
 ## Common mistakes
 
 - Using `<=` with `Length` and reading past the end of the array.
@@ -448,19 +464,3 @@ Say the meaning of each variable as you create it. "This is the next place to wr
 Say when you use a built-in method. Then offer to write it by hand if they want.
 
 After the last line, do not wait to be asked. Run your example by hand and name the edge cases.
-
-### Q4. What does `ref` change when you pass an array to a method?
-
-**Say this first:** Without `ref`, the method can change the items but cannot replace the array. With `ref`, it can point the caller to a new array.
-
-<details>
-<summary>Deeper answer</summary>
-
-An array is a reference type. The method gets a copy of the reference. `Array.Resize` takes `ref` because it creates a new array.
-
-</details>
-
-**Follow-ups:**
-- What happens if the method assigns a new array without `ref`?
-
-**Avoid saying:** "Arrays are passed by value, so changes are lost."

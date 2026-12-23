@@ -363,6 +363,22 @@ Draw three boxes and arrows while you explain. Test with zero, one and two nodes
 
 **Avoid saying:** "I never make pointer mistakes."
 
+### Q4. Why do interviewers like linked list problems?
+
+**Say this first:** They test careful thinking about references. Real code rarely needs them written by hand.
+
+<details>
+<summary>Deeper answer</summary>
+
+The same care helps with tree links and object graphs. Say what `head.Next = previous` changes, and what still points to the old node.
+
+</details>
+
+**Follow-ups:**
+- Who frees a removed node in .NET?
+
+**Avoid saying:** "I must delete the node by hand." The garbage collector frees it.
+
 ## Common mistakes
 
 - Returning the old head after reversing.
@@ -397,19 +413,3 @@ public static ListNode Build(params int[] values)
 ```
 
 Test with an empty list, one node, two nodes and an odd and even length.
-
-### Q4. Why do interviewers like linked list problems?
-
-**Say this first:** They test careful thinking about references. Real code rarely needs them written by hand.
-
-<details>
-<summary>Deeper answer</summary>
-
-The same care helps with tree links and object graphs. Say what `head.Next = previous` changes, and what still points to the old node.
-
-</details>
-
-**Follow-ups:**
-- Who frees a removed node in .NET?
-
-**Avoid saying:** "I must delete the node by hand." The garbage collector frees it.

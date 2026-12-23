@@ -203,6 +203,22 @@ Speak privately first. Give a number where you can, such as extra weeks or month
 
 **Avoid saying:** "I implement it badly to prove my point."
 
+### Q10. Who approves an ADR?
+
+**Say this first:** The people who must live with the result comment on it. One named owner accepts it, usually a lead or architect. The status shows that it is agreed.
+
+<details>
+<summary>Deeper answer</summary>
+
+Keep the review time short, for example three working days. Silence should not block it. For choices that touch security or many teams, add those owners as reviewers.
+
+</details>
+
+**Follow-ups:**
+- What if nobody comments?
+
+**Avoid saying:** "Only the architect decides, and nobody else reads it."
+
 ## A full ADR example
 
 ```markdown
@@ -249,22 +265,6 @@ A small table makes a review faster. Example for the outbox decision:
 4. Read the list with each new joiner.
 
 Do not write fifty records about the past. Write old ones only when someone asks the question again.
-
-### Q10. Who approves an ADR?
-
-**Say this first:** The people who must live with the result comment on it. One named owner accepts it, usually a lead or architect. The status shows that it is agreed.
-
-<details>
-<summary>Deeper answer</summary>
-
-Keep the review time short, for example three working days. Silence should not block it. For choices that touch security or many teams, add those owners as reviewers.
-
-</details>
-
-**Follow-ups:**
-- What if nobody comments?
-
-**Avoid saying:** "Only the architect decides, and nobody else reads it."
 
 ## Mistakes in real projects
 

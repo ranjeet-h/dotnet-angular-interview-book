@@ -385,6 +385,22 @@ The default for a class compares references. Two objects with the same data are 
 
 **Avoid saying:** "A lock is never needed with it." Several calls in a row are still not one atomic step.
 
+### Q4. How would you count words in a large text file?
+
+**Say this first:** I read it line by line and count in a dictionary. I do not load the whole file into memory.
+
+<details>
+<summary>Deeper answer</summary>
+
+`File.ReadLines` reads lazily, one line at a time. `File.ReadAllLines` loads everything. Decide how to treat punctuation and capital letters.
+
+</details>
+
+**Follow-ups:**
+- What if the file does not fit on one machine?
+
+**Avoid saying:** "I read the full text into one string."
+
 ## Common mistakes
 
 - Using `dictionary[key]` for a key that may be missing. It throws `KeyNotFoundException`. Use `TryGetValue`.
@@ -414,19 +430,3 @@ The default for a class compares references. Two objects with the same data are 
 | Many threads | `ConcurrentDictionary<TKey,TValue>` |
 
 `ToLookup` builds the groups at once. A missing key gives an empty group, not an exception. That makes read code shorter.
-
-### Q4. How would you count words in a large text file?
-
-**Say this first:** I read it line by line and count in a dictionary. I do not load the whole file into memory.
-
-<details>
-<summary>Deeper answer</summary>
-
-`File.ReadLines` reads lazily, one line at a time. `File.ReadAllLines` loads everything. Decide how to treat punctuation and capital letters.
-
-</details>
-
-**Follow-ups:**
-- What if the file does not fit on one machine?
-
-**Avoid saying:** "I read the full text into one string."

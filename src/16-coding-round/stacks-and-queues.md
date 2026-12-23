@@ -387,6 +387,22 @@ On .NET Framework you write a heap, use a sorted structure or add a package. Ite
 
 **Avoid saying:** "A priority queue keeps insertion order for ties."
 
+### Q4. How do you design a simple job queue in a web API?
+
+**Say this first:** The request adds a job to a queue, and a background service takes jobs one at a time. The caller gets a quick reply.
+
+<details>
+<summary>Deeper answer</summary>
+
+In ASP.NET Core, a `Channel<T>` with a `BackgroundService` does this inside one process. Jobs are lost on restart. For important work, use a durable queue such as Azure Service Bus.
+
+</details>
+
+**Follow-ups:**
+- How do you avoid running a job twice?
+
+**Avoid saying:** "I start a thread in the controller and forget it."
+
 ## Common mistakes
 
 - Calling `Pop` or `Peek` on an empty stack.
@@ -410,19 +426,3 @@ For undo and redo, a new action must clear the redo stack. Interviewers like to 
 - "Most recent first", "undo" or "matching pairs": use a stack.
 - "In arrival order", "level by level" or "waiting line": use a queue.
 - "Most urgent first": use a priority queue.
-
-### Q4. How do you design a simple job queue in a web API?
-
-**Say this first:** The request adds a job to a queue, and a background service takes jobs one at a time. The caller gets a quick reply.
-
-<details>
-<summary>Deeper answer</summary>
-
-In ASP.NET Core, a `Channel<T>` with a `BackgroundService` does this inside one process. Jobs are lost on restart. For important work, use a durable queue such as Azure Service Bus.
-
-</details>
-
-**Follow-ups:**
-- How do you avoid running a job twice?
-
-**Avoid saying:** "I start a thread in the controller and forget it."

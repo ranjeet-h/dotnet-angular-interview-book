@@ -368,6 +368,22 @@ Loading all rows and sorting in C# wastes memory and network. In EF Core, call `
 
 **Avoid saying:** "I call `ToList()` first, then sort."
 
+### Q4. Can you write quicksort in words?
+
+**Say this first:** Pick a pivot and move smaller items before it and larger items after it. Then sort both sides the same way.
+
+<details>
+<summary>Deeper answer</summary>
+
+A poor pivot, such as the first item of sorted data, gives O(n²). A random pivot makes that very unlikely.
+
+</details>
+
+**Follow-ups:**
+- Why is it often fast in practice?
+
+**Avoid saying:** "Quicksort is always the fastest."
+
 ## Common mistakes
 
 - Using `(low + high) / 2`, which can overflow.
@@ -396,19 +412,3 @@ Insertion sort is quick for tiny or nearly sorted lists. Counting sort needs who
 | Count how often a value appears in sorted data | First and last position |
 | Find the missing number in sorted data | Binary search on value minus index |
 | Merge overlapping meetings | Sort by start time, then join |
-
-### Q4. Can you write quicksort in words?
-
-**Say this first:** Pick a pivot and move smaller items before it and larger items after it. Then sort both sides the same way.
-
-<details>
-<summary>Deeper answer</summary>
-
-A poor pivot, such as the first item of sorted data, gives O(n²). A random pivot makes that very unlikely.
-
-</details>
-
-**Follow-ups:**
-- Why is it often fast in practice?
-
-**Avoid saying:** "Quicksort is always the fastest."

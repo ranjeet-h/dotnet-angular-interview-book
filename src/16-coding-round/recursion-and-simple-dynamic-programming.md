@@ -359,6 +359,22 @@ With coins 1, 3 and 4, taking the biggest first fails for 6. If you cannot prove
 
 **Avoid saying:** "Greedy is faster, so I use it."
 
+### Q4. Where have you used recursion at work?
+
+**Say this first:** For tree-shaped data, such as menus, folders or comment replies. I keep a depth limit.
+
+<details>
+<summary>Deeper answer</summary>
+
+Give one real case from your project. Say how deep the data can get. If users control the data, explain how you stop loops.
+
+</details>
+
+**Follow-ups:**
+- How would you do the same in T-SQL?
+
+**Avoid saying:** "Never. Recursion is only for interviews."
+
 ## Common mistakes
 
 - Forgetting the base case for 0.
@@ -385,19 +401,3 @@ With coins 1, 3 and 4, taking the biggest first fails for 6. If you cannot prove
 | 0/1 knapsack | Best value for each weight |
 
 Each one follows the five steps above. Start with the plain recursion if the formula is not clear.
-
-### Q4. Where have you used recursion at work?
-
-**Say this first:** For tree-shaped data, such as menus, folders or comment replies. I keep a depth limit.
-
-<details>
-<summary>Deeper answer</summary>
-
-Give one real case from your project. Say how deep the data can get. If users control the data, explain how you stop loops.
-
-</details>
-
-**Follow-ups:**
-- How would you do the same in T-SQL?
-
-**Avoid saying:** "Never. Recursion is only for interviews."

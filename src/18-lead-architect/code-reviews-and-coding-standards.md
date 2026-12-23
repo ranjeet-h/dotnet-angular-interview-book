@@ -37,7 +37,7 @@ Let tools check style. Let people check design, correctness and safety.
 An `.editorconfig` file makes the style rules part of the repository (.NET 5 and later SDK projects):
 
 ```ini
-# Fail the build on problems that cause real bugs
+# Set how serious each rule is for this team
 [*.cs]
 # ConfigureAwait is not needed in ASP.NET Core app code
 dotnet_diagnostic.CA2007.severity = none

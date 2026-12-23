@@ -194,6 +194,38 @@ Put the dependency on the plan as its own item. Check it in a weekly sync. Have 
 
 **Avoid saying:** "The goal is to finish all the points."
 
+### Q10. How much buffer do you keep?
+
+**Say this first:** I plan below full capacity, because support and bugs always come. The share comes from our own history, not a fixed rule.
+
+<details>
+<summary>Deeper answer</summary>
+
+Look at the last few sprints. Count the unplanned work. If it was about a quarter, leave about a quarter free. Say this openly, so the buffer is not treated as spare time.
+
+</details>
+
+**Follow-ups:**
+- What if the manager removes the buffer?
+
+**Avoid saying:** "We never add buffer. It is waste."
+
+### Q11. How do you estimate a bug?
+
+**Say this first:** I time box the search first, because the cause is unknown. Once I know the cause, I estimate the fix, tests and release.
+
+<details>
+<summary>Deeper answer</summary>
+
+Say: "I will spend four hours to find it, then tell you what I see." A bug you cannot reproduce needs logging first. That is a task of its own.
+
+</details>
+
+**Follow-ups:**
+- What if it is a blocker for users?
+
+**Avoid saying:** "All bugs take one day."
+
 ## A worked estimate
 
 The request is "Let users upload claim documents." Break it down before giving a number.
@@ -234,38 +266,6 @@ Suppose the last four sprints finished 28, 34, 25 and 31 points. The average is 
 | Fast | 34 | 5 |
 
 Say "five to six sprints". Then add that new scope moves the date. A burn-up chart shows both finished work and added work.
-
-### Q10. How much buffer do you keep?
-
-**Say this first:** I plan below full capacity, because support and bugs always come. The share comes from our own history, not a fixed rule.
-
-<details>
-<summary>Deeper answer</summary>
-
-Look at the last few sprints. Count the unplanned work. If it was about a quarter, leave about a quarter free. Say this openly, so the buffer is not treated as spare time.
-
-</details>
-
-**Follow-ups:**
-- What if the manager removes the buffer?
-
-**Avoid saying:** "We never add buffer. It is waste."
-
-### Q11. How do you estimate a bug?
-
-**Say this first:** I time box the search first, because the cause is unknown. Once I know the cause, I estimate the fix, tests and release.
-
-<details>
-<summary>Deeper answer</summary>
-
-Say: "I will spend four hours to find it, then tell you what I see." A bug you cannot reproduce needs logging first. That is a task of its own.
-
-</details>
-
-**Follow-ups:**
-- What if it is a blocker for users?
-
-**Avoid saying:** "All bugs take one day."
 
 ## Mistakes in real projects
 

@@ -58,7 +58,7 @@ Inside Action, use this order:
 | 10:55 | Failed claims checked and listed for retry | Developer A |
 | 11:00 | Closing message sent. Review booked | Lead |
 
-Notice two things. The roll back was decided before the cause was fully known. Someone also checked the damaged data after service returned.
+Notice two things. The rollback was decided before the cause was fully known. Someone also checked the damaged data after service returned.
 
 ## Roles on the call
 

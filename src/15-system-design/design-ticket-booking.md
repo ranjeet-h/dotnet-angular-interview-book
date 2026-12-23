@@ -54,6 +54,7 @@ CREATE TABLE ShowSeats (
     Status    varchar(10) NOT NULL DEFAULT 'Available',
     HeldBy    int NULL,
     HeldUntil datetime2 NULL,
+    HoldId    uniqueidentifier NULL,   -- one value for all seats of one attempt
     CONSTRAINT PK_ShowSeats PRIMARY KEY (ShowId, SeatNo)
 );
 ```
@@ -78,7 +79,8 @@ Confirm after the payment webhook.
 
 ```sql
 UPDATE ShowSeats SET Status = 'Booked', HeldUntil = NULL
-WHERE ShowId = @showId AND HeldBy = @userId AND Status = 'Held';
+WHERE ShowId = @showId AND HeldBy = @userId AND Status = 'Held'
+  AND HeldUntil >= SYSUTCDATETIME();
 ```
 
 If this changes fewer rows than expected, the hold was lost. Refund the payment.
@@ -115,7 +117,7 @@ await tx.CommitAsync(ct);
 return Results.Ok(new { holdId });
 ```
 
-`HoldId` is an extra column. It ties seats to one attempt, so a later hold by the same user is not mixed up.
+`HoldId` ties seats to one attempt, so a later hold by the same user is not mixed up.
 
 ### Confirming
 

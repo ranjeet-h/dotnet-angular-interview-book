@@ -57,6 +57,7 @@ CREATE TABLE LeaveLedger (
     LeaveType   varchar(10) NOT NULL,
     Days        decimal(5,1) NOT NULL,   -- positive credit, negative debit
     RequestId   int NULL,
+    AccrualMonth date NULL,              -- filled only for monthly credits
     CreatedAt   datetime2 NOT NULL DEFAULT SYSUTCDATETIME()
 );
 
@@ -96,16 +97,7 @@ Example numbers: 5,000 employees, two punches a day each. That is 10,000 punches
 
 ### The request states
 
-```mermaid
-stateDiagram-v2
-    [*] --> Pending
-    Pending --> Approved
-    Pending --> Rejected
-    Pending --> Cancelled
-    Approved --> Cancelled
-```
-
-Rejected and cancelled requests add a reversing ledger entry. Nothing is deleted.
+A request moves through the states in the second diagram above. Rejected and cancelled requests add a reversing ledger entry. Nothing is deleted.
 
 ### Counting leave days
 
@@ -143,7 +135,7 @@ Run it in the same transaction as the insert, with a lock as above. Otherwise tw
 ```sql
 CREATE UNIQUE INDEX UX_Accrual
 ON LeaveLedger (EmployeeId, LeaveType, AccrualMonth)
-WHERE AccrualMonth IS NOT NULL;   -- AccrualMonth: an extra date column for credits
+WHERE AccrualMonth IS NOT NULL;   -- only monthly credits must be unique
 ```
 
 A job in Azure Functions with a timer trigger can add credits. Running it twice changes nothing.

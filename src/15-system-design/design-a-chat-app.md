@@ -114,6 +114,8 @@ The writes are modest. The hard part is keeping 20,000 open connections and deli
 -- Conversations keeps the last number used. One statement, so no two senders get the same.
 DECLARE @out TABLE (Seq bigint);
 
+SET XACT_ABORT ON;   -- a failed insert also undoes the number, so no gap appears
+
 BEGIN TRAN;
 UPDATE Conversations
 SET LastSeq = LastSeq + 1

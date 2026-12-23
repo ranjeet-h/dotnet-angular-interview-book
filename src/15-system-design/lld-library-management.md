@@ -149,7 +149,7 @@ Faculty members could get another policy. The service does not change.
 Store who the copy is held for. Only that member may borrow it.
 
 ```csharp
-public void HandOver(BookCopy copy, Member member)
+public Loan HandOver(BookCopy copy, Member member, DateOnly today)
 {
     lock (_gate)
     {
@@ -157,14 +157,18 @@ public void HandOver(BookCopy copy, Member member)
         if (copy.Status != CopyStatus.OnHold || queue is null || queue.Count == 0
             || queue.Peek() != member)
             throw new InvalidOperationException("This copy is not held for you");
+        if (member.ActiveLoans >= _policy.MaxBooks(member))
+            throw new InvalidOperationException("Loan limit reached"); // keeps the place in the queue
 
         queue.Dequeue();
-        copy.Status = CopyStatus.Available;   // Lend can now run for this member
+        copy.Status = CopyStatus.Available;   // nobody else can see this: we still hold the lock
+        return Lend(copy, member, today);
     }
 }
 ```
 
-`lock` is re-entrant for the same thread. So a method that holds it may call `Lend`.
+`lock` is re-entrant for the same thread. So `HandOver` may call `Lend` while it holds the lock.
+If `HandOver` released the lock first, another member could take the copy.
 
 ### The same design with a database
 

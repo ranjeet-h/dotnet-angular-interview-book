@@ -421,7 +421,7 @@ People think `@if` hides the element like `display: none`. It does not. It destr
 
 ## Puzzle 8: changing a value in `ngAfterViewInit`
 
-The app runs in development mode. What does the screen show, and what appears in the console?
+The app runs in development mode. The component uses the Default change detection strategy, called Eager in newer versions. That is the default up to Angular 21. What does the screen show at first, and what appears in the console?
 
 ## The code
 
@@ -441,9 +441,10 @@ export class AppComponent implements AfterViewInit {
 <details>
 <summary>Show the answer</summary>
 
-- The screen shows `Loading`.
+- The screen shows `Loading` at first. With zone.js, another check often runs soon after, and then you may see `Ready`.
 - The console shows an error like this: `NG0100: ExpressionChangedAfterItHasBeenCheckedError: Expression has changed after it was checked. Previous value: 'Loading'. Current value: 'Ready'.`
-- In a production build there is no error, but the screen still shows `Loading` until something else starts change detection.
+- In a production build there is no error. The screen still shows the old value until something else starts change detection.
+- In Angular 22, components are `OnPush` unless you say otherwise. Then there is no error, and the screen stays on `Loading`.
 
 </details>
 
@@ -452,7 +453,7 @@ export class AppComponent implements AfterViewInit {
 1. Angular checks the template. It writes `Loading` into the `<p>`.
 2. The view is done, so `ngAfterViewInit` runs. It changes `message` to `Ready`. But the DOM was already updated for this pass.
 3. In development mode, Angular runs a second check pass to find this kind of bug. It sees `message` is now different from what it rendered.
-4. So it throws `NG0100`. Production builds skip the second pass, so they show no error. The screen is still wrong, though.
+4. So it reports `NG0100`. Production builds skip the second pass, so they show no error. The bug is still there, though.
 5. Fix: set the value earlier, in the constructor or `ngOnInit`. If the value comes from a `@ViewChild` that is not inside `@if`, use `@ViewChild('ref', { static: true })`. Then the child is ready in `ngOnInit`.
 
 ## What it tests
@@ -466,5 +467,6 @@ People wrap the change in `setTimeout` to hide the error. That works, but it cau
 ## Remember this
 
 - `NG0100` means a value changed after Angular rendered it in the same pass.
+- `OnPush` views that are not marked for check are not re-checked. So the error can hide, and the screen stays old.
 - It appears only in development mode, but the bug is real in production too.
 - Fix the order: set the value in `ngOnInit`, or use `static: true` for a view child.

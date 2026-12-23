@@ -26,7 +26,7 @@ An **interceptor** is a function that sits between your code and the network. It
 1. Your service calls `this.http.get<Order[]>('/api/orders')`. Nothing is sent yet. HttpClient returns a **cold observable**, which means it does nothing until someone subscribes.
 2. A component subscribes, often with the `async` pipe. Now Angular builds an `HttpRequest` object.
 3. The request passes through each interceptor in the order you listed them. Each one can change it or stop it.
-4. The last step is the **backend**, the code that really talks to the browser. By default it uses `XMLHttpRequest`. With `withFetch()`, it uses the browser `fetch` API.
+4. The last step is the **backend**, the code that really talks to the browser. In Angular 22, it uses the browser `fetch` API by default. Before 22, the default was `XMLHttpRequest`, and `withFetch()` switched to `fetch`.
 5. The response comes back through the same interceptors, in reverse order.
 6. Your code gets the JSON body as an object. If the status is 400 or above, it gets an `HttpErrorResponse` in the error callback.
 
@@ -88,7 +88,7 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provideHttpClient(
       withInterceptors([authInterceptor, loadingInterceptor, errorInterceptor]), // order matters
-      withFetch() // optional; recommended when you use SSR
+      withFetch() // Angular 21 and earlier; in Angular 22 fetch is already the default
     ),
   ],
 };
@@ -178,7 +178,8 @@ providers: [{ provide: HTTP_INTERCEPTORS, useClass: AuthInterceptor, multi: true
 | Angular 4.3 to 14 | `HttpClient` from `@angular/common/http`, with `HttpClientModule`. Class-based interceptors with `HTTP_INTERCEPTORS`. `@angular/http` was deprecated in 5 and removed in 8. `HttpContext` came in 12. | "Most apps I worked on used `HttpClientModule` and class interceptors." |
 | Angular 15 to 17 | `provideHttpClient()` for standalone apps. Functional interceptors with `withInterceptors()`. `withInterceptorsFromDi()` keeps old class interceptors working. Angular 16 adds `withFetch()`. | "New code uses functional interceptors. They are plain functions that use `inject()`." |
 | Angular 18 to 20 | `HttpClientModule` is deprecated. Use `provideHttpClient()`, also in NgModule apps. `httpResource` arrives in 19.2 for reading data as signals. | "We moved from `HttpClientModule` to `provideHttpClient` during an upgrade." |
-| Angular 21 and later | `HttpClient` is provided by default. You still call `provideHttpClient(...)` to add interceptors or `withFetch()`. Check the docs for your version. | "Interceptors work the same way. Only the setup became shorter." |
+| Angular 21 | `HttpClient` is provided by default. You still call `provideHttpClient(...)` to add interceptors or `withFetch()`. | "Interceptors work the same way. Only the setup became shorter." |
+| Angular 22 and later | `fetch` is the default backend, so `withFetch()` is deprecated. Add `withXhr()` if you need upload progress. | "In 22, `fetch` is the default. For upload progress we switch back to XHR." |
 
 ## Interview questions
 
@@ -191,7 +192,7 @@ providers: [{ provide: HTTP_INTERCEPTORS, useClass: AuthInterceptor, multi: true
 
 With HttpClient I get typed responses, like `get<Order[]>`. I get request cancellation when I unsubscribe, for example with `switchMap`. I get interceptors for tokens and errors, and `HttpTestingController` for unit tests. It also throws an error for 4xx and 5xx statuses. `fetch` only rejects on network failure, so you must check `response.ok` yourself.
 
-Since Angular 16, `withFetch()` makes HttpClient use `fetch` under the hood. You keep the same HttpClient API. The Angular docs recommend it for server-side rendering. One limit: the fetch backend does not report upload progress.
+Under the hood, HttpClient uses `fetch` or `XMLHttpRequest`. From Angular 16 to 21, you chose `fetch` with `withFetch()`. From Angular 22, `fetch` is the default. You keep the same HttpClient API. One limit: the fetch backend does not report upload progress. For that, use `withXhr()`.
 
 </details>
 
@@ -199,7 +200,7 @@ Since Angular 16, `withFetch()` makes HttpClient use `fetch` under the hood. You
 - Does `get<Order[]>` check that the server really sent orders? (No. It is only a TypeScript type.)
 - How do you download a file? (`responseType: 'blob'`)
 
-**Avoid saying:** "HttpClient is a wrapper over jQuery AJAX." It is not. It uses `XMLHttpRequest` or `fetch`.
+**Avoid saying:** "HttpClient is a wrapper over jQuery AJAX." It is not. It uses `fetch` or `XMLHttpRequest`.
 
 ### Q2. What is an interceptor, and what have you used it for?
 

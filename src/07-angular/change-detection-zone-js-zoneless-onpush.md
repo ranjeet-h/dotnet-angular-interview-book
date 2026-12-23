@@ -232,6 +232,8 @@ Turn it on in one app or one module of a monorepo first, and test the main scree
 
 A getter like `get now() { return new Date(); }` returns a different value on each check, so it always throws. Fix the data flow, don't hide it. Set the value earlier, compute it with `computed`, or use a signal. `setTimeout` or `detectChanges()` can hide the error, but they add extra checks. The error shows only in dev mode, but the stale screen is a real bug in production.
 
+One trap: an OnPush view that is not marked dirty is not re-checked. So in OnPush code the same mistake can give no error, and the screen just stays old.
+
 </details>
 
 **Follow-ups:**

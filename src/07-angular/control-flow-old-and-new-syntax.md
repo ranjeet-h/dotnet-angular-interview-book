@@ -36,7 +36,7 @@ Think of a dabbawala sorting tiffins. If the box has a red mark, it goes to the 
 1. `@if (cond) { ... } @else if (other) { ... } @else { ... }`. Use `@if (user$ | async; as user)` to keep a value.
 2. `@for (item of items; track item.id) { ... } @empty { ... }`. `track` is required. `@empty` shows when the list is empty.
 3. Inside `@for`, you can use `$index`, `$count`, `$first`, `$last`, `$even` and `$odd`.
-4. `@switch (value) { @case ('a') { ... } @default { ... } }`. There is no fall-through between cases.
+4. `@switch (value) { @case ('a') { ... } @default { ... } }`. A case never falls through to the next one. Newer versions let you write several `@case` lines above one block.
 5. Blocks are part of the template language, so they need no import.
 6. `@let name = expression;` (Angular 18.1 and later) stores a value in the template, to avoid repeating a long expression.
 

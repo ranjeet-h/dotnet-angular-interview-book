@@ -244,6 +244,29 @@ Angular's docs describe `EventEmitter` for component outputs only. The new `outp
 
 **Avoid saying:** "Outputs bubble like DOM events." Angular outputs do not bubble.
 
+### Q8. What is the difference between view queries and content queries?
+
+**Say this first:** A view query finds things in the component's own template. A content query finds things the parent projected between its tags. View results are ready in `ngAfterViewInit`. Content results are ready in `ngAfterContentInit`.
+
+<details>
+<summary>Deeper answer</summary>
+
+```typescript
+// in <app-tabs>
+header = viewChild<ElementRef>('header');   // in the tabs' own template
+tabs = contentChildren(TabComponent);       // written by the parent inside <app-tabs>
+```
+
+With decorators, these are `@ViewChild` and `@ContentChildren`. A content query looks only at direct children by default. Set `descendants: true` to search deeper.
+
+</details>
+
+**Follow-ups:**
+- What type does `@ContentChildren` return? (a `QueryList`)
+- Why is a projected component not found with `viewChild`?
+
+**Avoid saying:** "They are the same." They search different templates.
+
 ## Mistakes in real projects
 
 1. **Mutating an input object.** The parent writes `order.status = 'Paid'`. The reference stays the same, so `ngOnChanges` and OnPush children do not update. Fix: pass a new object.

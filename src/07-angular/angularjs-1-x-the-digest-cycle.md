@@ -216,7 +216,7 @@ The error code is `$rootScope:infdig`. The message lists the last watchers that 
 | --- | --- | --- |
 | `$watch(exp, fn)` | A new reference or a new primitive value | Low |
 | `$watchCollection(exp, fn)` | Items added, removed or replaced, one level deep | Medium |
-| `$watch(exp, fn, true)` | Any nested change | High. It copies the whole object every digest. |
+| `$watch(exp, fn, true)` | Any nested change | High. It compares the whole object every digest, and copies it on each change. |
 
 `ng-repeat` uses `$watchCollection`. Use deep watch only for small objects.
 
@@ -226,7 +226,7 @@ The error code is `$rootScope:infdig`. The message lists the last watchers that 
 - What is `$watchGroup`?
 - Why is a deep watch on a 5,000-row array slow?
 
-**Avoid saying:** "Always use deep watch to be safe." It copies and compares the full object on every loop.
+**Avoid saying:** "Always use deep watch to be safe." It compares the full object on every loop.
 
 ### Q7. How do you make a slow AngularJS page faster?
 
@@ -276,7 +276,7 @@ See [Change detection: zone.js, zoneless, Default (Eager) and OnPush](change-det
 
 1. **`setTimeout` or jQuery events without `$apply`.** The screen updates late, on the next click. Fix: use `$timeout`, or wrap the change in `scope.$apply`.
 2. **The `$$phase` check.** It hides "digest already in progress" and leaves the screen out of sync. Fix: use `$timeout` or `$evalAsync`.
-3. **Deep watches on big objects.** Every digest copies and compares the whole object. Fix: watch one field, or use `$watchCollection`.
+3. **Deep watches on big objects.** Every digest compares the whole object, and copies it after each change. Fix: watch one field, or use `$watchCollection`.
 4. **Heavy functions in the template.** `{{ vm.calculateTotal() }}` runs on every digest loop. Fix: calculate once when data changes and store the result.
 5. **Watchers that never go away.** A watch on `$rootScope` from a controller keeps running after the view closes. Fix: call the remove function on `$destroy`.
 

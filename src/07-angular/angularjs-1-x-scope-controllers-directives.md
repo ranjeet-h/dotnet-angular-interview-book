@@ -313,6 +313,34 @@ When `ng-if` removes an element, its scope and watchers are destroyed. When it c
 
 **Avoid saying:** "They are the same." One changes the DOM, the other changes CSS.
 
+### Q10. What are filters, and why can a filter slow a page?
+
+**Say this first:** A filter formats a value in the view, like `{{ price | currency }}`. I write my own with `module.filter`. A filter in a template can run on every digest, so it must be quick. For heavy lists, I filter once in the controller.
+
+<details>
+<summary>Deeper answer</summary>
+
+```javascript
+angular.module('shop').filter('initials', function () {
+  return function (name) {
+    return (name || '').split(' ').map(function (p) { return p.charAt(0); }).join('');
+  };
+});
+// {{ user.name | initials }}
+```
+
+Built-in filters include `currency`, `date`, `filter`, `orderBy`, `limitTo` and `json`. AngularJS may skip a filter when its input is a primitive that did not change. With objects or arrays, it runs again on each digest.
+
+In modern Angular, filters became **pipes**. Angular has no built-in `filter` or `orderBy` pipe, for speed reasons.
+
+</details>
+
+**Follow-ups:**
+- What is the modern Angular version of a filter?
+- How do you use a filter inside a controller? (inject `$filter`)
+
+**Avoid saying:** "Filters run once." They can run many times.
+
 ## Mistakes in real projects
 
 1. **No dot in `ng-model`.** Values typed inside `ng-if` or `ng-repeat` never reach the parent. Fix: use `controllerAs` and bind to `vm.field`.

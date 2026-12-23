@@ -335,6 +335,30 @@ For upgrades, go one major version at a time: 16 to 17, then 17 to 18. The Angul
 
 **Avoid saying:** "I change the versions in `package.json` by hand." You miss the code migrations.
 
+### Q9. What are bundle budgets, and what do you do when a build fails on one?
+
+**Say this first:** A budget is a size limit in `angular.json`. The build warns or fails when a bundle grows past it. When it fails, I find what grew, then lazy load it or remove it. I raise the limit only with a clear reason.
+
+<details>
+<summary>Deeper answer</summary>
+
+```json
+"budgets": [
+  { "type": "initial", "maximumWarning": "500kB", "maximumError": "1MB" },
+  { "type": "anyComponentStyle", "maximumWarning": "4kB", "maximumError": "8kB" }
+]
+```
+
+`initial` is what the browser loads before the app starts. To find the cause, build with `ng build --stats-json`. Then open the stats file in a bundle analyzer. Common causes are a whole library imported for one function, or a page that should be lazy loaded.
+
+</details>
+
+**Follow-ups:**
+- How do you lazy load a route or part of a page?
+- Why does a large initial bundle hurt users on mobile networks?
+
+**Avoid saying:** "I just raise the budget." That hides a real slowdown.
+
 ## Mistakes in real projects
 
 1. **A new build for every environment.** UAT tests a different build than production gets. Fix: build once, and load `config.json` at startup.

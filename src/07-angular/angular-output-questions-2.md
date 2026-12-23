@@ -244,12 +244,13 @@ It tests that component outputs are **synchronous** by default. The parent's cod
 
 ## Why people get it wrong
 
-People think events go through a queue, like browser events or HTTP results. They do not. If the parent's handler throws, the error comes back into the child's `save` method.
+People think events go through a queue, like browser events or HTTP results. They do not. But errors are different. If the parent's handler throws, Angular catches the error and sends it to the `ErrorHandler`. The child's `save` method carries on, and `child: after emit` still prints.
 
 ## Remember this
 
 - `emit` runs the parent's handler right away.
 - Code after `emit` runs after the parent's handler finishes.
+- A `try/catch` around `emit` does not catch errors from a template handler. Angular catches them first.
 - This is the same for `output()` and `EventEmitter`.
 
 ## Puzzle 5: two `async` pipes on one HTTP call

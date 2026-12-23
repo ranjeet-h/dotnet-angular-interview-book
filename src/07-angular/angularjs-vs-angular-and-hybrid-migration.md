@@ -61,6 +61,7 @@ export class AppModule {
   }
 }
 
+// Angular 20 and later: platformBrowser() from @angular/platform-browser
 platformBrowserDynamic().bootstrapModule(AppModule);
 ```
 
@@ -137,7 +138,7 @@ Check that `@angular/upgrade` supports your target Angular version before you pl
 | Routing | `ngRoute` or UI-Router | `@angular/router`, lazy loading |
 | HTTP | `$http` returns promises | `HttpClient` returns observables |
 | Tooling | Grunt, Gulp, or ASP.NET bundles | Angular CLI |
-| Status | End of life | New major version every 6 months |
+| Status | End of life | Actively developed. One major version a year from Angular 22 (before that, every 6 months) |
 
 </details>
 

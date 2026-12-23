@@ -70,7 +70,7 @@ See [value and reference types](../01-csharp/value-types-vs-reference-types-boxi
 
 - LINQ queries run when you loop over them or call `ToList()`, `Count()` or `First()`.
 - `First` throws on no match. `FirstOrDefault` returns the default value.
-- `Single` throws if there is more than one match.
+- `Single` throws if there is no match or more than one.
 - `throw;` keeps the stack trace. `throw ex;` resets it.
 - `using` calls `Dispose()`, even when an error happens.
 
@@ -142,7 +142,7 @@ finally { connection.Close(); }
 
 ## Recent versions
 
-C# 13 added `params` collections. C# 14, with .NET 10, added the `field` keyword and extension members.
+C# 13 added `params` collections. C# 14, with .NET 10, added the `field` keyword and extension members. C# 15, with .NET 11, added union types.
 
 ## Ten-second answers
 

@@ -48,6 +48,7 @@ Older code uses `*ngIf` and `*ngFor`. `@defer` loads part of a page later.
 
 - `OnPush` checks on a new input reference, an event in the component, the `async` pipe or a signal change.
 - Change a copy of an array or object, not the original.
+- From Angular 22, `OnPush` is the default. The old behaviour is called `Eager`.
 - Zoneless apps do not use Zone.js to start change detection.
 
 ## Forms
@@ -120,7 +121,11 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
 | 14 | Standalone components (preview), typed forms |
 | 16 | Signals (preview), `takeUntilDestroyed` |
 | 17 | New control flow, `@defer` |
+| 18 | `@if`, `@for` and `@defer` stable |
 | 19 | Standalone is the default |
+| 20 | `effect`, `linkedSignal`, `toSignal` stable; zoneless stable in 20.2 |
+| 21 | New apps are zoneless; Vitest for new projects |
+| 22 | `OnPush` default; Signal Forms and `httpResource` stable |
 
 Check the [version pages](../19-versions/angular-22.md) for the newest releases.
 

@@ -7,7 +7,8 @@ For .NET Framework 4.x work: MVC 5, Web API 2, WebForms, WCF and IIS.
 ## Versions
 
 - 4.8.1 is the last version. New features go to modern .NET.
-- 4.6.1 support ended on 26 April 2022. Plan a move to 4.6.2 or later, ideally 4.8.
+- 4.6.1 support ended on 26 April 2022.
+- 4.6.2 support ends on 12 January 2027. Move to 4.8.
 
 ## MVC 5 request flow
 

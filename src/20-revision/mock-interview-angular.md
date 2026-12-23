@@ -30,7 +30,7 @@ Standalone components list their own imports. NgModules group declarations. Say 
 
 ### 5. How does Angular know when to update the screen?
 
-Explain Zone.js, `OnPush` and zoneless mode. With `OnPush`, a new input reference, a template event, the `async` pipe or a changed signal can trigger a check. Read: [Change detection](../07-angular/change-detection-zone-js-zoneless-onpush.md).
+Explain Zone.js, `OnPush` and zoneless mode. With `OnPush`, a new input reference, a template event, the `async` pipe or a changed signal can trigger a check. Say that `OnPush` is the default from Angular 22. Read: [Change detection](../07-angular/change-detection-zone-js-zoneless-onpush.md).
 
 ### 6. What are signals, and when do you still use RxJS?
 

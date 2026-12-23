@@ -84,11 +84,68 @@ In classic ASP.NET, WinForms and WPF, calling `.Result` can deadlock. The blocke
 
 ASP.NET Core has no such context, so this deadlock does not happen there. Blocking is still bad, because it can starve the thread pool. See [Async pitfalls](../01-csharp/async-pitfalls-deadlocks-async-void-configureawait-cancellation.md).
 
-### Likely follow-up questions
+### Reading recent deadlocks on SQL Server
 
-- **"Blocking or deadlock?"** Blocking ends when the first transaction finishes. A deadlock never ends by itself.
-- **"Can `NOLOCK` fix it?"** It can read data that is not committed. Do not use it as a fix.
-- **"Which transaction becomes the victim?"** Usually the one that costs less to roll back.
+```sql
+-- SQL Server or Managed Instance: deadlock reports kept by system_health
+SELECT CAST(event_data AS xml) AS deadlock_report
+FROM sys.fn_xe_file_target_read_file('system_health*.xel', NULL, NULL, NULL)
+WHERE object_name = 'xml_deadlock_report';
+```
+
+Azure SQL Database needs a different setup. In the report, look for the two statements, the locked objects and the victim.
+
+### Lock the rows you will update
+
+A common deadlock: two sessions read a row, then both try to update it.
+
+```sql
+BEGIN TRAN;
+-- UPDLOCK: only one session can hold this "I plan to update" lock.
+SELECT Stock FROM dbo.Products WITH (UPDLOCK) WHERE Id = @id;
+UPDATE dbo.Products SET Stock = Stock - @qty WHERE Id = @id AND Stock >= @qty;
+COMMIT;
+```
+
+Often one `UPDATE` with the check in its `WHERE` is enough, with no `SELECT` first.
+
+### Retry the victim
+
+```csharp
+public async Task RunWithRetryAsync(Func<Task> work)
+{
+    for (var attempt = 1; ; attempt++)
+    {
+        try { await work(); return; }   // work opens its own transaction
+        catch (SqlException ex) when (ex.Number == 1205 && attempt < 3)
+        {
+            await Task.Delay(100 * attempt);
+        }
+    }
+}
+```
+
+With EF Core, use a new `DbContext` for each attempt. The old one still tracks the failed changes.
+
+### Read committed snapshot
+
+```sql
+ALTER DATABASE Shop SET READ_COMMITTED_SNAPSHOT ON;
+```
+
+Readers then see the last committed version and do not block writers. It does not stop two writers from deadlocking. Test before turning it on for an old application. Azure SQL Database has it on by default.
+
+### Locking across `await`
+
+C# does not allow `await` inside `lock`. Use a `SemaphoreSlim`.
+
+```csharp
+await _gate.WaitAsync();
+try { await _repository.SaveAsync(item); }
+finally { _gate.Release(); }
+```
+
+`SemaphoreSlim` is not re-entrant. Taking it twice in the same flow hangs.
 
 ## What can fail
 
@@ -103,6 +160,101 @@ ASP.NET Core has no such context, so this deadlock does not happen there. Blocki
 | "I will add `NOLOCK`." | "I read the deadlock graph to see both queries." |
 | "I will restart SQL Server." | "I fix the lock order and shorten the transaction." |
 | "I will retry." | "I retry only after making the operation safe to repeat." |
+
+## Interview questions
+
+### Q1. What is a deadlock?
+
+**Say this first:** Two workers each hold what the other needs, so both wait forever.
+
+<details>
+<summary>Deeper answer</summary>
+
+Four conditions hold together: exclusive use, hold and wait, no forced release, and a circle. Break any one, usually the circle.
+
+</details>
+
+**Follow-ups:**
+- How is it different from blocking?
+
+### Q2. What does SQL Server do with a deadlock?
+
+**Say this first:** It detects the circle, kills one transaction as victim and returns error 1205.
+
+<details>
+<summary>Deeper answer</summary>
+
+It usually picks the one cheaper to roll back. `SET DEADLOCK_PRIORITY LOW` offers a session, such as a report, as the victim.
+
+</details>
+
+**Follow-ups:**
+- Would you retry it?
+
+### Q3. How do you prevent database deadlocks?
+
+**Say this first:** Touch tables and rows in one order, keep transactions short and index the update filters.
+
+<details>
+<summary>Deeper answer</summary>
+
+Do not call outside services or wait for users inside a transaction. A missing index makes an update read and lock many rows.
+
+</details>
+
+**Follow-ups:**
+- Why does an index help?
+
+### Q4. Why does `.Result` deadlock in classic ASP.NET?
+
+**Say this first:** The thread blocks while holding the request context. The code after `await` needs that context to finish.
+
+<details>
+<summary>Deeper answer</summary>
+
+Use `await` all the way up. In library code, `ConfigureAwait(false)` avoids asking for the context.
+
+</details>
+
+**Follow-ups:**
+- Why not in ASP.NET Core?
+
+**Avoid saying:** "Add `Task.Run` and it is fixed." It hides the problem and uses more threads.
+
+### Q5. How do you find a `lock` deadlock in .NET?
+
+**Say this first:** The requests hang with low CPU. I take a dump and look at thread stacks and lock owners.
+
+<details>
+<summary>Deeper answer</summary>
+
+In Visual Studio, the Parallel Stacks view shows waiting threads. In `dotnet-dump analyze`, `syncblk` shows which thread owns each monitor lock.
+
+</details>
+
+**Follow-ups:**
+- What does `Monitor.TryEnter` with a timeout give you?
+
+### Q6. What should you never lock on?
+
+**Say this first:** `this`, a `Type` or a string. Other code can lock the same object.
+
+<details>
+<summary>Deeper answer</summary>
+
+Use a private readonly object. .NET 9 also has a `Lock` type for this.
+
+</details>
+
+**Follow-ups:**
+- Can `lock` work across two servers?
+
+## Common mistakes
+
+- Updating tables in a different order in two stored procedures.
+- Holding a transaction open while calling a payment service.
+- Using a higher isolation level than the task needs.
+- Retrying only the failed statement, not the whole transaction.
 
 ## Remember this
 

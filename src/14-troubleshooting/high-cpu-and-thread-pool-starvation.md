@@ -80,11 +80,60 @@ See [Threads, ThreadPool and lock](../01-csharp/threads-threadpool-lock-race-con
 
 The same starvation happens on IIS. Blocking on async code in classic ASP.NET can also deadlock. Use PerfView or a ProcDump dump to inspect threads.
 
-### Likely follow-up questions
+### Numbers that show starvation
 
-- **"Why not set minimum threads very high?"** More threads use more memory and switch more often. Fix the blocking.
-- **"Does async make a single request faster?"** Usually not. It lets the server handle more requests at once.
-- **"How do you know a `lock` is the problem?"** Many threads in the dump wait to enter the same lock.
+These are example numbers. A server has 8 cores. CPU is at 15%. Each request blocks a thread for 2 seconds on a slow database call. Requests arrive at 100 a second.
+
+That needs about 200 threads blocked at once. The pool starts with about one per core and grows slowly. So requests queue, although the CPU is idle. With `await`, the same waits hold no threads.
+
+### Watch it from inside the app
+
+```csharp
+// .NET Core 3.0 and later
+_logger.LogInformation("Threads {Count}, queued {Queued}",
+    ThreadPool.ThreadCount, ThreadPool.PendingWorkItemCount);
+```
+
+### Read the stacks
+
+```text
+dotnet-dump collect -p 1234
+dotnet-dump analyze core_dump
+> threadpool          # thread pool state
+> clrstack -all       # stacks of all managed threads
+> syncblk             # who owns which monitor lock
+```
+
+Many stacks with the same method and a `Wait` frame point to the blocking line.
+
+### A hot regex and its guard
+
+```csharp
+// Nested repeats can take seconds on a long, almost matching input.
+var pattern = @"^(\w+\s?)*$";
+
+// A timeout stops one bad input from holding a core.
+var regex = new Regex(pattern, RegexOptions.None, TimeSpan.FromMilliseconds(200));
+```
+
+.NET 7 and later also offers `RegexOptions.NonBacktracking`.
+
+### A hot loop and its fix
+
+```csharp
+// Slow: for 20,000 orders and 20,000 customers, up to 400 million checks.
+foreach (var order in orders)
+    order.Name = customers.First(c => c.Id == order.CustomerId).Name;
+
+// Fast: build a dictionary once, then each lookup is direct.
+var names = customers.ToDictionary(c => c.Id, c => c.Name);
+foreach (var order in orders)
+    order.Name = names[order.CustomerId];
+```
+
+### When the CPU is in the database
+
+If SQL Server CPU is high, profiling the API will not help. Look at Query Store for the top CPU queries.
 
 ## What can fail
 
@@ -99,6 +148,101 @@ The same starvation happens on IIS. Blocking on async code in classic ASP.NET ca
 | "I will scale up the server." | "I check CPU and thread pool queue first." |
 | "Async will make it fast." | "Async frees threads while we wait on I/O." |
 | "I will restart." | "I take a dump before restarting, so we keep evidence." |
+
+## Interview questions
+
+### Q1. CPU is at 100%. What do you do?
+
+**Say this first:** I check which process and whether it is all servers. Then I take a short trace and find the hot method.
+
+<details>
+<summary>Deeper answer</summary>
+
+To protect users, I may scale out or remove one bad instance. I also check for a recent release or a new kind of input.
+
+</details>
+
+**Follow-ups:**
+- What can cause CPU spikes without your code changing?
+
+### Q2. What is thread pool starvation?
+
+**Say this first:** All pool threads are busy waiting, so new work sits in a queue.
+
+<details>
+<summary>Deeper answer</summary>
+
+The usual cause is blocking on async code or synchronous I/O. The signs are low CPU, rising response time and a growing thread count.
+
+</details>
+
+**Follow-ups:**
+- Why does a restart help for a while?
+
+### Q3. Why is `.Result` bad on a server?
+
+**Say this first:** It holds a thread while doing nothing. Under load, the pool runs out.
+
+<details>
+<summary>Deeper answer</summary>
+
+It also wraps errors in `AggregateException`. In classic ASP.NET it can deadlock. Use `await` through the whole chain.
+
+</details>
+
+**Follow-ups:**
+- What about a constructor that needs async data?
+
+### Q4. Does `Task.Run` help in an API?
+
+**Say this first:** Usually not. It moves work to another thread from the same pool.
+
+<details>
+<summary>Deeper answer</summary>
+
+It does not make I/O async. Long background work belongs in a queue with a hosted service or a separate worker.
+
+</details>
+
+**Follow-ups:**
+- What happens to `Task.Run` work when the app recycles?
+
+**Avoid saying:** "`Task.Run` makes the call non-blocking."
+
+### Q5. Would you raise the minimum thread count?
+
+**Say this first:** Only as a short-term relief, with a plan to remove the blocking.
+
+<details>
+<summary>Deeper answer</summary>
+
+`ThreadPool.SetMinThreads` lets the pool grow faster. More threads use memory and switching time. It does not fix the cause.
+
+</details>
+
+**Follow-ups:**
+- How would you prove the blocking is gone?
+
+### Q6. Can garbage collection cause high CPU?
+
+**Say this first:** Yes, when the app creates many objects very fast or holds a large heap.
+
+<details>
+<summary>Deeper answer</summary>
+
+Check GC counters for time in collection and generation 2 counts. Reduce allocations with paging, streaming and fewer copies of large strings.
+
+</details>
+
+**Follow-ups:**
+- What is server GC?
+
+## Common mistakes
+
+- Calling a sync library method inside an async request path.
+- Using `Parallel.ForEach` inside a web request, which takes many pool threads.
+- Load testing with too few users to see the queue.
+- Reading CPU for the whole machine and not for your process.
 
 ## Remember this
 

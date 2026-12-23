@@ -82,11 +82,78 @@ Compare P95 before and after. Watch it for a day. Add an alert so you hear about
 
 Application Insights also works with .NET Framework apps. You can also use IIS logs, Windows Performance Monitor and SQL Server Query Store. The method stays the same.
 
-### Likely follow-up questions
+### A worked example with numbers
 
-- **"It is slow only for one customer."** That customer may have far more data. The query plan may be wrong for their values.
-- **"It is slow only after a restart."** The first requests compile code and fill caches. This is called a cold start.
-- **"There is no monitoring."** Add request timing logs first. Then check IIS logs and Query Store.
+These are example numbers. A list of orders takes 4,200 ms at P95. One trace shows where the time goes.
+
+| Step | Time | Note |
+|---|---|---|
+| SQL: load orders | 150 ms | One query |
+| SQL: load customer for each order | 3,400 ms | 200 queries of about 17 ms |
+| HTTP: currency service | 500 ms | Called for every request |
+| Build JSON and send | 150 ms | 200 rows |
+
+The order of work is now clear. Fix the 200 queries first. Then cache the currency rate. The JSON is not worth your time yet.
+
+```csharp
+// Before: one query for orders, then one more for each order (N+1).
+var orders = await _db.Orders.Where(o => o.Status == status).ToListAsync();
+foreach (var order in orders)
+{
+    order.Customer = await _db.Customers.FindAsync(order.CustomerId);
+}
+
+// After: one query, only the columns the screen needs, one page at a time.
+var page = await _db.Orders
+    .AsNoTracking()                       // read only, so no change tracking cost
+    .Where(o => o.Status == status)
+    .OrderByDescending(o => o.CreatedOn)
+    .Select(o => new OrderRow(o.Id, o.CreatedOn, o.Total, o.Customer.Name))
+    .Skip((pageNumber - 1) * 50)
+    .Take(50)
+    .ToListAsync(ct);
+```
+
+The same idea works in Entity Framework 6 with `Include` or a `Select` projection.
+
+### Find the slow operations with KQL
+
+```text
+requests
+| where timestamp > ago(24h)
+| summarize count(), p50 = percentile(duration, 50), p95 = percentile(duration, 95) by name
+| order by p95 desc
+```
+
+Sort by total time too, not only by P95. A 300 ms call made 2 million times matters more than one slow report.
+
+```text
+dependencies
+| where timestamp > ago(1h)
+| summarize calls = count(), avg(duration) by type, target, name
+| order by calls desc
+```
+
+A huge `calls` number next to a small request count is a sign of N+1.
+
+### Protect yourself from a slow outside service
+
+```csharp
+// .NET 8 and later, package Microsoft.Extensions.Http.Resilience.
+builder.Services.AddHttpClient<CurrencyClient>(c =>
+{
+    c.BaseAddress = new Uri(builder.Configuration["Currency:Url"]!);
+})
+.AddStandardResilienceHandler();   // timeouts, retry and circuit breaker with defaults
+```
+
+`HttpClient` waits 100 seconds by default. That is far too long for a user. Set a short timeout. A **circuit breaker** stops calling a service for a while after many failures.
+
+On .NET Framework 4.6.1, reuse one `HttpClient` and set its `Timeout`. The Polly library adds retry and circuit breaking.
+
+### When the client is part of the problem
+
+Open the browser network tab. A page may call the API 20 times in a row, one after another. Run independent calls together with `forkJoin`, or add one endpoint that returns what the screen needs.
 
 ## What can fail
 
@@ -104,6 +171,121 @@ Application Insights also works with .NET Framework apps. You can also use IIS l
 | "I will add an index." | "I check the trace to see if time is in SQL at all." |
 | "I will add more servers." | "I add servers only if CPU is the limit." |
 | Stops after the fix | Measures again and adds an alert |
+
+## Interview questions
+
+### Q1. Users say the API is slow. What is your first step?
+
+**Say this first:** I find which endpoint is slow, since when and for whom. Then I open one slow trace and see where the time goes.
+
+<details>
+<summary>Deeper answer</summary>
+
+I compare the current P95 with the normal value. I check what changed at that time: a release, data growth, traffic or a config change. I do not change code until I know the slowest part.
+
+</details>
+
+**Follow-ups:**
+- What if there is no tracing tool?
+- What if only one customer complains?
+
+**Avoid saying:** "I restart the server." It may hide the cause for a few hours.
+
+### Q2. It is slow only for one customer. Why?
+
+**Say this first:** That customer often has far more data than others. A query or a loop that is fine for 100 rows fails for 1 million.
+
+<details>
+<summary>Deeper answer</summary>
+
+I run the same request with their ID on a copy of the data. I check for missing paging, a plan built for a small customer, and per-row work in code.
+
+</details>
+
+**Follow-ups:**
+- What is parameter sniffing?
+- How would you page a very large list?
+
+### Q3. It is slow only after a deployment or restart. Why?
+
+**Say this first:** The first requests pay start-up costs. Code is compiled, caches are empty and connections are new. This is a cold start.
+
+<details>
+<summary>Deeper answer</summary>
+
+On Azure App Service, I deploy to a slot, warm it up and then swap. I can also call key endpoints after start. In .NET, ReadyToRun publishing reduces compile time at start.
+
+</details>
+
+**Follow-ups:**
+- What is a deployment slot?
+
+### Q4. Why is P95 better than the average?
+
+**Say this first:** An average hides slow requests. P95 tells me the time that 95 out of 100 requests stay under.
+
+<details>
+<summary>Deeper answer</summary>
+
+Example: 99 requests take 100 ms and one takes 10 seconds. The average is about 200 ms and looks fine. P99 and the maximum show the bad case.
+
+</details>
+
+**Follow-ups:**
+- Which percentile would you alert on?
+
+### Q5. Will making the code async make this request faster?
+
+**Say this first:** Usually not for one request. Async frees the thread while it waits, so the server can handle more requests.
+
+<details>
+<summary>Deeper answer</summary>
+
+One request still waits for the database. It can be faster only if I run independent waits together with `Task.WhenAll`. One `DbContext` cannot run two queries at the same time.
+
+</details>
+
+**Follow-ups:**
+- When is `Task.WhenAll` unsafe with EF?
+
+**Avoid saying:** "Async runs the query on many threads." It does not.
+
+### Q6. Would you add more servers?
+
+**Say this first:** Only if the app servers are the limit, for example high CPU. More servers do not fix a slow query.
+
+<details>
+<summary>Deeper answer</summary>
+
+More servers also open more database connections. If the database is already busy, scaling the API makes things worse.
+
+</details>
+
+**Follow-ups:**
+- What would you check on the database side?
+
+### Q7. How do you stop this from happening again?
+
+**Say this first:** I add an alert on duration and errors, and a test with real data sizes. I also write down the cause.
+
+<details>
+<summary>Deeper answer</summary>
+
+A simple load test in the pipeline can fail the build when P95 grows. Code review can look for queries in loops and for lists without paging.
+
+</details>
+
+**Follow-ups:**
+- How would you load test it?
+
+## Common mistakes
+
+- Fixing what you guess, not what the trace shows.
+- Loading whole entities when the screen needs four columns.
+- Calling `ToList` early, then filtering in memory.
+- Setting no timeout on calls to other services.
+- Adding retries to a service that is already overloaded.
+- Calling the fix done without comparing before and after.
 
 ## Remember this
 

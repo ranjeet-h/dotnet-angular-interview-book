@@ -79,11 +79,78 @@ On .NET Framework 4.x, use `MemoryCache` from `System.Runtime.Caching` or `HttpR
 
 See [Caching in ASP.NET Core](../05-aspnet-core/caching-in-aspdotnet-core.md) and [Redis](../06-data/redis-as-a-cache-and-data-store.md).
 
-### Likely follow-up questions
+### Distributed cache with Redis
 
-- **"Absolute or sliding expiry?"** Absolute ends at a fixed time. Sliding restarts on each read, so busy data may never refresh.
-- **"What if Redis is down?"** Read from the database and log a warning. Protect the database from a flood.
-- **"What should you not cache?"** Data that must be exact, such as a bank balance at payment time.
+```csharp
+// Package Microsoft.Extensions.Caching.StackExchangeRedis
+builder.Services.AddStackExchangeRedisCache(o =>
+    o.Configuration = builder.Configuration.GetConnectionString("Redis"));
+
+public async Task<ProductDto?> GetAsync(int id, CancellationToken ct)
+{
+    var key = $"product:v2:{id}";                  // v2: bump when the shape changes
+    var json = await _cache.GetStringAsync(key, ct);
+    if (json is not null) return JsonSerializer.Deserialize<ProductDto>(json);
+
+    var dto = await LoadFromDbAsync(id, ct);
+    if (dto is not null)
+    {
+        await _cache.SetStringAsync(key, JsonSerializer.Serialize(dto),
+            new DistributedCacheEntryOptions
+            {
+                // Random extra seconds, so many keys do not expire together.
+                AbsoluteExpirationRelativeToNow =
+                    TimeSpan.FromSeconds(300 + Random.Shared.Next(60))
+            }, ct);
+    }
+    return dto;
+}
+```
+
+`Random.Shared` needs .NET 6 or later.
+
+### One loader at a time
+
+```csharp
+private static readonly SemaphoreSlim Gate = new(1, 1);
+
+public async Task<List<Category>> GetCategoriesAsync()
+{
+    if (_memory.TryGetValue("categories", out List<Category>? list)) return list!;
+
+    await Gate.WaitAsync();
+    try
+    {
+        // Check again: another request may have filled it while we waited.
+        if (_memory.TryGetValue("categories", out list)) return list!;
+        list = await _db.Categories.AsNoTracking().ToListAsync();
+        _memory.Set("categories", list, TimeSpan.FromMinutes(10));
+        return list;
+    }
+    finally { Gate.Release(); }
+}
+```
+
+This guards one server only. Each server still loads once.
+
+### Output caching and HTTP headers
+
+```csharp
+// ASP.NET Core 7 and later: cache the whole response on the server.
+builder.Services.AddOutputCache();
+app.UseOutputCache();
+app.MapGet("/api/categories", GetCategories)
+   .CacheOutput(p => p.Expire(TimeSpan.FromMinutes(5)).Tag("categories"));
+
+// After a change, remove every response with this tag.
+await store.EvictByTagAsync("categories", ct);   // store is IOutputCacheStore
+```
+
+In ASP.NET MVC 5 the matching feature is the `[OutputCache]` attribute. For browsers, set `Cache-Control`. Use `no-store` for private or sensitive data. An **ETag** is a version label. The browser sends it back, and the server can reply `304` with no body.
+
+### Is the cache worth it?
+
+Example numbers: 1,000 reads a second, and a query takes 20 ms. With 95% hits, the database sees 50 reads a second instead of 1,000. With 10% hits, the cache adds work and helps little. Measure the **hit rate**.
 
 ## What can fail
 
@@ -99,6 +166,115 @@ See [Caching in ASP.NET Core](../05-aspnet-core/caching-in-aspdotnet-core.md) an
 | "I use Redis." | "First I ask how old the data can be." |
 | Sets a long expiry | Sets expiry and removes the key on update |
 | Ignores failure | Says what happens on a miss or a Redis outage |
+
+## Interview questions
+
+### Q1. When should you cache?
+
+**Say this first:** When data is read far more than it changes, and a slightly old value is acceptable.
+
+<details>
+<summary>Deeper answer</summary>
+
+Good examples are lookup lists and product details. Bad examples are stock at checkout and permissions that must change at once.
+
+</details>
+
+**Follow-ups:**
+- How old may the data be?
+
+### Q2. What is cache-aside?
+
+**Say this first:** The app reads the cache first. On a miss it reads the database and puts the value in the cache.
+
+<details>
+<summary>Deeper answer</summary>
+
+On update, write the database, then remove the key. Another pattern is write-through, where the app updates cache and database together.
+
+</details>
+
+**Follow-ups:**
+- Why remove the key instead of updating it?
+
+### Q3. How can a removed key still end up stale?
+
+**Say this first:** A slow reader can load the old row and store it after the writer removed the key.
+
+<details>
+<summary>Deeper answer</summary>
+
+A short expiry limits the damage. For strict data, use a version in the key, or do not cache it.
+
+</details>
+
+**Follow-ups:**
+- What expiry would you choose?
+
+### Q4. In-memory or Redis?
+
+**Say this first:** In-memory for one server or small, stable data. Redis when many servers must share the same values.
+
+<details>
+<summary>Deeper answer</summary>
+
+Redis adds a network call, serialisation and cost. Some systems use both levels. .NET has `HybridCache` for this. Check the docs for your version.
+
+</details>
+
+**Follow-ups:**
+- How do the servers learn that a local value changed?
+
+### Q5. What is a cache stampede?
+
+**Say this first:** A popular key expires, and many requests hit the database at the same moment.
+
+<details>
+<summary>Deeper answer</summary>
+
+Let one request reload, add random time to expiry, or refresh before expiry. A lock in one server does not stop other servers.
+
+</details>
+
+**Follow-ups:**
+- How would you lock across servers?
+
+### Q6. Redis is down. What happens?
+
+**Say this first:** The app should still work from the database, with a short timeout and a log message.
+
+<details>
+<summary>Deeper answer</summary>
+
+The database must survive the extra load. A circuit breaker avoids waiting on Redis for every request.
+
+</details>
+
+**Follow-ups:**
+- Would you fail the request instead?
+
+**Avoid saying:** "Redis never goes down." Plan for it.
+
+### Q7. What goes into a cache key?
+
+**Say this first:** Everything that changes the result: ID, tenant, user, language and page number.
+
+<details>
+<summary>Deeper answer</summary>
+
+Missing the tenant or user is a data leak. Add a version part so a new release does not read old shapes.
+
+</details>
+
+**Follow-ups:**
+- How do you clear all keys for one tenant?
+
+## Common mistakes
+
+- Caching an EF entity that is still tracked.
+- Changing an object from the memory cache, which changes it for everyone.
+- Caching errors or empty results for a long time by accident.
+- Having no metric for hit rate.
 
 ## Remember this
 

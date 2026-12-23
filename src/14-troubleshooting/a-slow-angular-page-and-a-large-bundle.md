@@ -88,11 +88,90 @@ See [Performance in Angular](../07-angular/performance-in-angular.md), [@defer](
 
 Too many watchers slow the digest cycle. Use one-time binding (`::`) and `track by` in `ng-repeat`.
 
-### Likely follow-up questions
+### A worked example
 
-- **"Why did importing one function grow the bundle?"** Some libraries cannot be tree-shaken. **Tree shaking** removes unused code.
-- **"What do Core Web Vitals measure?"** Loading (LCP), response to input (INP) and layout shifting (CLS).
-- **"Would you turn on compression?"** Yes. Gzip or Brotli on the server shrinks the download.
+These are example numbers. The first screen takes 6 seconds on a normal mobile network.
+
+| Finding | Size or time | Fix |
+|---|---|---|
+| Initial bundle | 2.4 MB | Lazy load routes |
+| A chart library in the main bundle | 700 KB | `@defer` the chart |
+| A full date library for one format call | 200 KB | Use `DatePipe` |
+| API call made after the page renders | 1.2 s | Start it in the route resolver or cache it |
+
+Fix the largest items first, then measure again on the same network setting.
+
+### Budgets that stop it coming back
+
+```json
+"budgets": [
+  { "type": "initial", "maximumWarning": "500kB", "maximumError": "1MB" },
+  { "type": "anyComponentStyle", "maximumWarning": "4kB", "maximumError": "8kB" }
+]
+```
+
+This goes under the production configuration in `angular.json`. The build in Azure DevOps then fails when a change crosses the error limit.
+
+### Preload and images
+
+```typescript
+// Lazy routes load quietly after the first screen is ready.
+bootstrapApplication(AppComponent, {
+  providers: [provideRouter(routes, withPreloading(PreloadAllModules))],
+});
+```
+
+```html
+<!-- Angular 15 and later. Set the size, so the page does not jump. -->
+<img ngSrc="assets/banner.jpg" width="1200" height="400" priority />
+```
+
+Use `priority` only for the main image seen first.
+
+### A component that does too much work
+
+```typescript
+@Component({
+  selector: 'app-order-list',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  templateUrl: './order-list.component.html',
+})
+export class OrderListComponent {
+  orders = signal<Order[]>([]);
+
+  // computed runs again only when orders changes, not on every check.
+  total = computed(() => this.orders().reduce((sum, o) => sum + o.amount, 0));
+
+  add(order: Order) {
+    // A new array, so OnPush and signals notice the change.
+    this.orders.update(list => [...list, order]);
+  }
+}
+```
+
+```html
+<cdk-virtual-scroll-viewport itemSize="48" class="list">
+  <div *cdkVirtualFor="let order of orders(); trackBy: trackById">{{ order.name }}</div>
+</cdk-virtual-scroll-viewport>
+```
+
+The viewport needs a fixed height in CSS. Only the visible rows exist in the DOM.
+
+### Leaks also make a page slow
+
+A page that gets slower the longer it is used often leaks subscriptions.
+
+```typescript
+private destroyRef = inject(DestroyRef);
+
+ngOnInit() {
+  interval(5000)
+    .pipe(takeUntilDestroyed(this.destroyRef))   // Angular 16 and later
+    .subscribe(() => this.refresh());
+}
+```
+
+Before Angular 16, use `takeUntil` with a subject that fires in `ngOnDestroy`.
 
 ## What can fail
 
@@ -107,6 +186,117 @@ Too many watchers slow the digest cycle. Use one-time binding (`::`) and `track 
 | "I will use lazy loading." | "I first check if it is load time or run time." |
 | "I will use OnPush everywhere." | "I profile and fix the components that cost most." |
 | Stops at the change | Sets a size budget to stop it returning |
+
+## Interview questions
+
+### Q1. The page takes 8 seconds to open. What do you do first?
+
+**Say this first:** I open the network and performance tabs with a slow network setting. I check if the time is download, script or API.
+
+<details>
+<summary>Deeper answer</summary>
+
+Then I look at the bundle stats for big libraries. I fix the biggest cost and measure again.
+
+</details>
+
+**Follow-ups:**
+- Which tool shows what is inside the bundle?
+- What changes if only one page is slow?
+
+### Q2. What does lazy loading do?
+
+**Say this first:** It splits the code, so a route's code downloads only when the user goes there.
+
+<details>
+<summary>Deeper answer</summary>
+
+`loadComponent` or `loadChildren` creates a separate chunk. A normal import of the same component elsewhere pulls it back into the main bundle.
+
+</details>
+
+**Follow-ups:**
+- What is preloading?
+
+### Q3. How is `@defer` different from lazy routes?
+
+**Say this first:** A lazy route splits by page. `@defer` splits part of a template, such as a chart below the fold.
+
+<details>
+<summary>Deeper answer</summary>
+
+It has triggers such as `on viewport`, `on idle` and `on interaction`. Add a placeholder with the same size, so the layout does not move. It needs Angular 17 or later.
+
+</details>
+
+**Follow-ups:**
+- What must be true for the deferred component to be split out?
+
+### Q4. When does `OnPush` check a component?
+
+**Say this first:** When an input reference changes, an event fires in it, a signal it reads changes, or it is marked.
+
+<details>
+<summary>Deeper answer</summary>
+
+Changing an array with `push` keeps the same reference, so the view may not update. The `async` pipe marks the view for you.
+
+</details>
+
+**Follow-ups:**
+- What does `markForCheck` do?
+
+**Avoid saying:** "OnPush makes everything fast." It helps only when checking is the cost.
+
+### Q5. Why is a method call in a template a problem?
+
+**Say this first:** Angular runs it on every check. A slow method then runs many times a second.
+
+<details>
+<summary>Deeper answer</summary>
+
+Use a `computed` signal or a pure pipe. Both reuse the result when the input did not change.
+
+</details>
+
+**Follow-ups:**
+- What is a pure pipe?
+
+### Q6. What are Core Web Vitals?
+
+**Say this first:** Three user measures: loading (LCP), response to input (INP) and layout shift (CLS).
+
+<details>
+<summary>Deeper answer</summary>
+
+Common "good" targets are LCP within 2.5 seconds, INP within 200 ms and CLS within 0.1. Measure with real user data when you can.
+
+</details>
+
+**Follow-ups:**
+- What causes layout shift?
+
+### Q7. Would server-side rendering fix a slow page?
+
+**Say this first:** It can show content sooner. It does not reduce the JavaScript the page still needs.
+
+<details>
+<summary>Deeper answer</summary>
+
+It adds a server to run and code that must work without `window`. For an internal admin app it is often not worth it.
+
+</details>
+
+**Follow-ups:**
+- What is hydration?
+
+## Common mistakes
+
+- Measuring the development build. Always measure the production build.
+- Putting a heavy library in a shared module that every page imports.
+- Loading thousands of rows without paging or virtual scroll.
+- Using `track $index` on a list that reorders.
+- Importing whole icon or utility libraries for one item.
 
 ## Remember this
 

@@ -75,11 +75,48 @@ The action is to add an analyzer rule and a load test. "Be more careful" is not 
 
 See [Handling a production incident](handling-a-production-incident.md).
 
-### Likely follow-up questions
+### A filled example
 
-- **"Root cause or trigger?"** The trigger started it, such as a release. The root cause is why the system could break.
-- **"What if there is no single cause?"** List all the causes that lined up.
-- **"Who owns the actions?"** One named person for each, not "the team".
+This example is invented.
+
+**Title:** Checkout errors on 10 March.
+
+**Summary:** A release added a required column with no default. New orders failed for 25 minutes.
+
+**Impact:** About 300 orders failed. No money was taken.
+
+| Time | Event |
+|---|---|
+| 10:00 | Release deployed |
+| 10:15 | Alert fired |
+| 10:32 | Old version restored |
+| 10:40 | Errors stopped |
+
+**Root cause:** The old code does not send the new column. The database script did not give a default value. No test ran old code against the new schema.
+
+**What went well:** The alert fired fast. Rollback took minutes.
+
+**What went badly:** Nobody read the script with rollback in mind. The first customer update went out late.
+
+| Action | Owner | Due |
+|---|---|---|
+| Add a schema check to the pull request list | Asha | 17 March |
+| Run old-version tests after database scripts in the pipeline | Imran | 31 March |
+| Add a status message template for clients | Meena | 24 March |
+
+### Measures you may be asked about
+
+| Term | Meaning |
+|---|---|
+| Time to detect | From start of harm until the team knows |
+| Time to recover | From start of harm until users are fine |
+| Change failure rate | Share of releases that cause a problem |
+
+In this example, detect took 15 minutes and recovery took 40 minutes.
+
+### A client version
+
+Keep the facts, drop internal names and code. Say what happened, who was affected and what you changed. Ask your manager before sending it.
 
 ## What can fail
 
@@ -95,6 +132,87 @@ See [Handling a production incident](handling-a-production-incident.md).
 | "We write an RCA." | Gives the sections and how actions are tracked |
 | "A developer made a mistake." | "Our process let the mistake reach users." |
 | Ends at the fix | Adds prevention and faster detection |
+
+## Interview questions
+
+### Q1. What is a blameless postmortem?
+
+**Say this first:** It asks how the system allowed the mistake, not who to punish.
+
+<details>
+<summary>Deeper answer</summary>
+
+People still own their actions. But the report looks at missing checks, unclear tools and time pressure, so the fix protects the next person.
+
+</details>
+
+**Follow-ups:**
+- What if the same person makes the same mistake again?
+
+### Q2. What goes into a postmortem?
+
+**Say this first:** Summary, impact, timeline, root cause, what went well and badly, and actions with owners.
+
+<details>
+<summary>Deeper answer</summary>
+
+Keep it short enough to be read. Link logs and graphs in place of pasting them.
+
+</details>
+
+**Follow-ups:**
+- Who reviews it?
+
+### Q3. What is the difference between root cause and trigger?
+
+**Say this first:** The trigger starts the incident. The root cause is the weakness that let it happen.
+
+<details>
+<summary>Deeper answer</summary>
+
+A release is often the trigger. A missing test or an unsafe default is closer to the root cause. There may be more than one.
+
+</details>
+
+**Follow-ups:**
+- Where do you stop asking "why"?
+
+**Avoid saying:** "The root cause was human error." Ask why the error was possible.
+
+### Q4. How do you make sure actions get done?
+
+**Say this first:** Each action is a work item with an owner and a date, reviewed until closed.
+
+<details>
+<summary>Deeper answer</summary>
+
+Put them in Azure Boards with normal work. If an action is dropped, say so openly and record the risk.
+
+</details>
+
+**Follow-ups:**
+- What if the business wants features instead?
+
+### Q5. What actions would you prefer?
+
+**Say this first:** Ones that stop or catch the problem automatically, such as a test, a check or an alert.
+
+<details>
+<summary>Deeper answer</summary>
+
+Training and reminders are weak because people forget. Also reduce time to detect and recover, not only the chance of failure.
+
+</details>
+
+**Follow-ups:**
+- Give an example from your project.
+
+## Common mistakes
+
+- Writing only when a manager asks.
+- A timeline built from memory with no logs.
+- Ten actions, so none is finished.
+- Hiding the report from people who could learn from it.
 
 ## Remember this
 

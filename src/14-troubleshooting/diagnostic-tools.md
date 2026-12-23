@@ -68,12 +68,58 @@ requests
 
 See [Application Insights and Azure Monitor](../12-cloud-devops/application-insights-and-azure-monitor.md) and [Logging, monitoring and health checks](../05-aspnet-core/logging-monitoring-and-health-checks.md).
 
-### Likely follow-up questions
+### Install and use the .NET tools
 
-- **"Which log levels do you use?"** Error for failures, Warning for odd but handled cases, Information for key events. Debug is off in production.
-- **"Would you attach a debugger to production?"** No. A breakpoint stops the app for every user.
-- **"What should never be logged?"** Passwords, tokens, card numbers and other personal data.
-- **"Metrics, logs, traces: what is the difference?"** Metrics are numbers over time. Logs are events. Traces follow one request.
+```text
+dotnet tool install --global dotnet-counters
+dotnet tool install --global dotnet-trace
+dotnet tool install --global dotnet-dump
+
+dotnet-counters ps                                  # list .NET processes
+dotnet-counters monitor -p 1234 System.Runtime      # live numbers
+```
+
+On Azure App Service, start with **Diagnose and solve problems** in the portal. The Kudu site of the app also gives a process list and can collect dumps.
+
+### Follow one request
+
+```text
+// All telemetry for one operation, in time order
+union requests, dependencies, traces, exceptions
+| where operation_Id == "<operation id>"
+| order by timestamp asc
+| project timestamp, itemType, name, message, duration
+```
+
+### Sending telemetry
+
+```csharp
+// ASP.NET Core, package Azure.Monitor.OpenTelemetry.AspNetCore
+builder.Services.AddOpenTelemetry().UseAzureMonitor();
+```
+
+**OpenTelemetry** is an open standard for logs, metrics and traces. Older apps often use the Application Insights SDK, which .NET Framework supports.
+
+### Health checks
+
+```csharp
+builder.Services.AddHealthChecks()
+    .AddCheck<DatabaseHealthCheck>("database");   // your own IHealthCheck
+
+app.MapHealthChecks("/health");
+```
+
+A health check says whether an instance can serve traffic. It is not a full monitoring system.
+
+### A symptom-to-tool example
+
+| Symptom | First look | Next step |
+|---|---|---|
+| 500 errors after release | Exceptions view | Compare with the release time |
+| One slow endpoint | End-to-end trace | SQL plan in Query Store |
+| Memory climbing | Memory chart | Two GC dumps |
+| Button does nothing | Browser console and network tab | API logs with the same operation id |
+| Requests hang, CPU low | Thread counters | Dump and thread stacks |
 
 ## What can fail
 
@@ -89,6 +135,101 @@ See [Application Insights and Azure Monitor](../12-cloud-devops/application-insi
 | "I check the logs." | "I check metrics, then follow one failed request by its correlation ID." |
 | Lists ten tools | Names three and when each helps |
 | "I debug in production." | "I reproduce it in a test environment with the same data shape." |
+
+## Interview questions
+
+### Q1. How do you debug a problem you cannot reproduce?
+
+**Say this first:** I use production evidence: metrics, logs and one trace of a failed request. Then I copy the conditions in test.
+
+<details>
+<summary>Deeper answer</summary>
+
+I compare failing and working requests: user, data, server and time. If evidence is missing, I add logging and release it.
+
+</details>
+
+**Follow-ups:**
+- What would you log?
+
+### Q2. What is structured logging?
+
+**Say this first:** Each value is stored as a named field, not only as text. I can search and group by it.
+
+<details>
+<summary>Deeper answer</summary>
+
+Pass a message template and arguments. String interpolation loses the field names and builds the string even when the level is off.
+
+</details>
+
+**Follow-ups:**
+- Which libraries do this on .NET Framework?
+
+### Q3. What is a correlation ID?
+
+**Say this first:** One ID that travels with a request through every service and log line.
+
+<details>
+<summary>Deeper answer</summary>
+
+Modern .NET passes the W3C `traceparent` header on `HttpClient` calls. For queues, put the ID in the message properties.
+
+</details>
+
+**Follow-ups:**
+- How does the user give you the ID?
+
+### Q4. When do you take a dump?
+
+**Say this first:** For a hang, a crash or a memory problem that logs cannot explain.
+
+<details>
+<summary>Deeper answer</summary>
+
+A dump is a copy of process memory. It pauses the app for a short time and holds secrets, so limit who can read it.
+
+</details>
+
+**Follow-ups:**
+- GC dump or full dump?
+
+**Avoid saying:** "I email the dump to the team."
+
+### Q5. Metrics, logs and traces: how do they differ?
+
+**Say this first:** Metrics show that something is wrong. Traces show where. Logs show why.
+
+<details>
+<summary>Deeper answer</summary>
+
+Metrics are cheap numbers over time. Traces cost more, so teams often sample them. Sampling means keeping only part of the data.
+
+</details>
+
+**Follow-ups:**
+- What can sampling hide?
+
+### Q6. What would you alert on?
+
+**Say this first:** Things users feel: error rate, response time and failed jobs. Each alert needs a clear action.
+
+<details>
+<summary>Deeper answer</summary>
+
+Too many alerts get ignored. Add a queue length or disk space alert when it warns before users are hurt.
+
+</details>
+
+**Follow-ups:**
+- Who gets woken at night?
+
+## Common mistakes
+
+- Using `Console.WriteLine` as production logging.
+- Catching an exception and logging only its message, not the exception object.
+- Turning on debug logging everywhere and leaving it on.
+- Health checks that always return healthy.
 
 ## Remember this
 

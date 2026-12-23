@@ -310,7 +310,7 @@ Options on Azure and Windows:
 1. **Editing `web.config` on a live .NET Framework server during business hours.** Every user loses their InProc session. Fix: deploy config through the pipeline in a quiet window, and keep sessions in SQL Server or Redis.
 2. **Plugin copies the contracts DLL into its own folder.** You get "cannot cast" errors. Fix: set `<Private>false</Private>` and `<ExcludeAssets>runtime</ExcludeAssets>` on that reference.
 3. **Plugin never unloads.** The host keeps a plugin object in a static list or event. Fix: clear all references before `Unload()`, and test with a `WeakReference`.
-4. **Porting AppDomain code as-is to .NET Core.** It compiles, then throws `PlatformNotSupportedException` at run time. Fix: run the .NET Upgrade Assistant or API analyzers early, and redesign with ALC or processes.
+4. **Porting AppDomain code as-is to .NET Core.** It compiles, then throws `PlatformNotSupportedException` at run time. Fix: run an upgrade assessment or the API analyzers early, and redesign with ALC or processes.
 5. **Using an ALC to run customer scripts "safely".** One bad script takes down the API. Fix: run untrusted code in a separate process or container.
 
 ## Compare with

@@ -251,7 +251,7 @@ This also makes `netstandard2.0` libraries work better, because 4.6.1 had many p
 
 - **Inventory:** service, .NET version, hosting (App Service, AKS, VM), owner, end date.
 - **Order:** shared NuGet libraries first. Multi-target them, like `net8.0;net10.0`, so services can move one by one.
-- **Tools:** the .NET Upgrade Assistant for big jumps, and analyzers for breaking changes.
+- **Tools:** the GitHub Copilot upgrade agent for big jumps (it replaces the deprecated .NET Upgrade Assistant). Analyzers catch breaking changes.
 - **Safety:** deploy to an Azure App Service staging slot, run smoke tests, then swap.
 - **Rule:** no service runs a version past its end date.
 

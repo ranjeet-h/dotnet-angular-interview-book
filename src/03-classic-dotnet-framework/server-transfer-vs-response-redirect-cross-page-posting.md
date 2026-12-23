@@ -287,7 +287,7 @@ If you show a "Thank you" page from the same POST, or use `Server.Transfer`, a r
 1. **`Response.Redirect` inside `try` with a broad `catch`.** Logs fill with `ThreadAbortException`. Fix: `Response.Redirect(url, false)` plus `CompleteRequest()`, then `return`.
 2. **Using `Server.Transfer` after a save.** Refresh posts again and duplicates orders. Fix: Post-Redirect-Get with `Response.Redirect`.
 3. **Transferring to protected pages.** Authorization rules are skipped. Fix: redirect instead, or check roles inside the target page.
-4. **Redirecting to a `returnUrl` from the query string without a check.** Attackers send users to fake sites. This is an **open redirect**. Fix: allow only local URLs. Check `Uri.IsWellFormedUriString(url, UriKind.Relative)`, and that it starts with `/` but not `//`.
+4. **Redirecting to a `returnUrl` from the query string without a check.** Attackers send users to fake sites. This is an **open redirect**. Fix: allow only local URLs. Check `Uri.IsWellFormedUriString(url, UriKind.Relative)`, and that it starts with `/` but not `//` or `/\`.
 5. **Using `FindControl` on a previous page with a master page.** It returns `null`. Fix: expose public properties and use `@PreviousPageType`.
 
 ## Compare with

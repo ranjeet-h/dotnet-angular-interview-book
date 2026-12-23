@@ -244,7 +244,7 @@ The value can come from many places: a local value, a style, a template, an anim
 <details>
 <summary>Deeper answer</summary>
 
-Moving a desktop app from .NET Framework to modern .NET is often easier than moving a web app. The UI code stays mostly the same. Watch for old dependencies: some third-party controls, WCF clients with advanced bindings, and `app.config` sections need changes. Check that your control vendor supports modern .NET. The .NET Upgrade Assistant can help with the project file changes.
+Moving a desktop app from .NET Framework to modern .NET is often easier than moving a web app. The UI code stays mostly the same. Watch for old dependencies: some third-party controls, WCF clients with advanced bindings, and `app.config` sections need changes. Check that your control vendor supports modern .NET. The GitHub Copilot upgrade agent can help with the project file changes. It replaces the older .NET Upgrade Assistant, which is now deprecated.
 
 </details>
 

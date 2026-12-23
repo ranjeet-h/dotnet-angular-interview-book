@@ -179,7 +179,7 @@ Microsoft bought Xamarin in 2016. Support for Xamarin ended in May 2024, so mobi
 
 1. **Short term:** change the target to 4.8, run all tests, fix any binding redirects. This gives security fixes again.
 2. **Prepare:** move shared code into `netstandard2.0` libraries. Move from `packages.config` to `PackageReference`.
-3. **Check:** run the .NET Upgrade Assistant or the API analyzers to find APIs that do not exist in modern .NET.
+3. **Check:** run an upgrade assessment or the API analyzers to find APIs that do not exist in modern .NET.
 4. **Move step by step:** use the **strangler pattern**. New APIs go into an ASP.NET Core app. A proxy such as YARP sends some routes to the new app and the rest to the old app. Over time, the old app shrinks.
 
 WebForms and WCF server code take the most effort. WebForms pages usually get rewritten, for example as Angular screens with a Web API behind them.

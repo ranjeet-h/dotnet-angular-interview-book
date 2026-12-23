@@ -190,7 +190,7 @@ Say a global, a controller and an action filter all log in both methods. The out
 6. Controller `OnActionExecuted`
 7. Global `OnActionExecuted`
 
-The `Order` property beats scope. A global filter with `Order = 1` runs after an action filter with `Order = 0`. The controller class is also a filter. Its own `OnActionExecuting` override runs before all attribute filters.
+The `Order` property beats scope. A global filter with `Order = 1` runs after an action filter with `Order = 0`. The controller class is also a filter. Its own `OnActionExecuting` override runs before all attribute filters. Its `OnActionExecuted` and `OnException` overrides run after them.
 
 </details>
 

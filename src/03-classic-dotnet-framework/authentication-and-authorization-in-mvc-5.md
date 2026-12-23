@@ -277,6 +277,39 @@ In `Startup.Auth.cs` you call `app.UseCookieAuthentication(...)` and then `app.U
 
 **Avoid saying:** "We store the user ID in a plain cookie." Anyone can change a plain cookie.
 
+### Q9. How do you write a custom authorization attribute?
+
+**Say this first:** I derive from `AuthorizeAttribute` and override `AuthorizeCore` with my own rule. It returns true or false. If it returns false, `HandleUnauthorizedRequest` decides the answer, such as 401 or 403.
+
+<details>
+<summary>Deeper answer</summary>
+
+```csharp
+public class PermissionAttribute : AuthorizeAttribute
+{
+    private readonly string _permission;
+    public PermissionAttribute(string permission) { _permission = permission; }
+
+    protected override bool AuthorizeCore(HttpContextBase httpContext)
+    {
+        if (!base.AuthorizeCore(httpContext)) return false;   // must be logged in
+        var user = (ClaimsPrincipal)httpContext.User;
+        return user.HasClaim("permission", _permission);      // our own rule
+    }
+}
+// [Permission("payroll.view")] on a controller or action
+```
+
+`AuthorizeCore` can also run for cached pages. So keep it fast, and do not depend on the action's data there. For a rule about one record, check inside the action or the service.
+
+</details>
+
+**Follow-ups:**
+- What is the difference between a role check and a permission check?
+- How do you stop a user from reading another user's payslip by changing the ID?
+
+**Avoid saying:** "`[Authorize]` stops users from seeing each other's records." It only checks login and roles. You must also check who owns the record.
+
 ## Mistakes in real projects
 
 1. **Checking roles only in the view.** The button is hidden, but the action has no `[Authorize]`. Fix: always protect the action on the server.

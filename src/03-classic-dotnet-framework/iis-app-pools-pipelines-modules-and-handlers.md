@@ -95,7 +95,13 @@ public class InvoiceHandler : IHttpHandler
 {
     public void ProcessRequest(HttpContext context)
     {
+        if (!context.User.Identity.IsAuthenticated)
+        {
+            context.Response.StatusCode = 401; // handlers get no [Authorize], so check here
+            return;
+        }
         var id = int.Parse(context.Request.QueryString["id"]);
+        // Real code must also check that this user owns the invoice
         byte[] pdf = InvoiceStore.GetPdf(id); // reads varbinary(max) from SQL Server
         context.Response.ContentType = "application/pdf";
         context.Response.BinaryWrite(pdf);

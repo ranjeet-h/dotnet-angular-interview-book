@@ -209,6 +209,8 @@ Add `RequireHttps` checks or an HTTPS-only binding in IIS. Tokens and keys over 
 
 `UseOAuthBearerTokens` adds two pieces: an authorization server that issues tokens at `TokenEndpointPath`, and bearer middleware that reads tokens. Your `OAuthAuthorizationServerProvider` checks the password in `GrantResourceOwnerCredentials` and adds claims.
 
+The password grant is an old flow. New systems should use the authorization code flow with PKCE, often through Entra ID. Say this if the interviewer asks what you would build today.
+
 The default token is not a JWT. It is an encrypted ticket. On IIS, the machine key protects it. So in a web farm, every server needs the **same `machineKey`** in web.config, or a token from server A fails on server B.
 
 The Web API 2 template also calls `config.SuppressDefaultHostAuthentication()` and adds `HostAuthenticationFilter`. This makes the API ignore the login cookie and trust only the bearer token.

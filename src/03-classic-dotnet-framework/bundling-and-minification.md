@@ -54,7 +54,7 @@ public class BundleConfig
             .Include("~/Scripts/jquery.validate.js",
                      "~/Scripts/jquery.validate.unobtrusive.js")); // order matters: listed one by one
 
-        bundles.Add(new StyleBundle("~/Content/css") // path matches the real folder, so url() paths work
+        bundles.Add(new StyleBundle("~/Content/css") // sits in ~/Content, so relative url() paths still work
             .Include("~/Content/bootstrap.css", "~/Content/site.css"));
 
         bundles.Add(new StyleBundle("~/bundles/jqueryui-css")

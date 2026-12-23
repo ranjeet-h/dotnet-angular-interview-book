@@ -170,7 +170,7 @@ The trap is string interpolation. `Log.Information($"Order {id} paid")` makes pl
 <details>
 <summary>Deeper answer</summary>
 
-In production we set the minimum to Information or Warning. During an incident we lower it to Debug for a short time, often by changing config without a restart. log4net with `Watch = true` and NLog with `autoReload="true"` reload config files on change. Do not log every loop step at Information level. It fills the disk and hides real problems.
+In production we set the minimum to Information or Warning. During an incident we lower it to Debug for a short time, often by changing config without a restart. log4net with `Watch = true` and NLog with `autoReload="true"` reload config files on change. Keep these settings in a separate file, because editing `web.config` restarts the app. Do not log every loop step at Information level. It fills the disk and hides real problems.
 
 </details>
 

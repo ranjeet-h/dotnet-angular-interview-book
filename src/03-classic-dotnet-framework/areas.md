@@ -26,7 +26,7 @@ An **area** is a folder inside an MVC app that holds its own controllers, views 
 3. **Startup.** `Application_Start` calls `AreaRegistration.RegisterAllAreas()`. It finds every `AreaRegistration` class by reflection and runs its `RegisterArea` method. Call it before `RouteConfig.RegisterRoutes`, so area routes come before the default route.
 4. **Routing.** A URL like `/Admin/Products/Edit/5` matches the area route. The route values include `area = "Admin"`.
 5. **Finding the controller.** The area route only looks in the area's namespace, like `Shop.Web.Areas.Admin.Controllers`. So two `ProductsController` classes can live in the app.
-6. **Finding the view.** MVC looks in `~/Areas/Admin/Views/Products/`, then `~/Areas/Admin/Views/Shared/`. If it still finds nothing, it falls back to `~/Views/Shared/`. So areas can reuse the main layout and shared partials.
+6. **Finding the view.** MVC looks in `~/Areas/Admin/Views/Products/`, then `~/Areas/Admin/Views/Shared/`. If it still finds nothing, it searches `~/Views/Products/` and then `~/Views/Shared/`. So areas can reuse the main layout and shared partials.
 7. **Links.** To link into an area, pass `area = "Admin"` in the route values. To link from an area back to the main site, pass `area = ""`.
 
 ```mermaid
@@ -37,7 +37,7 @@ flowchart TD
     NS --> C[Admin ProductsController.Edit 5]
     C --> V1[~/Areas/Admin/Views/Products/Edit.cshtml]
     V1 -.not found.-> V2[~/Areas/Admin/Views/Shared]
-    V2 -.not found.-> V3[~/Views/Shared]
+    V2 -.not found.-> V3[~/Views/Products, then ~/Views/Shared]
 ```
 
 ## Code you would write at work
@@ -206,7 +206,7 @@ Area routes already limit themselves to the area's namespace. By default, `AreaR
 
 ### Q5. Where does MVC look for views in an area?
 
-**Say this first:** First in `~/Areas/Admin/Views/{Controller}/`, then in `~/Areas/Admin/Views/Shared/`. If nothing is found, it falls back to `~/Views/Shared/`. So an area can reuse the main layout and shared partials.
+**Say this first:** First in `~/Areas/Admin/Views/{Controller}/`, then in `~/Areas/Admin/Views/Shared/`. If nothing is found, it tries `~/Views/{Controller}/` and then `~/Views/Shared/`. So an area can reuse the main layout and shared partials.
 
 <details>
 <summary>Deeper answer</summary>

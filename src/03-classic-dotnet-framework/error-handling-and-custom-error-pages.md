@@ -23,8 +23,8 @@ Think of a railway station during a delay. The control room records the cause in
 An exception can be caught at five levels. Each level catches what the one before missed.
 
 1. **try/catch in your code.** Use it only where you can do something useful, like retry or show a message.
-2. **`Controller.OnException`.** You override this method in a base controller. It catches errors from actions of that controller.
-3. **Exception filters, like `[HandleError]`.** An exception filter is code that runs when an action or view throws. `HandleErrorAttribute` shows `Views/Shared/Error.cshtml`. It works only when `customErrors` is on.
+2. **Exception filters, like `[HandleError]`.** An exception filter is code that runs when an action or view throws. `HandleErrorAttribute` shows `Views/Shared/Error.cshtml`. It works only when `customErrors` is on.
+3. **`Controller.OnException`.** You override this method in a base controller. The controller counts as an exception filter too, but it runs after the attribute filters. So check `filterContext.ExceptionHandled` first.
 4. **`Application_Error` in `Global.asax`.** This event fires for any unhandled error in the ASP.NET pipeline. That includes errors outside MVC, like a route that does not match.
 5. **`web.config` error pages.** Two settings choose the page the user sees:
    - **`<customErrors>`** in `<system.web>`. ASP.NET uses it for errors that reach ASP.NET.
@@ -33,9 +33,9 @@ An exception can be caught at five levels. Each level catches what the one befor
 ```mermaid
 flowchart TD
     E[Exception in action or view] --> T{try/catch?}
-    T -->|no| O[Controller.OnException]
-    O -->|not handled| F[Exception filters: HandleError]
-    F -->|not handled| G[Application_Error in Global.asax]
+    T -->|no| F[Exception filters: HandleError]
+    F --> O[Controller.OnException, runs last]
+    O -->|not handled| G[Application_Error in Global.asax]
     G --> C[customErrors page]
     S[Static file or 404 that ASP.NET does not handle] --> H[IIS httpErrors page]
     C --> H
@@ -276,7 +276,7 @@ The developer exception page shows details only in the Development environment. 
 
 ## Remember this
 
-- Layers: try/catch, `OnException`, `[HandleError]`, `Application_Error`, then `web.config` pages.
+- Layers: try/catch, `[HandleError]`, `OnException`, `Application_Error`, then `web.config` pages.
 - `[HandleError]` needs `customErrors` on, handles only 500s and does not log.
 - `customErrors` is ASP.NET. `httpErrors` is IIS and covers everything.
 - Error pages must return the real status code. Use `TrySkipIisCustomErrors = true`.

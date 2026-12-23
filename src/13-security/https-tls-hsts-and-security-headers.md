@@ -191,6 +191,38 @@ Old servers or old .NET Framework targets often miss TLS 1.2. A self-signed or i
 
 **Avoid saying:** "I disable certificate validation in code." That removes the protection completely.
 
+### Q7. What happens during a TLS handshake?
+
+**Say this first:** The client and server agree on a version and method, the server proves who it is, and both derive shared keys. Then the data is encrypted with those keys.
+
+<details>
+<summary>Deeper answer</summary>
+
+The certificate's key pair proves identity. A fast shared key encrypts the traffic, because public-key work is slow. TLS 1.3 needs fewer round trips than TLS 1.2 and removes old, weak methods.
+
+</details>
+
+**Follow-ups:**
+- What does the browser check in a certificate? (Name, dates, a trusted signer and whether it was revoked.)
+
+**Avoid saying:** "The server sends its private key to the browser." It never leaves the server.
+
+### Q8. A certificate expires tonight. How do you avoid this next time?
+
+**Say this first:** I replace it now, check where else it is used, and add automatic renewal with an alert well before expiry.
+
+<details>
+<summary>Deeper answer</summary>
+
+Azure App Service can issue and renew managed certificates for custom domains, with some limits. Key Vault can store certificates and send expiry events. Keep a list of every certificate and its owner.
+
+</details>
+
+**Follow-ups:**
+- Would you turn off certificate validation to restore service? (No.)
+
+**Avoid saying:** "We just skip the check in code until it is renewed."
+
 ## Mistakes in real projects
 
 - **Certificate checks switched off "for testing" and shipped.** Fix: use a proper test certificate.

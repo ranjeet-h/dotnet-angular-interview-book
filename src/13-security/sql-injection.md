@@ -185,6 +185,54 @@ Turn on the .NET analyzer rules for SQL commands. Fix the pages that take input 
 
 **Avoid saying:** "If nobody reported it, it is fine." Attackers do not report it.
 
+### Q7. How do you write a safe search with many optional filters?
+
+**Say this first:** I build the query step by step in LINQ, or add fixed SQL text and pass values as parameters. User text never becomes SQL text.
+
+<details>
+<summary>Deeper answer</summary>
+
+```csharp
+var query = db.Customers.AsQueryable();
+if (!string.IsNullOrWhiteSpace(name)) query = query.Where(c => c.Name.StartsWith(name));
+if (city != null) query = query.Where(c => c.City == city);
+var result = await query.OrderBy(c => c.Id).Take(50).ToListAsync();
+```
+
+Each filter is added only when it is given. Every value still travels as a parameter.
+
+</details>
+
+**Follow-ups:**
+- How do you do the same in a stored procedure?
+- How do you limit the page size?
+
+**Avoid saying:** "I join the conditions as strings, because it is shorter."
+
+### Q8. What about `LIKE` searches?
+
+**Say this first:** A parameter stops injection, but `%` and `_` still work as wildcards inside the value. I escape them when the user should search for them as plain text.
+
+<details>
+<summary>Deeper answer</summary>
+
+```sql
+-- @term holds the user's text
+DECLARE @safe NVARCHAR(200) =
+    REPLACE(REPLACE(REPLACE(@term, '\', '\\'), '%', '\%'), '_', '\_');
+SELECT Id, Name FROM dbo.Customers
+WHERE Name LIKE @safe + '%' ESCAPE '\';
+```
+
+A search for `%` alone could otherwise return every row. That is not injection, but it can be a data or speed problem.
+
+</details>
+
+**Follow-ups:**
+- Does `[` also need escaping in SQL Server? (Yes, it starts a character set.)
+
+**Avoid saying:** "Parameters also remove wildcards."
+
 ## Mistakes in real projects
 
 - **Building `ORDER BY` from the query string.** Fix: map allowed names to columns.

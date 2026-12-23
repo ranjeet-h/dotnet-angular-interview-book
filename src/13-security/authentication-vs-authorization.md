@@ -211,6 +211,48 @@ In MVC 5 and Web API 2 you can add `AuthorizeAttribute` as a global filter. Be c
 
 **Avoid saying:** "We add `[Authorize]` by hand and never forget." People do forget.
 
+### Q8. A user changes the id in the URL and sees another user's record. What is wrong?
+
+**Say this first:** The API checks that the user is signed in, but not that the record is theirs. This is broken object level access control. The fix is an ownership check on the server.
+
+<details>
+<summary>Deeper answer</summary>
+
+Filter by the owner in the query itself:
+
+```csharp
+var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+var leave = await db.Leaves
+    .SingleOrDefaultAsync(l => l.Id == id && l.EmployeeId == userId);
+if (leave is null) return NotFound();   // does not reveal that it exists
+```
+
+Using a random id is not a fix. It only makes guessing harder. Add a test where one user asks for another user's record.
+
+</details>
+
+**Follow-ups:**
+- Why return 404 and not 403 here?
+- Where else can this happen? (Downloads, exports and updates.)
+
+**Avoid saying:** "The screen never shows that id, so it is safe."
+
+### Q9. Roles are in the token, and an admin removes a role. When does it take effect?
+
+**Say this first:** Usually when the token is renewed. So I keep access tokens short and check very risky actions against current data.
+
+<details>
+<summary>Deeper answer</summary>
+
+A token is a snapshot. Options are a short lifetime, refresh token revocation, or a permission lookup with a short cache for sensitive actions. Each costs some speed or complexity.
+
+</details>
+
+**Follow-ups:**
+- How short is short enough?
+
+**Avoid saying:** "It changes at once, because the role is removed."
+
 ## Mistakes in real projects
 
 - **Wrong middleware order.** Authorization runs before the user is known. Fix: authentication first.

@@ -19,9 +19,9 @@ html[data-book-printing]::after {
   z-index: 2147483647;
 }
 /* Copy page button: look like the print and GitHub icons beside it. */
-.menu-bar #copy-page-button { color: var(--icons); margin: 0 7px; display: inline-block; vertical-align: top; }
+.menu-bar #copy-page-button { color: var(--icons); margin: 0 7px; display: inline-flex; align-items: center; height: var(--menu-bar-height); vertical-align: top; }
 .menu-bar #copy-page-button:hover { color: var(--icons-hover); }
-.menu-bar #copy-page-button svg { display: inline-block; vertical-align: middle; }
+.menu-bar #copy-page-button span { display: flex; }
 .menu-bar #copy-page-button.copy-page-copied { color: #7cb342; }
 @keyframes book-print-spin { to { transform: rotate(360deg); } }
 @media print {

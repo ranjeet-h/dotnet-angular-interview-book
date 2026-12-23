@@ -53,6 +53,103 @@ This is a talk about terms, not a [STAR](the-star-method.md) story. Use these st
 
 Say only what is true. Companies can ask for proof of salary or offers.
 
+## More sample answers
+
+The money values are left as letters on purpose. Research your own market.
+
+### "What is your expected CTC?" when you have no number
+
+> "I am still studying the market for this role. May I know your range first? I will confirm my number after that."
+
+### "Give me a number."
+
+> "Based on my experience and this role, I expect between P and Q lakhs fixed."
+
+Say a range only if you are happy with its bottom. They may offer the bottom.
+
+### "Our budget is lower."
+
+> "I understand. Can we look at the fixed part, a joining bonus or a review after six months? If the break-up works, I am interested."
+
+### "Why is your current pay so low?"
+
+> "I joined some years ago at a lower base and my role has grown since then. I am basing my ask on this role."
+
+### Negotiating after an offer letter
+
+> "Thank you for the offer. The role is what I want. The fixed pay is below what I discussed. Can you revise it to Q? I can accept today if we agree."
+
+### Accepting a counter-offer or not
+
+> "I thought about it. My reason for leaving was the kind of work, so I will keep my resignation."
+
+## Read an offer line by line
+
+| Part | What to check |
+|---|---|
+| Fixed pay | Monthly basic and allowances |
+| Variable | When it is paid and on what rule |
+| Employer PF and gratuity | Often counted inside CTC |
+| Joining bonus | Do you repay it if you leave early? |
+| Insurance | Who is covered |
+| Notice period | Length and buyout terms |
+| Probation | Length and notice during it |
+
+### A simple way to compare two offers
+
+Compare these, in this order: fixed pay, the work, the manager and team, commute or work mode, then variable pay. A higher CTC with more variable pay may be less each month.
+
+## Notice period in practice
+
+1. Read your appointment letter for the exact days.
+2. Check if leave can be adjusted against notice.
+3. Resign in writing and keep the mail.
+4. Prepare a handover note from the first week.
+5. Collect the relieving and experience letters at the end.
+
+## A practice conversation
+
+**HR:** "What is your expected CTC?"
+
+**You:** "Could you share the range for this role?"
+
+**HR:** "We would like your number first."
+
+**You:** "Based on my experience, I am looking at Q lakhs, with a clear fixed part."
+
+**HR:** "That is above our budget."
+
+**You:** "What is the best fixed pay you can offer? Is there a joining bonus or an early review?"
+
+**HR:** "We can review after six months."
+
+**You:** "Please write that into the offer letter, with the basis of the review."
+
+A promise that is not in writing may not happen.
+
+## Find the market range
+
+- Ask former colleagues in similar roles.
+- Read several salary sites, and treat them as rough guides.
+- Compare by city, years and skills, not only by title.
+- Recheck before every new round of interviews, as ranges change.
+
+## More money questions
+
+### "Is your CTC negotiable?"
+
+> "There is some room if the role and growth are right. I would like to see the full break-up first."
+
+### "Can you share your in-hand salary?"
+
+> "About X per month after deductions. The CTC is Y."
+
+### "Why should we pay more than you earn now?"
+
+> "I own modules end to end and have handled production problems. The role asks for both."
+
+Keep the reason about the work. Do not speak about your personal costs.
+
 ## Your story (fill in)
 
 - Current fixed: ______. Variable: ______. Other: ______.
@@ -71,6 +168,31 @@ Read your appointment letter before you talk about notice or buyout.
 - **"Can you join in 15 days?"** Only agree if your employer allows it.
 - **Counter-offers:** ask yourself why you wanted to leave. More money may not fix that.
 - **Before you resign:** get the offer letter in writing, and read bond or clawback terms.
+
+### Longer answers to the hard follow-ups
+
+**"Can you share payslips?"**
+
+> "Yes, after the offer stage, if your policy needs them."
+
+Share only your own true documents.
+
+**"Will you join if we give the offer?"**
+
+> "If the fixed pay and date match what we discussed, yes."
+
+**"Are you waiting for another offer?"**
+
+> "I have another process running and will decide by Friday."
+
+## Good answer and weak answer
+
+| Weak | Better |
+|---|---|
+| "Whatever you think is right." | A researched range |
+| "I need it for my home loan." | Skills, role and market reasons |
+| "I have three offers." (not true) | Only what you can prove |
+| "I will join in two weeks." (not agreed) | "My notice is 60 days; I will ask to reduce it." |
 
 ## Answers to avoid
 

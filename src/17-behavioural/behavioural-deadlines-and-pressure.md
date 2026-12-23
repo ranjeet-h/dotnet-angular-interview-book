@@ -42,6 +42,89 @@ Inside the Action part of [STAR](the-star-method.md), show these steps:
 
 > "I ask which one hurts users or money more. A production bug usually comes before a new feature. If I am not sure, I ask my lead. Then I tell the other person when I will start theirs."
 
+## More sample answers
+
+These are samples. Keep your own dates and facts.
+
+### "The client adds a change two days before release."
+
+> "I first size it. A label change is safe, so I would include it. A new approval rule touches data and tests. I would explain that it needs more than two days. I offer it in the next release, or a simpler version now."
+
+### "You realise you will miss the date."
+
+> "I tell my lead the same day, not on the due day. I say what is done, what is left and two options. Once an integration took longer because the other team's API changed. We released without it behind a feature switch and added it a week later."
+
+### "Your manager says the date cannot move."
+
+> "Then scope has to move. I show the list with time for each item. I ask which items can wait. I also name the risk if we cut testing."
+
+### "Two people want your time today."
+
+> "I ask what breaks if each waits. A failing payment job beat a new filter. I told the second person I would start their task at two o'clock, and I did."
+
+### "Tell me about your most stressful week."
+
+> "We had a release and a production defect in the same week. I wrote both lists on one page. The defect came first each morning, with a fixed time limit. I asked a teammate to take the small tasks. Both were done."
+
+## A simple way to sort the work
+
+| Group | Example | Action |
+|---|---|---|
+| Must ship, legal or money | New required field | Do first |
+| Should ship | Filter the users asked for | Do if time allows |
+| Can wait | New colours | Move to next release |
+| Risky to rush | Database restructure | Plan separately |
+
+### A status note that helps
+
+```text
+Release on Friday: claim form changes
+Done: database script, API
+In progress: Angular form (about 1 day)
+Risk: final rules for one field not received
+Need: decision from client by Wednesday noon
+```
+
+Short, dated and with a clear ask. Mention that you send notes like this.
+
+## A practice conversation
+
+**Interviewer:** "A release is due Friday and you are behind. What do you do?"
+
+**You:** "I list what is left and size each part. Then I tell my lead on the same day."
+
+**Interviewer:** "The lead says the date is fixed."
+
+**You:** "Then we cut scope. I suggest which parts can follow next week."
+
+**Interviewer:** "Nothing can be cut."
+
+**You:** "Then I state the risk in writing: what will not be tested well. I ask for help on the parts that can be split."
+
+**Interviewer:** "Would you work the weekend?"
+
+**You:** "For a real release, yes. I would also ask why the plan needed it."
+
+## Habits that reduce deadline stress
+
+- Break tasks into pieces of a day or less.
+- Raise unclear requirements on the first day.
+- Merge small changes often, not one big one at the end.
+- Keep a rollback plan ready before release day.
+- Write down what you skipped, so it is not lost.
+
+## When the pressure is from many places
+
+### "You have a release, a bug and a new request. What first?"
+
+> "I check what hurts users now. The bug comes first if it blocks work. The release has a date, so I protect its main path. The new request waits, and I tell its owner when I will look."
+
+### "Your lead is unavailable and a decision is urgent."
+
+> "I choose the option that is easy to undo. I write what I decided and why, and send it to the lead. When they return, we confirm or change it."
+
+The key idea is **reversibility**, meaning how easy it is to take back.
+
 ## Your story (fill in)
 
 - The deadline was ______, because ______.
@@ -58,6 +141,33 @@ Inside the Action part of [STAR](the-star-method.md), show these steps:
 - **"Would you skip unit tests?"** Skip low-value work, not the tests for the risky logic. If you accept a shortcut, record it as a task.
 - **"Can you work weekends?"** Be honest. "Yes, for a real release or an incident. I prefer to plan so it stays rare."
 - **"How do you handle stress?"** Give one habit, such as a written list and short updates.
+
+### Longer answers to the hard follow-ups
+
+**"What if your estimate was wrong?"**
+
+> "I say so early with the new number and the reason. Then I ask what we should drop."
+
+**"How do you keep quality when rushed?"**
+
+> "I keep the review and the tests for money rules. I skip polish. I write down every shortcut as a ticket with an owner."
+
+**"Have you said no to a deadline?"**
+
+A polite "not with this scope" counts. Say what you offered instead.
+
+**"What do you do after the release?"**
+
+> "I watch the logs and the error rate for the first day. Then we note what made the date tight."
+
+## Good answer and weak answer
+
+| Weak | Better |
+|---|---|
+| "I work till midnight." | "I cut scope with the lead's agreement." |
+| "I hope it works out." | "I raised the risk on Monday with options." |
+| "Testing can happen later." | "Main paths are tested; extras are tickets." |
+| "The estimate was not mine." | "I re-estimated and told everyone the new date." |
 
 ## Answers to avoid
 

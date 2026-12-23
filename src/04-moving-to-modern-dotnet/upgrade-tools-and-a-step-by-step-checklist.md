@@ -25,8 +25,8 @@ An **upgrade checklist** is a fixed list of steps, in a safe order, that takes a
 
 | Tool | What it does |
 | --- | --- |
-| .NET Upgrade Assistant | A Visual Studio extension and a command-line tool from Microsoft. It analyzes a solution and upgrades projects: SDK-style project files, target framework, packages and some code fixes. For ASP.NET apps it can set up a side-by-side upgrade with YARP. |
-| GitHub Copilot app modernization for .NET | A newer, AI-based option in Visual Studio. It assesses the app, makes an upgrade plan and applies changes for you to review. Check Microsoft's docs for the current status of this tool and of Upgrade Assistant. |
+| GitHub Copilot upgrade (also called Copilot modernization) | An AI agent from Microsoft in Visual Studio, VS Code and the Copilot CLI. It assesses the app, writes a plan, applies changes and makes Git commits for you to review. |
+| .NET Upgrade Assistant (deprecated) | The older Visual Studio extension and command-line tool. Microsoft now says to use the Copilot agent instead. You may still hear its name in interviews. |
 | Azure Migrate application and code assessment | Scans the code for things that block hosting on Azure, such as file system use or Windows-only APIs. |
 | Platform compatibility analyzer (CA1416) | Built into the .NET SDK. It warns when code calls Windows-only APIs. |
 | `dotnet list package` | Shows outdated, deprecated and vulnerable NuGet packages. |
@@ -69,13 +69,13 @@ Here you move `Billing.Models` first, then `Billing.Core`, then `Billing.Data`, 
 
 ## Code you would write at work
 
-Run Upgrade Assistant from the command line (it also works as a Visual Studio extension):
+**Start the Copilot upgrade agent.** In Visual Studio 2022 17.14.16 or later, or Visual Studio 2026, right-click the solution and choose **Modernize**. You can also type `@Modernize` in Copilot Chat. The agent works in three stages:
 
-```bash
-dotnet tool install -g upgrade-assistant
-upgrade-assistant analyze .\Billing.sln   # report only, changes nothing
-upgrade-assistant upgrade .\Billing.sln   # asks which project to upgrade, step by step
-```
+1. **Assessment.** It reads the solution and lists problems. You choose a strategy, such as bottom-up.
+2. **Planning.** It writes a step-by-step plan that you can edit.
+3. **Execution.** It runs the plan task by task and commits each part to Git.
+
+Read each commit like a pull request before you accept it.
 
 Check NuGet packages before you start. Each line answers one question:
 
@@ -134,25 +134,25 @@ In a real pipeline, put the swap in a separate stage with an approval check, so 
 
 | Version | How it works there | What to say in the interview |
 | --- | --- | --- |
-| .NET Portability Analyzer (older) | Scanned DLLs and reported missing APIs. No longer updated. | "We used to run ApiPort. Now the Upgrade Assistant analysis does that job." |
+| .NET Portability Analyzer (older) | Scanned DLLs and reported missing APIs. No longer updated. | "We used to run ApiPort. Now the upgrade tool's assessment does that job." |
 | try-convert (older) | A command-line tool that converted old project files to SDK-style. Now archived. | "try-convert was the old way to get SDK-style projects." |
-| .NET Upgrade Assistant (from 2021) | Analyze and upgrade, as a CLI and a Visual Studio extension. Supports incremental ASP.NET upgrades with YARP. | "We ran Upgrade Assistant's analysis first, then upgraded libraries one by one." |
-| GitHub Copilot app modernization (from 2025) | An AI agent in Visual Studio that assesses, plans and makes upgrade changes. | "AI tools speed up the repetitive changes. We still review every diff and run every test." |
+| .NET Upgrade Assistant (2021, now deprecated) | Analyzed and upgraded, as a CLI and a Visual Studio extension. | "We used Upgrade Assistant for our first projects. Microsoft has now replaced it with the Copilot agent." |
+| GitHub Copilot upgrade or modernization (from 2025) | An AI agent that assesses, plans and makes upgrade changes. | "AI tools speed up the repetitive changes. We still review every diff and run every test." |
 | Azure DevOps pipelines | Old app: `NuGetCommand`, `VSBuild`, `VSTest` on Windows agents. New app: `UseDotNet` and `dotnet` commands on Linux or Windows agents. | "The new pipeline is simpler: the same dotnet commands we run on our laptops." |
 
 ## Interview questions
 
 ### Q1. Which tools help you upgrade a .NET Framework app?
 
-**Say this first:** I start with the .NET Upgrade Assistant to analyze and upgrade projects. Newer Visual Studio also has GitHub Copilot app modernization for .NET. I add the CA1416 analyzer for Windows-only APIs, and `dotnet list package` for outdated and vulnerable packages.
+**Say this first:** I start with the GitHub Copilot upgrade agent in Visual Studio to assess and upgrade projects. It replaces the older .NET Upgrade Assistant. I add the CA1416 analyzer for Windows-only APIs, and `dotnet list package` for outdated and vulnerable packages.
 
 <details>
 <summary>Deeper answer</summary>
 
 Each tool covers one part:
 
-- **Analysis:** Upgrade Assistant `analyze`, or Copilot app modernization's assessment. For Azure readiness, Azure Migrate application and code assessment.
-- **Project files:** Upgrade Assistant converts old `.csproj` files to SDK-style and updates the target.
+- **Analysis:** the Copilot agent's assessment. For Azure readiness, Azure Migrate application and code assessment.
+- **Project files:** the agent converts old `.csproj` files to SDK-style and updates the target.
 - **Packages:** `dotnet list package` and the Visual Studio package migration.
 - **APIs:** the CA1416 analyzer for Windows-only calls.
 - **WCF clients:** `dotnet-svcutil`.
@@ -165,35 +165,35 @@ No tool moves a big web app by itself. They save time on the repetitive parts.
 - What did the analysis report show in your project?
 - Which parts did you still do by hand?
 
-**Avoid saying:** "Upgrade Assistant converts the whole app automatically." It does not rewrite WebForms, WCF hosting or `System.Web` code.
+**Avoid saying:** "The tool converts the whole app, so there is nothing to check." Big rewrites and behaviour still need people and tests.
 
-### Q2. What does the .NET Upgrade Assistant do, and what does it not do?
+### Q2. What can an upgrade tool do, and what can it not do?
 
-**Say this first:** It converts project files to SDK-style, changes the target framework, updates NuGet packages, and fixes some common code patterns. For web apps it can set up a new ASP.NET Core project next to the old one. It does not rewrite WebForms, replace WCF hosting or redesign your app.
+**Say this first:** It converts project files to SDK-style, changes the target framework, updates NuGet packages and fixes common code patterns. It cannot decide your design or prove the app behaves the same. That is our job, with tests.
 
 <details>
 <summary>Deeper answer</summary>
 
-**Does:**
+**Does well:**
 
-- Analyze the solution and report problems.
+- Assess the solution and report problems.
 - Convert `.csproj` files and move `packages.config` to `PackageReference`.
 - Change the target to modern .NET.
-- Swap some packages for newer ones.
-- For ASP.NET, create an incremental side-by-side setup with a YARP fallback.
+- Swap some packages and APIs, and fix many build errors.
 
-**Does not:**
+**Needs your judgement:**
 
-- Rewrite WebForms pages.
-- Move `HttpContext.Current` calls deep inside business code.
-- Change Windows-only code to work on Linux.
-- Prove that the app still behaves the same. That is the job of your tests.
+- Big design changes, such as WebForms to a new front end. The agent has a WebForms-to-Blazor scenario, but someone must still check every screen.
+- `HttpContext.Current` calls deep inside business code.
+- Windows-only code that must run on Linux.
+- WCF hosting, which needs CoreWCF, gRPC or a Web API.
+- Proof that the app still behaves the same.
 
 </details>
 
 **Follow-ups:**
 - What would you do after the tool finishes?
-- Would you run it on the whole solution at once? (No, one project at a time.)
+- Would you run it on the whole solution at once? (No, I review one project or one task at a time.)
 
 **Avoid saying:** "After the tool runs, we just deploy." You still build, fix and test.
 
@@ -390,14 +390,14 @@ So I use it in small steps, with a green build and passing tests after each step
 
 ## Where I used this
 
-- Have you run Upgrade Assistant, Copilot app modernization or another analysis tool? What did it find?
+- Have you run an upgrade tool, such as the Copilot upgrade agent or the older Upgrade Assistant? What did it find?
 - Draw the dependency graph of your current solution. Which project would you move first?
 - What baseline numbers would you record for your app before a migration?
 - How would your Azure DevOps pipeline change? Which tasks would stay, and which would go?
 
 ## Remember this
 
-- Tools: Upgrade Assistant, Copilot app modernization, CA1416, `dotnet list package`, `dotnet-svcutil`.
+- Tools: GitHub Copilot upgrade (Upgrade Assistant is deprecated), CA1416, `dotnet list package`, `dotnet-svcutil`.
 - Checklist: assess, protect, 4.8, libraries, packages and APIs, web app, pipeline, verify and clean up.
 - Move from the leaves of the dependency graph up. The web project goes last.
 - Prove behaviour with tests and baseline numbers, not by looking.

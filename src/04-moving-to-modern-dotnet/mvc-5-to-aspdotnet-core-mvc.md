@@ -23,7 +23,7 @@ Think of moving your family from an old house to a new flat. Your furniture, clo
 Here is the usual order of work for one MVC 5 app.
 
 1. **Check what you have.** List every NuGet package, every use of `System.Web`, and every use of `HttpContext.Current`. These are the hard parts.
-2. **Move shared code first.** Put models and business logic in class libraries. Make them target .NET Standard 2.0, or multi-target. A **multi-target** project builds the same code for two frameworks, for example `net48` and `net8.0`.
+2. **Move shared code first.** Put models and business logic in class libraries. Make them target .NET Standard 2.0, or multi-target. A **multi-target** project builds the same code for two frameworks, for example `net48` and `net10.0`.
 3. **Create a new ASP.NET Core project.** It uses an SDK-style `.csproj` and `Program.cs`. You do not convert the old project file in place for a web app.
 4. **Move startup code.** Code from `Global.asax` and the `App_Start` folder goes into `Program.cs`. Routes, filters, DI and bundles each get a new home.
 5. **Move controllers and views.** Change the `using` lines from `System.Web.Mvc` to `Microsoft.AspNetCore.Mvc`. Fix the small API differences, like `HttpNotFound()` becoming `NotFound()`.

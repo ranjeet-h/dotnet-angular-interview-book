@@ -145,4 +145,4 @@ These are the questions that usually come next. Prepare one or two sentences for
 - **"I migrated our app" when you did not.** Follow-up questions will show the gap in two minutes. Talk about the part you did, or how you would plan it.
 - **"No numbers, only feelings."** "It got faster" is weak. "The p95 time went from 1.8 seconds to 700 milliseconds" is strong.
 - **"Microsoft stopped supporting .NET Framework."** Not exactly. .NET Framework 4.8 is still supported as part of Windows. Older versions like 4.6.1 lost support. But .NET Framework gets no new features, which is a strong reason to move.
-- **A long list of tool names with no story.** "YARP, CoreWCF, Upgrade Assistant, Key Vault..." means little without the why and the result.
+- **A long list of tool names with no story.** "YARP, CoreWCF, Copilot upgrade, Key Vault..." means little without the why and the result.

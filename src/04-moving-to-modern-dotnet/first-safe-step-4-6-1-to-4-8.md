@@ -33,7 +33,7 @@ Microsoft lists two kinds of changes for this move:
 
 The steps:
 
-1. **Check the servers.** Find which Windows versions you run. 4.8 installs on Windows Server 2012 R2 and later. Azure App Service on Windows supports 4.8 too.
+1. **Check the servers.** Find which Windows versions you run. 4.8 installs on Windows Server 2008 R2 SP1 and later. Azure App Service on Windows supports 4.8 too.
 2. **Check what is installed.** Read the `Release` value in the registry. A value of 528040 or more means 4.8 or later.
 3. **Install the 4.8 Developer Pack** on developer machines. A **developer pack** holds the reference files that Visual Studio needs to build for 4.8.
 4. **Retarget all projects in one branch.** A 4.6.1 project cannot reference a project that targets 4.8. So change them all together.
@@ -125,7 +125,7 @@ steps:
 | .NET Framework 4.6.1 | Released 2015. Out of support since 26 April 2022. .NET Standard 2.0 libraries often cause missing-DLL errors here. | "We were on 4.6.1, so we had no security fixes and many binding redirect problems." |
 | .NET Framework 4.6.2 to 4.7.1 | Still supported, but no reason to stop here. | "If we move at all, we go straight to 4.8. It costs the same effort." |
 | .NET Framework 4.7.2 | Much better support for .NET Standard 2.0 libraries. Microsoft recommends at least this version for them. | "4.7.2 is the lowest version I would accept for using .NET Standard libraries." |
-| .NET Framework 4.8 | Released April 2019. Runs on Windows Server 2012 R2 and later and on Windows App Service. | "4.8 is the safe target for most servers today." |
+| .NET Framework 4.8 | Released April 2019. Runs on Windows Server 2008 R2 SP1 and later, and on Windows App Service. | "4.8 is the safe target for most servers today." |
 | .NET Framework 4.8.1 | Released August 2022. The last version. Adds native Arm64 support. Installs only on newer Windows, such as Windows 11 and Windows Server 2022. | "We chose 4.8 because our servers ran Windows Server 2019. 4.8.1 needs newer Windows. Check the system requirements for your servers." |
 | Modern .NET (.NET 10 and later) | A different runtime, installed side by side. Not an in-place update. | "4.8 is a safe stop, not the end. The next step is modern .NET." |
 
@@ -144,7 +144,7 @@ Going to .NET 10 means new hosting, new configuration, new middleware and often 
 
 - It uses .NET Standard 2.0 libraries without the missing-DLL problems of 4.6.1.
 - You can start moving shared code into libraries that work on both 4.8 and .NET 10.
-- Tools like the .NET Upgrade Assistant work better from a clean 4.8 base.
+- Upgrade tools work better from a clean 4.8 base.
 
 So the order is: 4.8 now, then shared libraries, then the web app.
 
@@ -246,7 +246,7 @@ So you test two things. First, all apps on the server after installing 4.8. Seco
 
 ### Q6. Should you pick 4.8 or 4.8.1?
 
-**Say this first:** It depends on your Windows servers. 4.8.1 is the last version and adds native Arm64 support, but it installs only on newer Windows. 4.8 runs on Windows Server 2012 R2 and later, so it is the usual safe choice.
+**Say this first:** It depends on your Windows servers. 4.8.1 is the last version and adds native Arm64 support, but it installs only on newer Windows. 4.8 runs on Windows Server 2008 R2 SP1 and later, so it is the usual safe choice.
 
 <details>
 <summary>Deeper answer</summary>
@@ -331,4 +331,4 @@ This is also a good time to move from `packages.config` to `PackageReference`. *
 - .NET Framework 4.x is an in-place update: one runtime per machine, shared by all 4.x apps.
 - Update both the csproj target and `httpRuntime targetFramework` in `web.config`.
 - Reinstall NuGet packages and review binding redirects after retargeting.
-- 4.8 runs on Windows Server 2012 R2 and later; 4.8.1 needs newer Windows.
+- 4.8 runs on Windows Server 2008 R2 SP1 and later. 4.8.1 needs newer Windows.

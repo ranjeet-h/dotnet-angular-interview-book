@@ -371,7 +371,7 @@ var all = await db.Orders.IgnoreQueryFilters().ToListAsync();
 
 1. **Missing `Include` after the move.** Pages show empty lists or throw null errors. Fix: search for every navigation property use and load it on purpose.
 2. **Testing only with the in-memory provider.** Queries pass in tests and fail on SQL Server. Fix: run integration tests on real SQL Server, for example in a container or a test database.
-3. **Calling `Database.Migrate()` at startup on many Azure instances.** Two instances run the same migration at once. Fix: run migrations as a step in the Azure DevOps release.
+3. **Calling `Database.Migrate()` at startup on many Azure instances.** Two instances run the same migration at once. EF Core 9 added a database lock for this. Still, fix it by running migrations as a step in the Azure DevOps release.
 4. **Changing the model before the baseline matches.** The first EF Core migration tries to recreate tables. Fix: check that a test migration right after the baseline is empty.
 5. **A singleton or static `DbContext`, copied from old code.** It breaks under parallel requests. Fix: keep `DbContext` scoped, one per request.
 

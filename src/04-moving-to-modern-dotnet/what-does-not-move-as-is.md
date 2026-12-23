@@ -22,7 +22,7 @@ Think of moving from an old house to a new flat. Your clothes, books and utensil
 
 Sort every part of your app into one of three groups.
 
-1. **Moves with little change.** Plain C# code, LINQ, `async` code, most NuGet packages, ADO.NET with `Microsoft.Data.SqlClient`, and EF6 6.4 or later.
+1. **Moves with little change.** Plain C# code, LINQ, `async` code, most NuGet packages, ADO.NET with `Microsoft.Data.SqlClient`, and EF6 6.3 or later.
 2. **Moves, but only on Windows.** WinForms and WPF, the registry, Windows Event Log, WMI and `System.Drawing.Common`. They need the **Windows Compatibility Pack**, a NuGet package that adds many Windows-only APIs. They will not run on Linux.
 3. **Does not move.** You must replace it.
 
@@ -157,7 +157,7 @@ dotnet-svcutil https://legacy.contoso.internal/BillingService.svc?wsdl
 
 I sort the app into three groups.
 
-1. **Moves easily:** business logic, models, LINQ, ADO.NET, EF6 6.4 or later.
+1. **Moves easily:** business logic, models, LINQ, ADO.NET, EF6 6.3 or later.
 2. **Moves on Windows only:** WinForms, WPF, registry, WMI, Event Log, `System.Drawing.Common`.
 3. **Must be replaced:** WebForms, `System.Web`, WCF hosting, ASMX hosting, AppDomains, Remoting, CAS, WF, MSMQ, COM+, `BinaryFormatter`.
 
@@ -291,7 +291,7 @@ Common swaps for Linux:
 <details>
 <summary>Deeper answer</summary>
 
-Old apps often used it for session state, caching objects, or saving files. Before you move, search the code for `BinaryFormatter` and `[Serializable]` classes that are saved to disk or sent over the network. Replace them with `System.Text.Json` or protobuf. If old files must be read, write a one-time converter that runs on .NET Framework.
+Old apps often used it for session state, caching objects, or saving files. Before you move, search the code for `BinaryFormatter` and `[Serializable]` classes that are saved to disk or sent over the network. Replace them with `System.Text.Json` or protobuf. Microsoft offers an unsupported compatibility NuGet package for emergencies, but do not plan around it. If old files must be read, write a one-time converter that runs on .NET Framework.
 
 </details>
 
@@ -303,7 +303,7 @@ Old apps often used it for session state, caching objects, or saving files. Befo
 
 ### Q8. How do you find all these blockers early?
 
-**Say this first:** I run an analysis tool on the solution before any code change. The .NET Upgrade Assistant analysis, or GitHub Copilot app modernization in Visual Studio, reports unsupported APIs and packages. I also search the code for `System.Web`, `.aspx`, `.svc`, `AppDomain` and `BinaryFormatter`.
+**Say this first:** I run an analysis tool on the solution before any code change. The assessment step of the GitHub Copilot upgrade agent in Visual Studio reports problem APIs and packages. I also search the code for `System.Web`, `.aspx`, `.svc`, `AppDomain` and `BinaryFormatter`.
 
 <details>
 <summary>Deeper answer</summary>
@@ -336,7 +336,7 @@ From this, I estimate the work and decide the order. Shared libraries go first, 
 
 | | Moves with little change | Moves, Windows only | Must be replaced |
 | --- | --- | --- | --- |
-| Examples | Business logic, LINQ, ADO.NET, EF 6.4+ | WinForms, WPF, registry, WMI, `System.Drawing.Common` | WebForms, `System.Web`, WCF hosting, AppDomains, Remoting, WF |
+| Examples | Business logic, LINQ, ADO.NET, EF 6.3+ | WinForms, WPF, registry, WMI, `System.Drawing.Common` | WebForms, `System.Web`, WCF hosting, AppDomains, Remoting, WF |
 | Runs on Linux | Yes | No | Not at all until replaced |
 | Effort | Small | Small to medium | Medium to large |
 | Typical plan | Retarget or multi-target | Windows Compatibility Pack, `net10.0-windows` | Rewrite with a modern replacement |

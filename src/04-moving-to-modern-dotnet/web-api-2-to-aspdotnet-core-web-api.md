@@ -309,7 +309,8 @@ Two fixes:
 
 Other JSON differences between Newtonsoft.Json and System.Text.Json:
 
-- System.Text.Json is stricter. For example, it does not read a number from a string like `"12"` unless you allow it with `NumberHandling`.
+- System.Text.Json is stricter about types. For example, it does not read the number `12` into a `string` property. Newtonsoft.Json does.
+- ASP.NET Core's web defaults do read `"12"` into a number, and match property names without case. A plain `JsonSerializer` call does neither.
 - Enums are written as numbers unless you add `JsonStringEnumConverter`.
 - Reference loops throw an error unless you set `ReferenceHandler`.
 

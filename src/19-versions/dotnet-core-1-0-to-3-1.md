@@ -10,7 +10,7 @@
 
 | Version | Released | Type | End of support |
 | --- | --- | --- | --- |
-| 1.0 | June 2016 | STS | June 27, 2019 |
+| 1.0 | June 2016 | LTS | June 27, 2019 |
 | 2.0 | August 2017 | STS | October 1, 2018 |
 | 2.1 | May 2018 | LTS | August 21, 2021 |
 | 2.2 | December 2018 | STS | December 23, 2019 |
@@ -189,6 +189,6 @@ You write a class that inherits `BackgroundService` and loop until the token is 
 
 - Core 1.0 came in 2016; 3.1 was the last with the Core name.
 - Then came .NET 5.
-- 2.1 and 3.1 were the LTS releases.
+- 1.0, 2.1 and 3.1 were the LTS releases.
 - `netstandard2.0` bridges Framework and modern .NET.
 - All Core versions are out of support.

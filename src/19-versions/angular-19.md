@@ -54,9 +54,9 @@ quantity = model(1);
 // experimental in 19: load data from a signal
 userId = input.required<number>();
 user = resource({
-  params: () => this.userId(),                    // older releases used request
-  loader: ({ params, abortSignal }) =>
-    fetch(`/api/users/${params}`, { signal: abortSignal }).then(r => r.json()),
+  request: () => this.userId(),                   // renamed to params in 20
+  loader: ({ request, abortSignal }) =>
+    fetch(`/api/users/${request}`, { signal: abortSignal }).then(r => r.json()),
 });
 ```
 

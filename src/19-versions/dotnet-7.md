@@ -178,14 +178,6 @@ Install a certificate that the client trusts. Do not switch encryption off in pr
 **Follow-ups:**
 - Where do you keep the connection string?
 
-## Common mistakes
-
-- Mixing `ExecuteUpdate` with tracked entities, then saving old values over new ones.
-- Adding `TrustServerCertificate=True` to the production connection string.
-- Caching signed-in pages with a key that ignores the user.
-- Calling .NET 7 an LTS release.
-- Assuming the built-in rate limiter is shared across servers. It counts per server.
-
 ### Q8. What does Native AOT give and what does it cost?
 
 **Say this first:** It gives fast start-up and a smaller memory footprint. It costs you some dynamic features, such as free use of reflection.
@@ -199,6 +191,14 @@ In .NET 7 it was mainly for console apps. .NET 8 extended it to some ASP.NET Cor
 
 **Follow-ups:**
 - What is the JIT, and what is different here?
+
+## Common mistakes
+
+- Mixing `ExecuteUpdate` with tracked entities, then saving old values over new ones.
+- Adding `TrustServerCertificate=True` to the production connection string.
+- Caching signed-in pages with a key that ignores the user.
+- Calling .NET 7 an LTS release.
+- Assuming the built-in rate limiter is shared across servers. It counts per server.
 
 ## Remember this
 

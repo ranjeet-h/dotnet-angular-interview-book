@@ -185,14 +185,6 @@ You still add a join class when the link has its own data, such as a date.
 **Follow-ups:**
 - How do you write code that differs per target?
 
-## Common mistakes
-
-- Saying .NET 5 is the next .NET Framework. It follows .NET Core.
-- Calling .NET 5 an LTS release. It was not.
-- Comparing text without a `StringComparison` value, then blaming the runtime.
-- Using a record as an EF Core entity without thinking about value equality.
-- Jumping several versions without reading each list of breaking changes.
-
 ### Q8. You still have a .NET 5 service. Plan the upgrade.
 
 **Say this first:** I move it to .NET 10. I update the target and packages, then work through warnings and tests.
@@ -210,6 +202,14 @@ You still add a join class when the link has its own data, such as a date.
 
 **Follow-ups:**
 - Why not go one version at a time in production?
+
+## Common mistakes
+
+- Saying .NET 5 is the next .NET Framework. It follows .NET Core.
+- Calling .NET 5 an LTS release. It was not.
+- Comparing text without a `StringComparison` value, then blaming the runtime.
+- Using a record as an EF Core entity without thinking about value equality.
+- Jumping several versions without reading each list of breaking changes.
 
 ## Remember this
 

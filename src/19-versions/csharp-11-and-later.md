@@ -191,6 +191,7 @@ Both let the compiler check that a `switch` covers all cases. Pick a closed clas
 <summary>Deeper answer</summary>
 
 ```csharp
+// needs: using System.Numerics;
 T Total<T>(T[] items) where T : INumber<T>
 {
     var sum = T.Zero;

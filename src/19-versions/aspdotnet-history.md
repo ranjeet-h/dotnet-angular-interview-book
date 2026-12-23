@@ -37,7 +37,7 @@ ASP.NET Core 11 shipped in 2026. Check the official release notes for the full l
 - One framework for MVC and Web API.
 - A small web server called Kestrel, which also runs on Linux.
 - Dependency injection built in.
-- A [middleware pipeline](../05-aspnet-core/dependency-injection.md) you set up in code.
+- A [middleware pipeline](../05-aspnet-core/middleware-pipeline.md) you set up in code.
 - No `System.Web`, no `Global.asax`, no Web Forms.
 
 **Version 2.x** could still run on .NET Framework. **Version 3.0 and later** needs modern .NET.

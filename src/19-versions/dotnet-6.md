@@ -183,14 +183,6 @@ public static class OrderEndpoints
 
 **Avoid saying:** "Put all routes in `Program.cs`." That grows without limit.
 
-## Common mistakes
-
-- Rewriting a working `Startup.cs` during an urgent upgrade. Upgrade first, tidy later.
-- Using `DateTime.Now` on a server, then storing it as if it were UTC.
-- Turning off nullable warnings for the whole project to make the build quiet.
-- Reusing one `DbContext` in several tasks at once.
-- Saying minimal APIs are only for demos. Many real services use them.
-
 ### Q8. What is Hot Reload, and what can it not do?
 
 **Say this first:** It applies code changes while the app runs. Some changes still need a restart.
@@ -206,6 +198,14 @@ Small edits inside methods usually work. Changes to start-up code do not run aga
 - How do you release without downtime?
 
 **Avoid saying:** "We use Hot Reload in production."
+
+## Common mistakes
+
+- Rewriting a working `Startup.cs` during an urgent upgrade. Upgrade first, tidy later.
+- Using `DateTime.Now` on a server, then storing it as if it were UTC.
+- Turning off nullable warnings for the whole project to make the build quiet.
+- Reusing one `DbContext` in several tasks at once.
+- Saying minimal APIs are only for demos. Many real services use them.
 
 ## Remember this
 

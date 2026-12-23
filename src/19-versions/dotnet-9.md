@@ -173,14 +173,6 @@ Read both the runtime and EF Core breaking-change pages. Update the pipeline SDK
 **Follow-ups:**
 - How would you roll back?
 
-## Common mistakes
-
-- Using `HybridCache` for data that must never be stale.
-- Caching per-user data under a key with no user id.
-- Casting a `Lock` to `object`, which loses the faster behaviour.
-- Updating the app but not the SDK version in the pipeline.
-- Keeping `BinaryFormatter` alive with a compatibility package for long periods.
-
 ### Q8. What did LINQ gain in .NET 9?
 
 **Say this first:** `CountBy`, `AggregateBy` and `Index`. They remove common `GroupBy` code.
@@ -199,6 +191,14 @@ These work on objects in memory. Do not assume your database provider translates
 
 **Follow-ups:**
 - Where does `GroupBy` run in an EF Core query?
+
+## Common mistakes
+
+- Using `HybridCache` for data that must never be stale.
+- Caching per-user data under a key with no user id.
+- Casting a `Lock` to `object`, which loses the faster behaviour.
+- Updating the app but not the SDK version in the pipeline.
+- Keeping `BinaryFormatter` alive with a compatibility package for long periods.
 
 ## Remember this
 

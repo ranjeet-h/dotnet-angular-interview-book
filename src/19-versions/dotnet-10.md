@@ -187,14 +187,6 @@ It follows the WebAuthn standard. The server stores a public key, not a secret. 
 
 **Avoid saying:** "The server stores the fingerprint." It never receives it.
 
-## Common mistakes
-
-- Writing `order?.Total = Calculate();` and forgetting that `Calculate` is skipped when `order` is null.
-- Adding `AddValidation()` and assuming it covers business rules. It checks shape only.
-- Upgrading the app but keeping an old SDK in Azure DevOps.
-- Running a new migration without reading what column types changed.
-- Calling .NET 10 an STS release.
-
 ### Q8. What would make you delay a move to .NET 10?
 
 **Say this first:** A key library that does not support it, or a server we cannot update. I would set a date to remove that block.
@@ -208,6 +200,14 @@ Check third-party packages first. Then check hosting, the build agent and monito
 
 **Follow-ups:**
 - Who decides to accept that risk?
+
+## Common mistakes
+
+- Writing `order?.Total = Calculate();` and forgetting that `Calculate` is skipped when `order` is null.
+- Adding `AddValidation()` and assuming it covers business rules. It checks shape only.
+- Upgrading the app but keeping an old SDK in Azure DevOps.
+- Running a new migration without reading what column types changed.
+- Calling .NET 10 an STS release.
 
 ## Remember this
 

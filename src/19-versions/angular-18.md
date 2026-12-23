@@ -58,7 +58,7 @@ provideClientHydration(withEventReplay());   // preview in 18
 ### Upgrade points
 
 - TypeScript 5.4 or later is needed.
-- `async` in tests was renamed earlier to `waitForAsync`, so check old specs.
+- Old Node versions are dropped, so update the build agent first.
 - `ng update` replaces `HttpClientModule` with provider functions.
 - Zoneless was experimental, so it was not a reason to upgrade in production.
 

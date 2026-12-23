@@ -177,14 +177,6 @@ Building them costs more. Use them for lookup data loaded at start-up, such as c
 
 **Avoid saying:** "Use them in place of every dictionary." They suit read-heavy data only.
 
-## Common mistakes
-
-- Sending the exception message to the client from the error handler.
-- Using `DateTime.UtcNow` inside rules you want to unit test.
-- Forgetting the port change in Docker and Azure settings.
-- Using keyed services where one clear interface would be enough.
-- Saying .NET 8 is still supported. It is not.
-
 ### Q8. How would you test code that depends on today's date?
 
 **Say this first:** I inject `TimeProvider`. In tests I pass a fake one with a fixed time.
@@ -205,6 +197,14 @@ Before this, teams wrote their own `IClock` interface. That still works.
 
 **Follow-ups:**
 - What date bugs have you seen at month end?
+
+## Common mistakes
+
+- Sending the exception message to the client from the error handler.
+- Using `DateTime.UtcNow` inside rules you want to unit test.
+- Forgetting the port change in Docker and Azure settings.
+- Using keyed services where one clear interface would be enough.
+- Saying .NET 8 is still supported. It is not.
 
 ## Remember this
 

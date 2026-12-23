@@ -81,6 +81,12 @@ Describe the behaviour, not the person's character.
 
 > "A user wanted to edit approved claims directly. I explained that payments had already used the old values. I offered a reversal and a new entry instead. It kept the history, and they accepted it."
 
+### "Has someone ever taken credit for your work?"
+
+> "Once a fix I wrote was described as the team's. I did not argue in the meeting. Later I told my lead what I had done, with the pull request. Now I send a short note when I finish a task."
+
+It shows you can protect your work without drama.
+
 ## A practice conversation
 
 **Interviewer:** "Tell me about a disagreement."
@@ -117,12 +123,6 @@ Describe the behaviour, not the person's character.
 - You did your part fully, even if you lost.
 
 If your story has none of these, choose a different one.
-
-### "Has someone ever taken credit for your work?"
-
-> "Once a fix I wrote was described as the team's. I did not argue in the meeting. Later I told my lead what I had done, with the pull request. Now I send a short note when I finish a task."
-
-It shows you can protect your work without drama.
 
 ## Your story (fill in)
 

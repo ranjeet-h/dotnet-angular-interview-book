@@ -79,6 +79,12 @@ These are samples. Claim only what you did.
 4. Explain it to a teammate.
 5. Use it in one real change after review.
 
+### "What is your biggest achievement?"
+
+> "In our approval module, two users could approve the same claim. I found the cause, added a version check and wrote a test. Duplicate payment tickets for this stopped."
+
+Pick one result with a clear effect on users or the team. Say your own part, then stop.
+
 ## A practice conversation
 
 **Interviewer:** "What did you do without being asked?"

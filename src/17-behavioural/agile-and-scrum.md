@@ -183,6 +183,23 @@ Example: reviews were slow, so we agreed to review open pull requests after the 
 
 **Avoid saying:** "it is where we find who caused delays". A retrospective is not for blame.
 
+### Q8. A story is not finished when the sprint ends. What happens?
+
+**Say this first:** It goes back to the Product Backlog. The Product Owner decides when it comes again. We do not count its points as done.
+
+<details>
+<summary>Deeper answer</summary>
+
+Do not stretch the sprint to finish it. Say what is left and why it slipped. In the retrospective, look at the cause, such as a late dependency or a story that was too big.
+
+</details>
+
+**Follow-ups:**
+- How do you stop the same thing next sprint?
+- Can you release part of a story?
+
+**Avoid saying:** "We move it to the next sprint without talking." The Product Owner orders the work again.
+
 ## Mistakes in real projects
 
 - **The daily meeting becomes a status report to a manager.** Fix: talk to each other about the goal and blockers.

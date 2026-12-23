@@ -219,7 +219,8 @@ Each filter is added only when it is given. Every value still travels as a param
 ```sql
 -- @term holds the user's text
 DECLARE @safe NVARCHAR(200) =
-    REPLACE(REPLACE(REPLACE(@term, '\', '\\'), '%', '\%'), '_', '\_');
+    REPLACE(REPLACE(REPLACE(REPLACE(@term, '\', '\\'),
+        '%', '\%'), '_', '\_'), '[', '\[');
 SELECT Id, Name FROM dbo.Customers
 WHERE Name LIKE @safe + '%' ESCAPE '\';
 ```

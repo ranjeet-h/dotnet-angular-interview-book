@@ -37,7 +37,7 @@ Cross-site scripting (XSS) sits under injection. Server-side request forgery (SS
 
 ## Code you would write at work
 
-Broken access control is the one to show. The query itself filters by owner (ASP.NET Core 7 and later for `FindFirstValue` and records):
+Broken access control is the one to show. The query itself filters by owner (ASP.NET Core 5 and later, because the DTO is a record):
 
 ```csharp
 [Authorize]

@@ -355,7 +355,7 @@ If one thread only adds and another only takes, a `ConcurrentQueue<T>` is usuall
 | Can it change? | Yes, safely by many threads | No; "changes" return a new one | No | Not through the view; the owner can |
 | Best for | Shared data that changes item by item | Data that changes as a whole, now and then | Data that never changes after startup | Hiding a list from callers |
 | Reads | Fast, no lock | A bit slower (trees) | Fastest | Same as the list |
-| Available on .NET Framework 4.6.1 | Built in | NuGet package | No (.NET 8 and later) | Built in |
+| Available on .NET Framework 4.6.1 | Built in | NuGet package | Not built in; the .NET 8 package targets 4.6.2 and later | Built in |
 
 ## Where I used this
 

@@ -38,15 +38,17 @@ Steps when you write `new Child()`:
 1. If this is the first use of `Child`, its **static constructor** runs.
 2. `Child`'s **field initializers** run. These are lines like `private List<Item> _items = new List<Item>();`.
 3. `Child`'s constructor calls the parent constructor, with `: base(...)` or automatically.
-4. If this is the first use of `Parent`, the parent's static constructor runs now.
+4. If this is the first use of `Parent`, the parent's static constructor runs.
 5. The parent's field initializers run, then the parent's constructor body.
 6. `Child`'s constructor body runs.
 
+The exact moment of the parent's static constructor is a runtime detail. .NET 10 runs it just before the child's field initializers. Many older articles show it just after them. Never write code that depends on this.
+
 ```mermaid
 flowchart LR
-    S1[Child static ctor] --> F1[Child field initializers]
-    F1 --> S2[Parent static ctor]
-    S2 --> F2[Parent field initializers]
+    S1[Child static ctor] --> S2[Parent static ctor]
+    S2 --> F1[Child field initializers]
+    F1 --> F2[Parent field initializers]
     F2 --> B1[Parent ctor body]
     B1 --> B2[Child ctor body]
 ```
@@ -236,7 +238,7 @@ Optional parameters can replace some chaining: `Customer(string name, string cit
 
 ### Q5. In what order do static constructors, field initializers and constructors run with inheritance?
 
-**Say this first:** For the first `new Child()`: child static constructor, child field initializers, parent static constructor, parent field initializers, parent body, child body. Setup starts in the child. Constructor bodies run from parent to child.
+**Say this first:** For the first `new Child()`, static constructors run first: child, then parent. Then child field initializers, parent field initializers, parent body and child body. Field setup starts in the child. Constructor bodies run from parent to child.
 
 <details>
 <summary>Deeper answer</summary>
@@ -260,7 +262,9 @@ new Child();
 // Child instance
 ```
 
-Why is "Child static" first? `new Child()` is the first use of `Child`, so its static constructor runs. Then `Child`'s field initializers run, and its constructor calls `Parent`'s constructor. That is the first use of `Parent`, so its static constructor runs. On a second `new Child()`, only the two instance lines print.
+Why is "Child static" first? `new Child()` is the first use of `Child`, so its static constructor runs first. Creating a child also needs the parent, so `Parent`'s static constructor runs next. On a second `new Child()`, only the two instance lines print.
+
+If both classes also have field initializers, the child's run before the parent's. That is why a virtual method called from a parent constructor can see child fields already set. The child's constructor body has not run yet, though.
 
 </details>
 
@@ -366,6 +370,37 @@ If a class has a primary constructor, any other constructor must call it with `:
 
 **Avoid saying:** "Primary constructors create properties for every parameter." Only records do that.
 
+### Q10. Are constructors inherited? What happens if the parent has no parameterless constructor?
+
+**Say this first:** No, constructors are not inherited. A child must write its own. If the parent has only a constructor with parameters, the child must call it with `: base(...)`, or the code does not compile.
+
+<details>
+<summary>Deeper answer</summary>
+
+```csharp
+public class Person
+{
+    public Person(string name) => Name = name;   // no parameterless constructor
+    public string Name { get; }
+}
+
+public class Employee : Person
+{
+    // public Employee() { }                  // compile error: Person has no parameterless constructor
+    public Employee(string name) : base(name) { }  // correct
+}
+```
+
+When you write no `: base(...)`, the compiler inserts `: base()`. That is why the parameterless constructor must exist. A child with no constructor at all gets a compiler-made one, which also calls `base()`.
+
+</details>
+
+**Follow-ups:**
+- Can a child hide the parent's constructor? (No. Constructors are not members you can override or hide.)
+- Can an abstract class have a public constructor? (Yes, but only children can call it, so `protected` says it better.)
+
+**Avoid saying:** "The child inherits all parent constructors." It inherits fields and methods, not constructors.
+
 ## Mistakes in real projects
 
 1. **Heavy work in a constructor.** A constructor that calls a database or an API makes the object slow and hard to test. DI also creates objects often. Fix: keep constructors to simple checks and assignments.
@@ -395,6 +430,6 @@ If a class has a primary constructor, any other constructor must call it with `:
 
 - Constructor: runs once at creation, same name as class, no return type.
 - Static constructor: once per type, before first use, no parameters, no modifiers.
-- First `new Child()`: child static, child fields, parent static, parent fields, parent body, child body.
+- First `new Child()`: child static, parent static, child fields, parent fields, parent body, child body.
 - Finalizer runs at an unknown time. `Dispose` runs now. Prefer `using`.
 - C# 12 primary constructor parameters are not properties and not `readonly`.

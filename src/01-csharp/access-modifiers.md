@@ -313,6 +313,36 @@ You can only put `file` on types, not on members. Two files can each have their 
 
 **Avoid saying:** "`file` is the same as `internal`." `internal` covers the whole assembly. `file` covers one file.
 
+### Q9. Can a child class use a parent's protected member through any object of the parent type?
+
+**Say this first:** No. A child can use a protected member only through itself or its own child types. It cannot use it through a plain parent reference or through a sibling class.
+
+<details>
+<summary>Deeper answer</summary>
+
+```csharp
+public class Account { protected decimal Balance; }
+
+public class SavingsAccount : Account
+{
+    public void Compare(Account other, SavingsAccount same)
+    {
+        Balance = 10;          // OK: my own member
+        same.Balance = 20;     // OK: another SavingsAccount
+        // other.Balance = 30; // error CS1540: cannot access through an Account reference
+    }
+}
+```
+
+The reason is safety. The object behind `other` may be a `CurrentAccount`. `SavingsAccount` must not reach into the internals of a different branch of the family.
+
+</details>
+
+**Follow-ups:**
+- How would you let the classes share this data? (Add a `protected` or `internal` method on the parent.)
+
+**Avoid saying:** "Protected means any child can use the member on any parent object."
+
 ## Mistakes in real projects
 
 1. **Everything `public` by habit.** The library's public surface grows, and every change breaks someone. Fix: make classes `internal` unless another project needs them.

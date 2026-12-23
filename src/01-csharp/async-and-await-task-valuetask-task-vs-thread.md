@@ -281,6 +281,40 @@ Removing `async` like this is called **eliding**. It also changes where exceptio
 
 **Avoid saying:** "Always remove async when you can, for speed." The saving is tiny and the bugs are real.
 
+### Q9. What is `IAsyncEnumerable<T>` and `await foreach`?
+
+**Say this first:** It is an async sequence, added in C# 8. You read items one at a time with `await foreach`, as they arrive. It is useful for large results, so you do not load everything into memory first.
+
+<details>
+<summary>Deeper answer</summary>
+
+```csharp
+// C# 8 and later
+public async IAsyncEnumerable<OrderDto> ReadOrdersAsync(
+    [EnumeratorCancellation] CancellationToken ct = default)
+{
+    await foreach (var order in _db.Orders.AsNoTracking().AsAsyncEnumerable().WithCancellation(ct))
+    {
+        yield return new OrderDto(order.Id, order.Total);   // one item at a time
+    }
+}
+
+await foreach (var dto in ReadOrdersAsync(ct))
+{
+    Console.WriteLine(dto.Id);
+}
+```
+
+A `Task<List<T>>` gives all items at once, after the last one is ready. `IAsyncEnumerable<T>` gives each item as soon as it is ready. The database connection stays open while you read. So do not do slow work inside the loop.
+
+</details>
+
+**Follow-ups:**
+- How does it differ from `Task<IEnumerable<T>>`? (The task gives one finished collection. The async stream gives items over time.)
+- Which namespace holds `EnumeratorCancellation`? (`System.Runtime.CompilerServices`.)
+
+**Avoid saying:** "It runs the loop in parallel." The items arrive one after another.
+
 ## Mistakes in real projects
 
 1. **Calling `.Result` or `.Wait()` on a task.** It blocks a thread and can deadlock in classic ASP.NET. Fix: `await` all the way up to the controller.

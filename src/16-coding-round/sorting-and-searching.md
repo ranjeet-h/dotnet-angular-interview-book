@@ -210,3 +210,205 @@ Mid is 7. The left half is sorted and 0 is not in it, so low is 4. Mid is 1. The
 ## Remember this
 
 - Find the sorted half first.
+
+## Problem 5: Integer square root
+
+Return the largest whole number whose square is not bigger than `n`. For 10 the answer is 3. Do not use `Math.Sqrt`.
+
+## What the interviewer is checking
+
+Whether you can use binary search on an answer, not on an array.
+
+## Think before you code
+
+The answer lies between 0 and `n`. If `mid * mid` is too big, all larger numbers are too big. So half the range can go.
+
+## Solution
+
+```csharp
+public static int SquareRoot(int n)
+{
+    if (n < 0) throw new ArgumentOutOfRangeException(nameof(n));
+
+    long low = 0, high = n, answer = 0;
+    while (low <= high)
+    {
+        long mid = low + (high - low) / 2;
+        if (mid * mid <= n) // long avoids overflow
+        {
+            answer = mid;
+            low = mid + 1;
+        }
+        else high = mid - 1;
+    }
+    return (int)answer;
+}
+```
+
+Time O(log n), space O(1).
+
+## Dry run
+
+n is 10. Mid 5 gives 25, too big, so high is 4. Mid 2 gives 4, so answer is 2 and low is 3. Mid 3 gives 9, so answer is 3 and low is 4. Mid 4 gives 16, so high is 3. Return 3.
+
+## Edge cases
+
+- 0 and 1 return themselves.
+- `int.MaxValue` returns 46340. Without `long`, the multiply would overflow.
+
+## Follow-up versions
+
+- Smallest ship capacity to move all parcels in D days.
+- Minimum speed to finish work in H hours. Search on the speed.
+
+## Remember this
+
+- If "yes" turns into "no" once, you can binary search the answer.
+
+## Problem 6: Find a peak element
+
+A **peak** is bigger than its neighbours. Return the index of any one peak in `[1, 2, 3, 1]`. Here the answer is 2.
+
+## What the interviewer is checking
+
+Whether you see that binary search can work on unsorted data.
+
+## Think before you code
+
+Compare `mid` with the item to its right. If the right side goes up, a peak exists on the right. Otherwise one exists at `mid` or on the left. Assume neighbours are never equal.
+
+## Solution
+
+```csharp
+public static int FindPeak(int[] nums)
+{
+    int low = 0, high = nums.Length - 1;
+    while (low < high)
+    {
+        int mid = low + (high - low) / 2;
+        if (nums[mid] < nums[mid + 1]) low = mid + 1; // climb up
+        else high = mid;                              // mid may be the peak
+    }
+    return low;
+}
+```
+
+Time O(log n), space O(1). The array must not be empty.
+
+## Dry run
+
+low 0, high 3. Mid 1 holds 2 and the next is 3, so low is 2. Mid 2 holds 3 and the next is 1, so high is 2. Return 2.
+
+## Edge cases
+
+- One item: index 0.
+- Always increasing: the last index.
+- Always decreasing: index 0.
+
+## Follow-up versions
+
+- Find the top of a mountain array, then search each side.
+
+## Remember this
+
+- Ask what rule lets you drop half. It does not have to be sorting.
+
+## Interview questions
+
+### Q1. What is a stable sort and when does it matter?
+
+**Say this first:** A stable sort keeps equal items in their old order. It matters when you sort by one field after another.
+
+<details>
+<summary>Deeper answer</summary>
+
+In LINQ, `OrderBy` is stable, and `ThenBy` adds a second key. `List<T>.Sort` is not guaranteed to be stable.
+
+</details>
+
+**Follow-ups:**
+- How do you sort by department, then by name?
+
+**Avoid saying:** "Calling `OrderBy` twice does both keys." The second call replaces the first order.
+
+### Q2. How do you sort your own objects?
+
+**Say this first:** I pass a comparison to `Sort`, or use `OrderBy` with a key. A class can also implement `IComparable<T>`.
+
+<details>
+<summary>Deeper answer</summary>
+
+```csharp
+employees.Sort((a, b) => a.Salary.CompareTo(b.Salary));           // changes the list
+var sorted = employees.OrderBy(e => e.Salary).ToList();           // new list
+```
+
+Do not subtract two numbers to compare them. The result can overflow.
+
+</details>
+
+**Follow-ups:**
+- What does `IComparer<T>` add?
+
+**Avoid saying:** "Sort and `OrderBy` both change the list."
+
+### Q3. Where should sorting happen for a large table?
+
+**Say this first:** In the database, with an index that matches the order. Then page the result.
+
+<details>
+<summary>Deeper answer</summary>
+
+Loading all rows and sorting in C# wastes memory and network. In EF Core, call `OrderBy`, `Skip` and `Take` before `ToListAsync`.
+
+</details>
+
+**Follow-ups:**
+- What is keyset paging?
+
+**Avoid saying:** "I call `ToList()` first, then sort."
+
+## Common mistakes
+
+- Using `(low + high) / 2`, which can overflow.
+- Writing `low = mid` in a `low <= high` loop, which can loop forever.
+- Using binary search on unsorted data.
+- Calling `OrderBy` twice instead of `ThenBy`.
+
+## Which sort does what
+
+| Sort | Average | Worst | Stable | Extra space |
+|---|---|---|---|---|
+| Bubble or insertion | O(n²) | O(n²) | Yes | O(1) |
+| Merge | O(n log n) | O(n log n) | Yes | O(n) |
+| Quick | O(n log n) | O(n²) | No | O(log n) on average |
+| Heap | O(n log n) | O(n log n) | No | O(1) |
+| Counting | O(n + k) | O(n + k) | Can be | O(k) |
+
+Insertion sort is quick for tiny or nearly sorted lists. Counting sort needs whole numbers in a small range `k`.
+
+## More questions they may ask
+
+| Question | Hint |
+|---|---|
+| Kth largest item | A small min-heap, or sort and index |
+| Sort 0s and 1s | One write pointer |
+| Count how often a value appears in sorted data | First and last position |
+| Find the missing number in sorted data | Binary search on value minus index |
+| Merge overlapping meetings | Sort by start time, then join |
+
+### Q4. Can you write quicksort in words?
+
+**Say this first:** Pick a pivot and move smaller items before it and larger items after it. Then sort both sides the same way.
+
+<details>
+<summary>Deeper answer</summary>
+
+A poor pivot, such as the first item of sorted data, gives O(n²). A random pivot makes that very unlikely.
+
+</details>
+
+**Follow-ups:**
+- Why is it often fast in practice?
+
+**Avoid saying:** "Quicksort is always the fastest."

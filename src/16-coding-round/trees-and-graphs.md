@@ -217,3 +217,210 @@ Rows `110` and `001`. Cell (0,0) starts island one and removes (0,1). Cell (1,2)
 ## Remember this
 
 - Always mark visited, or a graph search can loop forever.
+
+## Problem 5: Shortest path in an unweighted graph
+
+Cities are joined by roads with no distances. Find the fewest roads from city 0 to city 3. Edges are 0-1, 0-2, 1-3 and 2-3. The answer is 2.
+
+## What the interviewer is checking
+
+Whether you know that BFS gives the shortest path when all edges cost the same.
+
+## Think before you code
+
+Visit cities level by level. The first time you reach the target is the shortest. Mark a city when you add it, not when you remove it.
+
+## Solution
+
+```csharp
+public static int ShortestPath(List<int>[] neighbours, int start, int target)
+{
+    var distance = new int[neighbours.Length];
+    for (int i = 0; i < distance.Length; i++) distance[i] = -1; // -1 means not seen
+
+    var queue = new Queue<int>();
+    distance[start] = 0;
+    queue.Enqueue(start);
+
+    while (queue.Count > 0)
+    {
+        int city = queue.Dequeue();
+        if (city == target) return distance[city];
+
+        foreach (var next in neighbours[city])
+            if (distance[next] == -1)
+            {
+                distance[next] = distance[city] + 1; // mark now, so it is added once
+                queue.Enqueue(next);
+            }
+    }
+    return -1; // no road
+}
+```
+
+Time O(cities + roads), space O(cities).
+
+## Dry run
+
+City 0 adds 1 and 2 with distance 1. City 1 adds 3 with distance 2. City 2 sees 3 is already marked. City 3 is removed and returns 2.
+
+## Edge cases
+
+- Start equals target: 0.
+- No path: -1.
+- Roads with different lengths: use Dijkstra's algorithm instead.
+
+## Follow-up versions
+
+- Return the cities on the path. Keep a `parent` array.
+- Shortest path in a grid with walls.
+
+## Remember this
+
+- Equal costs means BFS.
+
+## Problem 6: Build a tree from flat rows
+
+A table stores a menu as rows with `Id` and `ParentId`. Turn the rows into a tree.
+
+## What the interviewer is checking
+
+Whether you can avoid searching the whole list for every row. Full stack rounds often ask this.
+
+## Think before you code
+
+First put every item in a dictionary by id. Then attach each item to its parent. Two passes are enough, in any row order.
+
+## Solution
+
+```csharp
+public class MenuItem
+{
+    public int Id { get; set; }
+    public int? ParentId { get; set; }
+    public string Name { get; set; }
+    public List<MenuItem> Children { get; } = new List<MenuItem>();
+}
+
+public static List<MenuItem> BuildTree(List<MenuItem> rows)
+{
+    var byId = rows.ToDictionary(r => r.Id);
+    var roots = new List<MenuItem>();
+
+    foreach (var row in rows)
+    {
+        if (row.ParentId == null) roots.Add(row);
+        else if (byId.TryGetValue(row.ParentId.Value, out var parent)) parent.Children.Add(row);
+        // else: the parent is missing; log it or treat it as a root
+    }
+    return roots;
+}
+```
+
+Time O(n), space O(n). `ToDictionary` throws if two rows share an id.
+
+## Dry run
+
+Rows: 1 (no parent), 2 (parent 1), 3 (parent 2). The dictionary holds three items. Item 1 is a root. Item 2 goes under 1. Item 3 goes under 2.
+
+## Edge cases
+
+- A child comes before its parent in the list: still fine.
+- A missing parent: decide what to do and say it.
+- A loop such as 1 under 2 and 2 under 1: neither is reachable from a root.
+
+## Follow-up versions
+
+- Print the tree with indents using recursion.
+- Load it from SQL Server with a recursive CTE (common table expression).
+- Show it in Angular with a component that renders itself for each child.
+
+## Remember this
+
+- Dictionary first, then link.
+
+## Interview questions
+
+### Q1. DFS or BFS: how do you choose?
+
+**Say this first:** BFS finds the shortest path when edges cost the same. DFS is short to write and good for visiting everything.
+
+<details>
+<summary>Deeper answer</summary>
+
+BFS memory grows with the width of the graph. DFS memory grows with its depth.
+
+</details>
+
+**Follow-ups:**
+- Which one detects a cycle?
+
+**Avoid saying:** "BFS is always better."
+
+### Q2. How do you store a graph in code?
+
+**Say this first:** Usually as an adjacency list: for each node, a list of its neighbours. It uses space for nodes plus edges.
+
+<details>
+<summary>Deeper answer</summary>
+
+An adjacency matrix is a grid of size nodes × nodes. Checking one edge is O(1), but the memory is large for big sparse graphs.
+
+</details>
+
+**Follow-ups:**
+- What would you use for one lakh nodes with few edges?
+
+**Avoid saying:** "A matrix is always fine."
+
+### Q3. Why can tree code fail on real data?
+
+**Say this first:** Real data may have a loop or a very deep chain. Recursion can then overflow the stack.
+
+<details>
+<summary>Deeper answer</summary>
+
+Keep a visited set when the data comes from users. Also limit the depth, or use your own stack.
+
+</details>
+
+**Follow-ups:**
+- How would you stop a manager loop in an organisation chart?
+
+**Avoid saying:** "The database will never contain a loop."
+
+## Common mistakes
+
+- Marking nodes as visited too late, so they enter the queue many times.
+- Checking only the direct children in a binary search tree.
+- Forgetting the `null` case.
+- Searching the whole list for each parent, which is O(n²).
+
+## The four tree walks
+
+| Walk | Order | Use |
+|---|---|---|
+| Pre-order | Node, left, right | Copy a tree, print an outline |
+| In-order | Left, node, right | Sorted values of a binary search tree |
+| Post-order | Left, right, node | Delete or add up from the bottom |
+| Level order | Row by row | Shortest depth, row views |
+
+```csharp
+public static void InOrder(TreeNode node, List<int> output)
+{
+    if (node == null) return;
+    InOrder(node.Left, output);
+    output.Add(node.Value);   // move this line up or down for the other walks
+    InOrder(node.Right, output);
+}
+```
+
+## More questions they may ask
+
+| Question | Hint |
+|---|---|
+| Are two trees the same? | Compare node by node with recursion |
+| Mirror a tree | Swap the children at every node |
+| Lowest common parent | In a search tree, follow the values |
+| Order courses with prerequisites | Count incoming edges, then take zeros first |
+| Find a loop in a directed graph | Track nodes on the current path |

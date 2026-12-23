@@ -58,6 +58,67 @@ Cost of common .NET operations:
 | `SortedDictionary<K,V>` lookup | O(log n) |
 | `Array.Sort`, `List<T>.Sort` | O(n log n) on average |
 
+## Worked examples: read the cost from code
+
+**One loop, then another.** The costs add.
+
+```csharp
+foreach (var order in orders) Validate(order);    // O(n)
+foreach (var order in orders) Save(order);        // O(n)
+// total O(2n), written O(n)
+```
+
+**A loop inside a loop on the same list.** The costs multiply.
+
+```csharp
+for (int i = 0; i < n; i++)
+    for (int j = i + 1; j < n; j++)    // about n * n / 2 steps
+        Compare(items[i], items[j]);
+// O(n²)
+```
+
+**Halving each step.** This is logarithmic.
+
+```csharp
+for (int size = n; size > 1; size /= 2)
+    steps++;
+// O(log n): for n = 1024 there are 10 steps
+```
+
+**A loop with halving inside.** This gives O(n log n).
+
+```csharp
+for (int i = 0; i < n; i++)
+    Array.BinarySearch(sorted, items[i]);   // O(log n) each time
+```
+
+**Two different inputs.** Keep both letters.
+
+```csharp
+foreach (var user in users)          // n users
+    foreach (var role in roles)      // m roles
+        Check(user, role);
+// O(n × m), not O(n²)
+```
+
+**Recursion that calls itself twice.** The work doubles at each level.
+
+```csharp
+int Fib(int n) => n < 2 ? n : Fib(n - 1) + Fib(n - 2);
+// exponential time, O(n) stack space
+```
+
+### What the input size allows
+
+This is a rough guide, not a rule. A normal computer does many millions of simple steps per second.
+
+| Input size | A cost that is usually fine |
+|---|---|
+| up to 20 | O(2^n) |
+| up to a few thousand | O(n²) |
+| up to a few lakh | O(n log n) |
+| in crores | O(n) or O(log n) |
+
 ## Version notes
 
 | Version | How it works there | What to say in the interview |
@@ -162,6 +223,86 @@ Deferred queries run again each time you enumerate them. Call `ToList()` once if
 - What happens with `IQueryable` and a database?
 
 **Avoid saying:** "LINQ is optimised, so cost does not matter."
+
+### Q7. A solution is O(n). Why can it still be slow?
+
+**Say this first:** Big O hides constant work. One database call per item is O(n), but each call is expensive.
+
+<details>
+<summary>Deeper answer</summary>
+
+Network calls, disk reads and memory allocations matter a lot. Measure with real data before you change code.
+
+</details>
+
+**Follow-ups:**
+- How would you batch those calls?
+
+**Avoid saying:** "O(n) is always fast enough."
+
+### Q8. What is a time and space trade-off?
+
+**Say this first:** I use more memory to save time. A lookup dictionary or a cache is the usual example.
+
+<details>
+<summary>Deeper answer</summary>
+
+The cost is memory and keeping the copy correct. A cache of prices needs a rule for when prices change.
+
+</details>
+
+**Follow-ups:**
+- When would you not cache?
+
+**Avoid saying:** "Memory is free on the server."
+
+### Q9. What is the cost of searching with a database index?
+
+**Say this first:** A seek on a B-tree index grows with the logarithm of the rows. A full scan grows in a straight line.
+
+<details>
+<summary>Deeper answer</summary>
+
+Returning many matching rows still costs time for each row. Indexes also make inserts and updates slower.
+
+</details>
+
+**Follow-ups:**
+- When does SQL Server scan even with an index?
+
+**Avoid saying:** "An index makes every query O(1)."
+
+### Q10. How do you state space cost for a sorted copy?
+
+**Say this first:** A new list of n items is O(n) extra space. Sorting in place needs much less.
+
+<details>
+<summary>Deeper answer</summary>
+
+Do not count the input itself. Count what you create, including the recursion stack. Say if you count the output.
+
+</details>
+
+**Follow-ups:**
+- What does `OrderBy(...).ToList()` allocate?
+
+**Avoid saying:** "Space complexity is the size of the input."
+
+### Q11. What is the cost of adding to the middle of a sorted list?
+
+**Say this first:** Finding the place is O(log n) with binary search. Inserting is still O(n), because items must shift.
+
+<details>
+<summary>Deeper answer</summary>
+
+`SortedList<TKey,TValue>` works this way. `SortedDictionary<TKey,TValue>` uses a tree, so inserts are O(log n). It uses more memory.
+
+</details>
+
+**Follow-ups:**
+- Which would you choose for many inserts?
+
+**Avoid saying:** "Binary search makes the insert O(log n)."
 
 ## Mistakes in real projects
 

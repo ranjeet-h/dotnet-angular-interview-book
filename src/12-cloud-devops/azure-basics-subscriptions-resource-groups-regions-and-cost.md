@@ -47,8 +47,8 @@ Every action goes through **Azure Resource Manager (ARM)**. The portal, the CLI,
 
 **Regions and zones** are about place:
 
-- A **region** is a set of data centres in one area. India has Central India (Pune), South India (Chennai) and West India (Mumbai).
-- An **availability zone** is a separate building group inside a region. It has its own power, cooling and network. Not every region has zones. Central India does.
+- A **region** is a set of data centres in one area. India has Central India (Pune), South India (Chennai), West India (Mumbai) and India South Central (Hyderabad). The Hyderabad region opened in August 2026.
+- An **availability zone** is a separate building group inside a region. It has its own power, cooling and network. Not every region has zones. Central India and India South Central do.
 - A **region pair** links some regions for recovery. Some services copy data to the paired region.
 
 **Cost** depends on five main things: the service, its size, how long it runs, the region, and the data that leaves Azure.
@@ -300,7 +300,7 @@ The portal is still fine for learning and for reading.
 
 ### Q9. What is the difference between stopping and deallocating a virtual machine?
 
-**Say this first:** If I shut down Windows from inside, Azure still holds the machine and charges for it. If I stop it from the portal or CLI, it is deallocated, and the compute charge stops. I still pay for the disks.
+**Say this first:** If I shut down Windows from inside, Azure still holds the machine and charges for it. If I deallocate it, the compute charge stops. The portal's Stop button and `az vm deallocate` do that. I still pay for the disks.
 
 <details>
 <summary>Deeper answer</summary>

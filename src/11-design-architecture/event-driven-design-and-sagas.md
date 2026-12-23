@@ -162,7 +162,7 @@ public async Task OnOrderPlacedAsync(OrderPlaced message, CancellationToken ct)
 | --- | --- | --- |
 | .NET Framework 4.x | `TransactionScope` with **MSDTC** could cover many databases. This is a two-phase commit. Long processes used Windows Workflow Foundation or BizTalk. | "We used MSDTC inside the company network. It does not fit cloud services." |
 | .NET Core 1.0 to 6 | No distributed transactions through MSDTC. Sagas are the normal choice. | "Without MSDTC we planned for eventual consistency." |
-| .NET 7 and later | Distributed transactions work again, but only on Windows. Most cloud designs still avoid them. | "It is supported on Windows, but I would still use a saga between services." |
+| .NET 7 and later | Distributed transactions work again, but only on Windows. You must set `TransactionManager.ImplicitDistributedTransactions = true`. Most cloud designs still avoid them. | "It is supported on Windows, but I would still use a saga between services." |
 | Azure Durable Functions | Runs orchestrations in C# and saves the progress. The isolated worker model is the way forward. | "For a clear, step-by-step flow I like Durable Functions." |
 | Libraries | MassTransit and NServiceBus have saga support. Check the licence for new versions. | "I do not write a saga engine if a library already gives us one." |
 

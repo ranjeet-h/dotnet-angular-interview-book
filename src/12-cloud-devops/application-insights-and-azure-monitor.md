@@ -117,7 +117,7 @@ union requests, dependencies, exceptions, traces
 | Version | How it works there | What to say in the interview |
 | --- | --- | --- |
 | .NET Framework 4.x (MVC 5, Web API 2, WebForms) | `Microsoft.ApplicationInsights.Web` package with an `ApplicationInsights.config` file and HTTP modules. App Service can also add it with no code change. | "We turned it on for our Framework app from the portal first, then added the SDK for custom events." |
-| ASP.NET Core, classic SDK | `AddApplicationInsightsTelemetry()`. Adaptive sampling is on by default in SDK 2.x. | "One line in Program.cs gave us requests, SQL calls and exceptions." |
+| ASP.NET Core, classic SDK | `AddApplicationInsightsTelemetry()`. Adaptive sampling is on by default in SDK 2.x. SDK 3.x uses OpenTelemetry inside and needs a connection string. | "One line in Program.cs gave us requests, SQL calls and exceptions." |
 | .NET 6 to 10 and later, OpenTelemetry | `UseAzureMonitor()`. Uses the standard `Activity` and `Meter` classes of .NET. | "New services use OpenTelemetry, so we are not tied to one vendor." |
 | Instrumentation key | The old way to connect. Now replaced by the **connection string**. | "We moved from the instrumentation key to the connection string." |
 | Angular | `@microsoft/applicationinsights-web` package for page views, browser errors and API calls. | "The browser SDK shares the operation id with the API, so we see the full path." |
@@ -280,7 +280,7 @@ public class CouponService(TelemetryClient telemetry)
 }
 ```
 
-With OpenTelemetry, use a `Meter` counter for numbers and an `Activity` for timed steps. To add the same field to all records, the classic SDK uses an `ITelemetryInitializer`. OpenTelemetry uses a processor.
+With OpenTelemetry, use a `Meter` counter for numbers and an `Activity` for timed steps. To add the same field to all records, classic SDK 2.x uses an `ITelemetryInitializer`. SDK 3.x removed it. In 3.x and in OpenTelemetry, you use an OpenTelemetry processor.
 
 </details>
 

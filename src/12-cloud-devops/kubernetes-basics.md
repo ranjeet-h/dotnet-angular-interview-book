@@ -177,7 +177,7 @@ kubectl port-forward svc/api 5000:80 -n shop     # reach it from your laptop
 | .NET Core 2.1 to .NET 7 | Linux containers on port 80. Health checks are built in from ASP.NET Core 2.2. | "We used Linux nodes and the built-in health checks." |
 | .NET 8 and later | The container port is 8080, and the image has a non-root user. | "We changed `targetPort` to 8080 after the upgrade." |
 | Kubernetes 1.24 and later | Docker Engine is no longer the built-in runtime. Clusters use containerd or a similar one. | "Images made with Docker still work. Only the runtime inside the node changed." |
-| Ingress and Gateway API | Ingress still works but gets no new features. Gateway API is the newer way. | "For a new cluster, I would look at Gateway API first." |
+| Ingress and Gateway API | Ingress still works but gets no new features. Gateway API is the newer way. The popular ingress-nginx controller was retired in March 2026. | "For a new cluster, I would look at Gateway API first." |
 
 ## Interview questions
 

@@ -309,6 +309,62 @@ Some of these are open to debate. For a small CRUD app, plain data classes with 
 
 **Avoid saying:** "Anti-pattern means a pattern that is old."
 
+### Q9. What is the Template Method pattern? How is it different from Strategy?
+
+**Say this first:** A base class fixes the steps of a job, and child classes fill in some of the steps. Strategy does the same kind of swap with composition: you pass in an object that does the work.
+
+<details>
+<summary>Deeper answer</summary>
+
+```csharp
+public abstract class ReportJob
+{
+    public void Run()                 // the fixed order of steps
+    {
+        var rows = LoadRows();
+        var text = Format(rows);
+        Save(text);
+    }
+
+    protected abstract IReadOnlyList<string> LoadRows();
+    protected virtual string Format(IReadOnlyList<string> rows) => string.Join("\n", rows);
+    protected abstract void Save(string text);
+}
+```
+
+Template Method ties the child to the base class. A class has only one base class in C#. Strategy can be changed at run time and is easy to test alone. Choose Template Method when the order of steps must never change.
+
+`BackgroundService.ExecuteAsync` in ASP.NET Core is close to this idea. The base class controls start and stop, and you write the work.
+
+</details>
+
+**Follow-ups:**
+- Why is `Run` not marked `virtual`?
+- What does "favour composition over inheritance" mean?
+
+**Avoid saying:** "Template Method and Strategy are the same." One uses inheritance, the other uses composition.
+
+### Q10. What are the Command and Chain of Responsibility patterns?
+
+**Say this first:** A command puts a request into an object, so you can queue it, log it or undo it. A chain of responsibility passes a request along a line of handlers. Each handler can handle it, change it or pass it on.
+
+<details>
+<summary>Deeper answer</summary>
+
+**Command:** `ICommand` in WPF and MVVM binds a button to an action. A job placed on a queue is a command too. Because the request is an object, you can store it and run it later.
+
+**Chain of Responsibility:** ASP.NET Core middleware is the everyday example. Each middleware calls `await next()` to pass the request on. It can also stop there, for example by returning 401. Angular HTTP interceptors and `HttpClient` delegating handlers work the same way.
+
+The order matters in a chain. Error handling must sit first, so it can catch errors from everything after it.
+
+</details>
+
+**Follow-ups:**
+- How does MediatR relate to the Command pattern? (A request object plus one handler.)
+- What happens if a middleware never calls `next`? (The pipeline stops, and later middleware never runs.)
+
+**Avoid saying:** "Middleware is the Decorator pattern only." It wraps the next step, but the key idea is a chain that can stop early.
+
 ## Mistakes in real projects
 
 1. **Choosing the pattern before the problem.** Fix: write the problem in one sentence first.

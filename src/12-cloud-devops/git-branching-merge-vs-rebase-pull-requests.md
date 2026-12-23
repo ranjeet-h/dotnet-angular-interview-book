@@ -349,6 +349,31 @@ To stop it next time, use .NET user secrets for local work and turn on secret sc
 
 **Avoid saying:** "I delete the file and push again." The secret is still in the history.
 
+### Q10. What is git stash, and when do you use it?
+
+**Say this first:** Stash puts my unfinished changes aside and gives me a clean working folder. I use it when I must switch to a hotfix in the middle of other work. Later I bring the changes back with `git stash pop`.
+
+<details>
+<summary>Deeper answer</summary>
+
+```bash
+git stash push -u -m "half-done order filter"   # -u also saves new files
+git switch main                                  # fix the urgent bug
+git switch feature/1234-order-filter
+git stash list                                   # see what is saved
+git stash pop                                    # bring it back and remove it from the list
+```
+
+`git stash apply` brings the changes back but keeps the stash. If `pop` hits a conflict, the stash is kept too. A stash is only on your machine. It is not pushed. For long pauses, commit on a branch in place of stashing.
+
+</details>
+
+**Follow-ups:**
+- What is the difference between `pop` and `apply`?
+- What does `git worktree` give you in place of a stash?
+
+**Avoid saying:** "Stash is a backup." It lives only in your local repository.
+
 ## Mistakes in real projects
 
 1. **Branches that live for weeks.** The final merge is painful and risky. Fix: split the work, merge small parts, and hide unfinished work behind a flag.

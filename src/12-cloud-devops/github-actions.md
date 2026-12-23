@@ -61,7 +61,8 @@ permissions:
 
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true  # a new push stops the old run
+  # a new push stops the old PR run, but never a deploy from main
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   api:

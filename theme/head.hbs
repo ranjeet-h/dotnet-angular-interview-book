@@ -43,7 +43,8 @@ html[data-book-preparing] .content main { display: none !important; }
 
 <script>
 // Print. The loading screen appears only after someone taps a Print button.
-// Opening, refreshing or sharing print.html shows a readable page with a way back.
+// Refreshing print.html, or opening a copied link to it, goes to the book instead:
+// the whole book on one page takes a very long time to load on a phone.
 (function () {
   var KEY = "book-print-requested";
   var onPrintPage = /\/print(\.html)?$/.test(window.location.pathname);
@@ -190,6 +191,17 @@ html[data-book-preparing] .content main { display: none !important; }
   }, true);
 
   cameFromTap = takeRequest();
+
+  // Not asked for from inside the book: stop loading this huge page and open the book.
+  var navigation = window.performance && window.performance.getEntriesByType("navigation")[0];
+  var reloaded = !!navigation && navigation.type === "reload";
+  var fromBook = document.referrer.indexOf(new URL(".", window.location.href).href) === 0;
+  if (!cameFromTap && (reloaded || !fromBook)) {
+    window.stop();
+    window.location.replace("index.html");
+    return;
+  }
+
   if (cameFromTap) show();
   window.addEventListener("load", function () {
     addBar();

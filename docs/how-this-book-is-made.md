@@ -143,7 +143,8 @@ Both live in `theme/head.hbs`. Diagrams are handled in `theme/mermaid-init.js`.
 **Print** opens `print.html`, which holds the whole book. It is very large, so keep these behaviours:
 
 - The loading screen appears only after a reader taps Print. It has a Close button.
-- Opening or refreshing `print.html` directly shows a readable page, with a bar to go back or print.
+- Refreshing `print.html`, or opening a copied link to it, goes to the welcome page instead.
+- Reaching `print.html` from inside the book shows the page with a bar to go back or print.
 - mdBook's own automatic print on that page is switched off.
 - Diagrams on that page are drawn as they scroll into view, or one by one before printing.
 - Ordinary pages never show the loading screen.
@@ -151,11 +152,13 @@ Both live in `theme/head.hbs`. Diagrams are handled in `theme/mermaid-init.js`.
 The scripts depend on how mdBook 0.4.52 builds `print.html`. If you upgrade mdBook or touch these files, test all of this again:
 
 1. Open and refresh an ordinary page. No loading screen.
-2. Open `print.html` directly. No loading screen, and you can scroll.
+2. Type the `print.html` address into a new tab. You land on the welcome page.
 3. Tap Print. The loading screen shows. Close takes you back.
 4. Change the colour theme on a page with a diagram. The diagram redraws.
 
 Printing the whole book on a phone is not realistic. Use a computer.
+The page takes a long time just to load, and Close may not respond during that time.
+The browser's back button still works.
 
 ## What has been verified, and what has not
 

@@ -115,6 +115,8 @@ builder.Services.AddScoped(typeof(IRepository<>), typeof(Repository<>));
 **Generic math** with static abstract interface members (C# 11, .NET 7 and later):
 
 ```csharp
+using System.Numerics;   // INumber<T> lives here
+
 public static T Sum<T>(IEnumerable<T> items) where T : INumber<T>
 {
     T total = T.Zero;                  // a static member on the type parameter

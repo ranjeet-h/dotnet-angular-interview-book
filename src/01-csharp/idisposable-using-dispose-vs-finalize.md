@@ -287,6 +287,21 @@ It came with C# 8 and .NET Core 3.0. `DbContext`, `SqlConnection` (in Microsoft.
 
 **Say this first:** For most .NET classes, like `SqlConnection` and `FileStream`, `Close` and `Dispose` release the same resource. `Close` is a name that reads well. The difference is that a closed `SqlConnection` can be opened again, but after `Dispose` the object should not be used. Use `using` and you do not need to call `Close`.
 
+<details>
+<summary>Deeper answer</summary>
+
+```csharp
+var conn = new SqlConnection(connectionString);
+conn.Open();
+conn.Close();   // returned to the pool
+conn.Open();    // allowed: the same object opens again
+conn.Dispose(); // after this, do not use the object again
+```
+
+`Close` is not on `IDisposable`. So `using` cannot call it, and it calls `Dispose` instead.
+
+</details>
+
 **Follow-ups:**
 - Does `SqlConnection.Dispose` really close the network connection? (No. It returns it to the connection pool.)
 

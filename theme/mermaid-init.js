@@ -50,6 +50,8 @@
 
     diagrams.forEach(function (diagram) {
       diagram.textContent = diagram.dataset.mermaidSource;
+      // mermaid skips anything it has already marked as drawn.
+      diagram.removeAttribute("data-processed");
     });
 
     window.mermaid.initialize({

@@ -99,14 +99,19 @@ html[data-book-preparing] .content main { display: none !important; }
   // Stop the print attempt. Go back if the reader came here by tapping Print.
   function close() {
     window.bookPrintCancelled = true;
-    hide();
     if (!onPrintPage) {
       remember(null);
       window.stop();
+      hide();
       return;
     }
-    if (!cameFromTap) return;
+    if (!cameFromTap) {
+      hide();
+      return;
+    }
     cameFromTap = false;
+    // Leave the screen up and the book hidden: showing 400 pages just to leave them is slow.
+    progress.textContent = "Going back to the book";
     if (document.referrer.indexOf(window.location.origin) === 0 && window.history.length > 1) window.history.back();
     else window.location.replace("index.html");
   }

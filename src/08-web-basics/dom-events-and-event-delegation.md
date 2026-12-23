@@ -167,7 +167,7 @@ export class OrderRowComponent {
 | jQuery (MVC 5 and WebForms) | `$('#orders').on('click', '.delete', fn)` does delegation. `return false` in a jQuery handler calls both `preventDefault` and `stopPropagation`. | "In jQuery, delegation is the second argument to `.on`." |
 | Modern browsers | `closest()`, `append()`, `remove()`, listener options `once`, `passive` and `signal`, and `AbortController`. | "I remove many listeners at once with an AbortController signal." |
 | AngularJS 1.x | `ng-click`, `ng-submit`, `ng-keyup`. Listeners added with plain JavaScript or jQuery needed `$scope.$apply()` to update the view. | "In AngularJS, outside listeners had to call `$apply`." |
-| Angular 2 and later | `(click)` template bindings. `@HostListener` or the `host` property for host and global events. `Renderer2.listen` returns a function to remove the listener. With zone.js, each event triggers change detection. | "Angular removes template listeners when the component is destroyed. I clean up any listener I add by hand." |
+| Angular 2 and later | `(click)` template bindings. `@HostListener` or the `host` property for host and global events. `Renderer2.listen` returns a function to remove the listener. With zone.js, each event triggers change detection. From Angular 21, new apps are zoneless by default. A template listener still tells Angular to check the view. | "Angular removes template listeners when the component is destroyed. I clean up any listener I add by hand." |
 
 ## Interview questions
 
@@ -316,7 +316,7 @@ A script with `defer`, or a script at the end of `<body>`, already runs after th
 - `Renderer2.listen(target, event, handler)`: returns a function that removes the listener. Call it in `ngOnDestroy`, or register it with `DestroyRef`.
 - `viewChild()` or `@ViewChild` with `ElementRef`: when you must reach a native element, like to set focus.
 
-With zone.js, every event runs change detection. For events that fire very often, like `mousemove` or `scroll`, listen inside `NgZone.runOutsideAngular()`. Then re-enter the zone only when the screen must change.
+In a zone.js app, every event runs change detection. For events that fire very often, like `mousemove` or `scroll`, listen inside `NgZone.runOutsideAngular()`. Then re-enter the zone only when the screen must change.
 
 </details>
 

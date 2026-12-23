@@ -407,6 +407,72 @@ This is why closures work. The inner function keeps a link to the scope where it
 
 **Avoid saying:** "JavaScript uses dynamic scope." Variables use lexical scope. Only `this` depends on the call.
 
+### Q10. What is prototypal inheritance?
+
+**Say this first:** Every JavaScript object has a hidden link to another object, called its prototype. When a property is missing on the object, JavaScript looks on the prototype, then on that object's prototype, and so on. This is how objects share methods.
+
+<details>
+<summary>Deeper answer</summary>
+
+```javascript
+const animal = { eat() { return `${this.name} eats`; } };
+const dog = Object.create(animal);   // dog's prototype is animal
+dog.name = 'Moti';
+console.log(dog.eat());              // 'Moti eats': found on the prototype
+console.log(Object.getPrototypeOf(dog) === animal); // true
+
+class Animal { eat() { return 'eating'; } }
+class Dog extends Animal {}
+console.log(Object.getPrototypeOf(Dog.prototype) === Animal.prototype); // true
+```
+
+The chain of links is the **prototype chain**. It ends at `null`.
+
+`class` is a cleaner way to write the same thing. Methods live once on `Dog.prototype`, not on every object. In C#, classes are fixed types. In JavaScript, you can change a prototype at run time.
+
+**Prototype pollution** is an attack that adds properties to `Object.prototype`, so every object gets them. Do not deep-merge untrusted JSON with keys like `__proto__`.
+
+</details>
+
+**Follow-ups:**
+- What is the difference between `__proto__` and `prototype`? (`prototype` is a property on constructor functions. `__proto__` is an old way to read an object's own link.)
+- How do you check for an own property? (`Object.hasOwn(obj, 'name')`.)
+
+**Avoid saying:** "JavaScript classes work like C# classes inside." They are built on prototypes.
+
+### Q11. What is the difference between debounce and throttle?
+
+**Say this first:** Debounce waits until the events stop, then runs once. Throttle runs at most once in each time window while events keep coming. I debounce a search box and throttle a scroll handler.
+
+<details>
+<summary>Deeper answer</summary>
+
+```javascript
+function throttle(fn, waitMs) {
+  let last = 0;                        // the closure remembers the last run
+  return function (...args) {
+    const now = Date.now();
+    if (now - last >= waitMs) {
+      last = now;
+      fn.apply(this, args);
+    }
+  };
+}
+
+window.addEventListener('scroll', throttle(saveScrollPosition, 200));
+```
+
+With debounce, a user who types for two seconds causes one call, after they pause. With throttle, a user who scrolls for two seconds causes about ten calls at 200 ms.
+
+This simple throttle drops the last event if it falls inside a window. Libraries such as Lodash add a final "trailing" call. In Angular, use the RxJS operators `debounceTime` and `throttleTime`.
+
+</details>
+
+**Follow-ups:**
+- Which would you use for window resize? (Debounce if only the final size matters. Throttle if the screen should follow the drag.)
+
+**Avoid saying:** "They are two names for the same thing."
+
 ## Mistakes in real projects
 
 1. **`var` in loops with async callbacks.** Every callback sees the last value. Fix: use `let`.

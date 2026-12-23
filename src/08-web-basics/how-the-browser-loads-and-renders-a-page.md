@@ -148,7 +148,7 @@ items.forEach(el => (el.style.width = half + 'px'));
 <details>
 <summary>Deeper answer</summary>
 
-Give the steps in order: URL parse, cache check, DNS, TCP, TLS, request, response. Then the rendering steps: DOM, CSSOM, render tree, layout, paint, composite. Mention that CSS blocks rendering and normal scripts block parsing.
+Give the steps in order: URL parse, cache check, DNS, TCP, TLS, request, response. With HTTP/3, QUIC over UDP does the connection and encryption setup together, in place of TCP plus TLS. Then the rendering steps: DOM, CSSOM, render tree, layout, paint, composite. Mention that CSS blocks rendering and normal scripts block parsing.
 
 For a full stack answer, add the server side. On Azure App Service, the request reaches IIS or Kestrel. The .NET pipeline runs and the controller may query SQL Server. Then the response goes back. Interviewers like it when you connect both halves.
 

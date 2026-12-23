@@ -322,7 +322,7 @@ The fix is to return 401 for API calls instead of a redirect. In ASP.NET Core, s
 **Follow-ups:**
 - What is the difference between 301 and 302? (301 is permanent and can be cached; 302 is temporary.)
 
-**Avoid saying:** "Angular can stop the browser from following redirects." HttpClient cannot turn redirects off.
+**Avoid saying:** "My interceptor will see the 302." With the normal setup, the browser follows it first.
 
 ## Mistakes in real projects
 

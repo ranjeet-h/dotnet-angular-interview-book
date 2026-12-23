@@ -134,7 +134,7 @@ function isOrder(value: unknown): value is Order {
 | TypeScript 4.x | `satisfies` (4.9) checks a value against a type but keeps its exact type. Narrowing also got smarter over the 4.x releases. | "satisfies checks a config object without losing its literal types." |
 | Angular 12 and later | New projects use `strict: true` by default. This turns on `strictNullChecks` and other strict checks. | "Our new projects run in strict mode. Old projects often turn it on file by file." |
 | TypeScript 5.x | `const` type parameters, and `filter` can narrow arrays by itself (5.5). Recent Angular versions need TypeScript 5. | "Each Angular version supports a set range of TypeScript versions, so we upgrade them together." |
-| TypeScript 6 and 7 | Microsoft is moving the compiler to a native version written in Go, planned as TypeScript 7, for much faster builds. The type rules stay the same. Check the official release notes for status. | "The language stays the same. The compiler gets faster." |
+| TypeScript 6 and 7 (2026) | TypeScript 6.0 is the last line of the compiler written in JavaScript. It deprecates several old options. TypeScript 7.0 is a native compiler written in Go, with much faster builds. | "The type rules stay the same. The compiler gets much faster. We upgrade when our Angular version supports it." |
 
 ## Interview questions
 
@@ -334,6 +334,31 @@ const b = { home: '/', orders: '/orders' } satisfies Routes;
 - What is `as unknown as T` and why is it a warning sign? (It forces any type onto any value.)
 
 **Avoid saying:** "`as` converts the value." It changes nothing at run time.
+
+### Q9. What is a `.d.ts` declaration file?
+
+**Say this first:** It is a file that holds only types, with no running code. It tells TypeScript the shape of a JavaScript library. Many libraries ship their own, and others come from `@types` packages on npm.
+
+<details>
+<summary>Deeper answer</summary>
+
+```typescript
+// legacy-chart.d.ts: types for an old script that has none
+declare namespace LegacyChart {
+  function draw(elementId: string, values: number[]): void;
+}
+```
+
+With this file, `LegacyChart.draw('sales', [1, 2])` is type checked. The file adds nothing to the built JavaScript. You still have to load the real script.
+
+`declare` means "this exists somewhere else, trust me". If the declaration is wrong, TypeScript cannot know.
+
+</details>
+
+**Follow-ups:**
+- What do you do when a library has no types? (Install its `@types` package, or write a small declaration yourself.)
+
+**Avoid saying:** "A `.d.ts` file adds the library." It only describes it.
 
 ## Mistakes in real projects
 

@@ -139,7 +139,7 @@ async save(order: Order) {
 | ES2017 | `async` and `await`. | "async/await reads like synchronous code but does not block the thread." |
 | ES2018 to ES2022 | `.finally` (2018). `Promise.allSettled` (2020). `Promise.any` (2021). Top-level `await` in modules (2022). | "For a dashboard where some widgets may fail, I use `allSettled`." |
 | AngularJS 1.x | `$http` and `$q` return promises. Changes from `$timeout` and `$http` update the view through the digest cycle. Native `setTimeout` did not, so you needed `$scope.$apply()`. | "In AngularJS, use `$timeout` not `setTimeout`, or the view does not update." |
-| Angular 2 and later | `HttpClient` returns observables. **zone.js** patches async browser APIs, so Angular knows when to run change detection. Newer versions can run **zoneless**, where signals and events tell Angular what changed. Check the docs for your version. | "With zone.js, Angular runs change detection after each async task. In zoneless apps, signals drive the updates." |
+| Angular 2 and later | `HttpClient` returns observables. **zone.js** patches async browser APIs, so Angular knows when to run change detection. Angular can also run **zoneless**, where signals and events tell Angular what changed. From Angular 21, new apps are zoneless by default. | "With zone.js, Angular runs change detection after each async task. In zoneless apps, signals drive the updates." |
 
 See also [change detection, zone.js and zoneless](../07-angular/change-detection-zone-js-zoneless-onpush.md) and [async and await in C#](../01-csharp/async-and-await-task-valuetask-task-vs-thread.md).
 

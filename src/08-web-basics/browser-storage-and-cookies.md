@@ -48,7 +48,7 @@ sequenceDiagram
     participant B as Browser
     participant S as .NET API
     B->>S: POST /login (user name, password)
-    S-->>B: 200 OK + Set-Cookie: auth=abc; HttpOnly; Secure; SameSite=Lax
+    S-->>B: 200 OK + Set-Cookie auth=abc (HttpOnly, Secure, SameSite=Lax)
     B->>S: GET /orders + Cookie: auth=abc
     S-->>B: 200 OK (orders)
     Note over B: JavaScript cannot read auth, but the browser sends it
@@ -130,7 +130,7 @@ The API must then allow credentials in CORS. In ASP.NET Core that is `.AllowCred
 | ASP.NET Core (all versions) | `Response.Cookies.Append` with `CookieOptions`. Cookie authentication and Identity use encrypted cookies. Data Protection encrypts them. | "Core gives HttpOnly, Secure and SameSite on CookieOptions directly." |
 | Browsers, about 2020 onwards | Chrome treats a cookie with no `SameSite` as `Lax`. A `SameSite=None` cookie must also be `Secure`. | "Cross-site cookies now need SameSite=None and Secure, or the browser drops them." |
 | Browsers, current | Safari and Firefox block many third-party cookies by default. Chrome also limits them. Rules keep changing, so check current browser docs. | "Do not build a feature that depends on third-party cookies." |
-| Angular 2 to 14 | `HttpClientXsrfModule.withOptions(...)` sets the XSRF cookie and header names. | "Angular sends the XSRF token for us on POST, PUT and DELETE to same-origin URLs." |
+| Angular 4.3 to 14 | `HttpClientXsrfModule.withOptions(...)` sets the XSRF cookie and header names. | "Angular sends the XSRF token for us on POST, PUT and DELETE to same-origin URLs." |
 | Angular 15 and later | `provideHttpClient(withXsrfConfiguration({ ... }))` for standalone apps. With SSR, guard storage access with `isPlatformBrowser` or `afterNextRender`. | "With SSR, `localStorage` does not exist on the server, so we guard it." |
 
 ## Interview questions
@@ -193,7 +193,7 @@ A common setup: the API sets the refresh token in an HttpOnly cookie. Angular ke
 SameSite has three values:
 
 - **Strict:** never sent on a request started by another site. Even a link from Gmail to your site arrives without the cookie.
-- **Lax:** sent when the user clicks a link to your site (a top-level GET). Not sent on cross-site POSTs, images or iframes. This is the default in modern browsers when you do not set SameSite.
+- **Lax:** sent when the user clicks a link to your site (a top-level GET). Not sent on cross-site POSTs, images or iframes. Chrome and Edge use this when you set no SameSite. Other browsers differ, so always set it yourself.
 - **None:** always sent, even cross-site. The cookie must also be `Secure`.
 
 Use Lax for most login cookies, so links from email still work. Use Strict for very sensitive cookies.
@@ -231,7 +231,7 @@ Do not mix this up with **server session state** (`Session["cart"]` in ASP.NET).
 <details>
 <summary>Deeper answer</summary>
 
-This works because another site cannot read your cookies. So it cannot copy the token into a header. Angular adds the header only for relative or same-origin URLs, so the token does not leak to other sites. It skips GET and HEAD, because those requests should not change data.
+This works because another site cannot read your cookies. So it cannot copy the token into a header. Angular adds the header only for same-origin calls, so the token does not leak to other sites. Older versions skip every absolute URL, so use relative URLs. It skips GET and HEAD, because those requests should not change data.
 
 On the .NET side, ASP.NET Core antiforgery can be set up to accept the token from this header with `options.HeaderName = "X-XSRF-TOKEN"`. In MVC 5, `[ValidateAntiForgeryToken]` checks a form field by default. For an Angular client you need a small custom filter that reads the header.
 

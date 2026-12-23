@@ -321,7 +321,7 @@ You write one with `async IAsyncEnumerable<T>` and `yield return`. EF Core gives
 
 Compare: `Task<List<T>>` waits for all rows, then returns them together. `IAsyncEnumerable<T>` gives rows as they arrive. Use it for big exports and streams. For a normal page of 50 rows, `Task<List<T>>` is simpler.
 
-It is not available in .NET Framework 4.x.
+It is not built into .NET Framework 4.x.
 
 </details>
 
@@ -347,6 +347,33 @@ C# 9 also allows `GetEnumerator` as an extension method, so you can make other t
 - What does `foreach` do if the enumerator is `IDisposable`? (it calls `Dispose` in a `finally`)
 
 **Avoid saying:** "foreach only works with IEnumerable." The pattern is enough.
+
+### Q9. What is the difference between IEnumerable, ICollection and IList?
+
+**Say this first:** `IEnumerable<T>` only lets you loop over items. `ICollection<T>` adds `Count`, `Add`, `Remove` and `Contains`. `IList<T>` adds access by index, such as `list[0]`, plus `Insert` and `RemoveAt`. I ask for the smallest one that does the job.
+
+<details>
+<summary>Deeper answer</summary>
+
+| Interface | What you can do |
+| --- | --- |
+| `IEnumerable<T>` | Loop with `foreach`, use LINQ |
+| `ICollection<T>` | The above, plus `Count`, `Add`, `Remove`, `Clear`, `Contains` |
+| `IList<T>` | The above, plus indexer, `IndexOf`, `Insert`, `RemoveAt` |
+| `IReadOnlyCollection<T>` | Loop and `Count`, with no change methods |
+| `IReadOnlyList<T>` | Loop, `Count` and read by index |
+
+Each row builds on `IEnumerable<T>`. `List<T>` and arrays implement all of them. An array throws `NotSupportedException` if you call `Add` through `IList<T>`, because its size is fixed.
+
+In EF Core models, a navigation property is often `ICollection<T>`, so you can add related items.
+
+</details>
+
+**Follow-ups:**
+- Does `HashSet<T>` implement `IList<T>`? (No. It has no index.)
+- Why return `IReadOnlyList<T>` from a method? (The caller gets `Count` and an index, and cannot change the list through it.)
+
+**Avoid saying:** "A read-only interface makes the list immutable." The object behind it can still change.
 
 ## Mistakes in real projects
 

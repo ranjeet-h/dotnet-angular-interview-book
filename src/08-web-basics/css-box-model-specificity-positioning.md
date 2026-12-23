@@ -391,6 +391,30 @@ To theme a child component without `::ng-deep`, use CSS custom properties (varia
 
 **Avoid saying:** "Angular uses shadow DOM by default." It emulates it with attributes.
 
+### Q10. What is the difference between a pseudo-class and a pseudo-element?
+
+**Say this first:** A pseudo-class selects an element in a certain state, like `:hover` or `:first-child`. A pseudo-element styles a part of an element, or adds a box to it, like `::before` or `::placeholder`. A pseudo-class uses one colon, and a pseudo-element uses two.
+
+<details>
+<summary>Deeper answer</summary>
+
+```css
+input:focus-visible { outline: 2px solid #1a73e8; }   /* state */
+li:nth-child(odd)   { background: #f5f5f5; }          /* position */
+.required-label::after { content: " *"; color: red; } /* extra box after the text */
+```
+
+In specificity, a pseudo-class counts like a class (0, 1, 0). A pseudo-element counts like an element (0, 0, 1).
+
+`::before` and `::after` need a `content` property, or they do not show. They do not work on elements such as `<img>` or `<input>`.
+
+</details>
+
+**Follow-ups:**
+- Why use `:focus-visible` and not `:focus`? (It shows the ring mainly for keyboard users.)
+
+**Avoid saying:** "`::before` adds an element to the DOM." It only draws a box. JavaScript cannot select it as a node.
+
 ## Mistakes in real projects
 
 1. **Forgetting `box-sizing: border-box`.** Grid columns add padding and wrap to the next line. Fix: set `border-box` on all elements at the top of the global CSS.

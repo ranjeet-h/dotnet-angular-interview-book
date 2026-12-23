@@ -6,7 +6,7 @@
 
 A team has moved its components to signals. State lives in `signal()` and `computed()`. But the forms are still reactive forms, built on RxJS. To show a live total from the form, they write `toSignal(form.valueChanges)`. To react to "touched", they need extra code. The form model and the component state are two separate worlds that must be kept in sync.
 
-**Signal Forms** join these worlds. Your data lives in one signal, and the form reads and writes that signal directly. Angular 21 added them as an **experimental** API. Experimental means the names can change in any release, so always check the docs for your version.
+**Signal Forms** join these worlds. Your data lives in one signal, and the form reads and writes that signal directly. Angular 21 added them as an **experimental** API. Angular 22 made them stable. Experimental means the names can change in any release, so check the docs on Angular 21.
 
 ## The idea in plain words
 
@@ -24,7 +24,7 @@ Think of a bank passbook and the bank's computer. In the old way, the clerk writ
 2. **You call `form(model, schema)`.** The second argument is a **schema function**. Inside it, you attach rules to paths, like `required(p.email)`. A **path** points to one property of the model.
 3. **Angular builds a field tree.** `loginForm.email` is the field for `email`. When you call it, `loginForm.email()`, you get its **field state**.
 4. **The field state is a set of signals.** Examples are `value()`, `valid()`, `invalid()`, `errors()`, `touched()`, `dirty()`, `pending()` and `disabled()`.
-5. **You bind inputs to fields in the template.** In Angular 21, this is the `Field` directive with `[field]="loginForm.email"`. Newer releases renamed it to `FormField` with `[formField]`, so check the docs for your version.
+5. **You bind inputs to fields in the template.** In Angular 22, this is the `FormField` directive with `[formField]="loginForm.email"`. Early Angular 21 releases called it `Field`, with `[field]`.
 6. **When the user types, Angular writes into the model signal.** When code sets the model signal, the input updates. There is no separate copy of the data.
 7. **Validation re-runs when the signals it reads change.** Errors appear in `errors()` as objects with a `kind` and an optional `message`.
 
@@ -50,24 +50,24 @@ Rules you can use in the schema:
 
 ## Code you would write at work
 
-**A login form** (Angular 21, experimental; names follow the 21.0 docs):
+**A login form** (Angular 22):
 
 ```typescript
 import { Component, signal } from '@angular/core';
-import { form, Field, required, email, minLength } from '@angular/forms/signals';
+import { form, FormField, required, email, minLength, submit } from '@angular/forms/signals';
 
 interface LoginModel { email: string; password: string; }
 
 @Component({
   selector: 'app-login',
-  imports: [Field], // newer releases: FormField and [formField]
+  imports: [FormField],
   template: `
-    <input type="email" [field]="loginForm.email" />
+    <input type="email" [formField]="loginForm.email" />
     @if (loginForm.email().touched() && loginForm.email().invalid()) {
       @for (err of loginForm.email().errors(); track err.kind) { <small>{{ err.message }}</small> }
     }
-    <input type="password" [field]="loginForm.password" />
-    <button [disabled]="loginForm().invalid()" (click)="login()">Login</button>
+    <input type="password" [formField]="loginForm.password" />
+    <button (click)="login()">Login</button>
   `,
 })
 export class LoginComponent {
@@ -80,7 +80,10 @@ export class LoginComponent {
   });
 
   login() {
-    console.log(this.model()); // the model always holds the latest values
+    // submit() marks all fields touched and runs the action only when the form is valid
+    submit(this.loginForm, async form => {
+      console.log(form().value()); // same data as this.model()
+    });
   }
 }
 ```
@@ -130,13 +133,14 @@ this.customerApi.getById(id).subscribe(c => this.customer.set(c)); // inputs upd
 | Angular 2 to 13 | Template-driven and reactive forms. Reactive form values are `any`. | "Forms were built on RxJS and zone.js." |
 | Angular 14 to 20 | Typed reactive forms. Signals arrive in 16, but forms are not signal-based. Teams use `toSignal(form.valueChanges)`. | "We bridged forms to signals by hand with `toSignal`." |
 | Angular 21 | **Signal Forms** arrive as experimental, in `@angular/forms/signals`. Inputs bind with the `Field` directive and `[field]`. | "Signal Forms are new and experimental. The model is a signal we own." |
-| Newer releases | The directive is renamed to `FormField`, bound with `[formField]`. Other names may change while the API is experimental. Check the official release notes for the full list. | "I check the docs for the exact names in our Angular version before using them." |
+| Later 21 releases | The directive is renamed to `FormField`, bound with `[formField]`. Other names could still change. | "I check the exact names in our Angular version before using them." |
+| Angular 22 and later | Signal Forms are stable. `form()`, `[formField]` and `submit()` are the core. | "Since 22 they are stable, so I use them for new forms." |
 
 ## Interview questions
 
 ### Q1. What are Signal Forms?
 
-**Say this first:** Signal Forms are a new forms API, experimental from Angular 21. You keep your form data in a signal, and `form()` wraps it in a field tree. Each field gives its value, errors and touched state as signals, and the inputs write straight into your model signal.
+**Say this first:** Signal Forms are a newer forms API, experimental in Angular 21 and stable in 22. You keep your form data in a signal, and `form()` wraps it in a field tree. Each field gives its value, errors and touched state as signals, and the inputs write straight into your model signal.
 
 <details>
 <summary>Deeper answer</summary>
@@ -146,7 +150,7 @@ The main ideas are three. First, **one source of truth**: the model signal is th
 </details>
 
 **Follow-ups:**
-- What does experimental mean for your team?
+- When did they become stable? (Angular 22)
 - Do Signal Forms replace reactive forms? (not yet; both exist)
 
 **Avoid saying:** "Signal Forms are reactive forms with `toSignal` added." They are a new model with no `FormControl` objects.
@@ -164,7 +168,7 @@ The main ideas are three. First, **one source of truth**: the model signal is th
 | Validators | On each control: `['', Validators.required]` | In a schema: `required(p.email)` |
 | Change events | `valueChanges` observable | Read signals; use `computed` |
 | Conditional rules | Add and remove validators by hand | `when` option, `disabled`, `hidden` |
-| Status | Stable | Experimental from Angular 21 |
+| Status | Stable | Experimental in 21, stable in 22 |
 
 With reactive forms, you often write `valueChanges` subscriptions to switch validators. With Signal Forms, a rule like `required(p.phone, { when: ... })` re-checks itself when the signal it reads changes.
 
@@ -229,7 +233,7 @@ Because `valueOf()` reads a signal, Angular tracks it. When the other field chan
 
 ### Q6. Would you use Signal Forms in production today?
 
-**Say this first:** It depends on the team's rules. Signal Forms are experimental, so names can change in a minor release. For a new, signal-based app where the team accepts that, I would try them on one form first. For a large existing app, I would keep reactive forms for now.
+**Say this first:** It depends on the Angular version. On 22 they are stable, so I would use them for new forms. On 21 they are experimental, so I would try one small form first. I would not rewrite working reactive forms without a reason.
 
 <details>
 <summary>Deeper answer</summary>
@@ -237,29 +241,41 @@ Because `valueOf()` reads a signal, Angular tracks it. When the other field chan
 A safe plan looks like this:
 
 1. Keep all existing reactive forms. They are stable and fully supported.
-2. Try Signal Forms on one new, small form.
-3. Wrap the form setup in one place, so a later rename is a small change.
-4. Pin the Angular version and read the release notes on each upgrade.
-5. Move more forms only when the API is stable.
+2. Use Signal Forms for new forms once you are on Angular 22.
+3. On Angular 21, try one small form, and expect names to change on upgrade.
+4. Move an old form only when you need to change it anyway.
 
-In the interview, this shows you know new features and also know the cost of experimental APIs.
+In the interview, this shows you know new features and also plan change with care.
 
 </details>
 
 **Follow-ups:**
-- What did the Angular team rename during the experimental phase? (for example the `Field` directive)
+- What did the Angular team rename during the experimental phase? (for example `Field` became `FormField`)
 - How would you move one reactive form to Signal Forms?
 
-**Avoid saying:** "Experimental is fine, Angular never breaks things." Experimental APIs can change in any release.
+**Avoid saying:** "We will rewrite every reactive form now." Reactive forms are still supported.
 
 ### Q7. How do you submit a Signal Form and show server errors?
 
-**Say this first:** On submit, I read the model signal and send it to the .NET API. If the API returns validation errors, I map them to the matching fields so they show like normal errors. The docs describe a `submit()` helper for this; check its exact shape for your version.
+**Say this first:** I call `submit(form, action)`. It marks all fields touched and runs the action only when the form is valid. The action sends the data to the .NET API. It returns the server's errors, and Angular shows them on the matching fields.
 
 <details>
 <summary>Deeper answer</summary>
 
-The flow matches reactive forms. First, check `form().valid()` and show all errors if it is not valid. Then call the API with `this.model()`, which is already a plain object in the shape of your DTO. ASP.NET Core returns a `ValidationProblemDetails` body with an `errors` object keyed by field name. Convert the names to camelCase, like `Email` to `email`, and attach the messages to those fields. Keep server validation as the real rule. Client checks only give fast feedback.
+The model is already a plain object in the shape of your DTO. ASP.NET Core returns a `ValidationProblemDetails` body with an `errors` object keyed by field name. In the action, turn each message into an error object and return it:
+
+```typescript
+await submit(this.signupForm, async f => {
+  try {
+    await firstValueFrom(this.api.register(f().value()));
+    return undefined;                                   // no errors
+  } catch {
+    return { kind: 'server', fieldTree: f.email, message: 'Email already registered' };
+  }
+});
+```
+
+Keep server validation as the real rule. Client checks only give fast feedback.
 
 </details>
 
@@ -271,7 +287,7 @@ The flow matches reactive forms. First, check `form().valid()` and show all erro
 
 ## Mistakes in real projects
 
-1. **Copying examples from an older or newer version.** `[field]` and `[formField]` do not both work in one version. Fix: use the docs for your exact Angular version.
+1. **Copying examples from an older or newer version.** Early previews used `[field]`; current versions use `[formField]`. Fix: use the docs for your exact Angular version.
 2. **Changing the model object in place.** Writing `model().email = 'x'` does not notify Angular. Fix: `model.update(m => ({ ...m, email: 'x' }))`.
 3. **Keeping a second copy of the data.** A separate `user` signal drifts from the form model. Fix: make the model signal the only copy.
 4. **Using `effect` to re-check related fields.** Rules already track the signals they read. Fix: use `validate` with `valueOf`, or the `when` option.
@@ -284,7 +300,7 @@ The flow matches reactive forms. First, check `form().valid()` and show all erro
 | Data lives in | A model object bound with `ngModel` | `FormGroup` and `FormControl` | Your model signal |
 | Validation | Attributes and directives | Validator functions per control | Schema rules on paths |
 | Reacting to changes | Two-way binding | `valueChanges` (RxJS) | Signals and `computed` |
-| Status | Stable | Stable | Experimental from Angular 21 |
+| Status | Stable | Stable | Stable from Angular 22 |
 
 See also [Template-driven vs reactive forms](template-driven-vs-reactive-forms.md) and [Signals](signals.md).
 
@@ -297,8 +313,8 @@ See also [Template-driven vs reactive forms](template-driven-vs-reactive-forms.m
 
 ## Remember this
 
-- Signal Forms: `form(modelSignal, schema)`, from `@angular/forms/signals`. Experimental from Angular 21.
+- Signal Forms: `form(modelSignal, schema)`, from `@angular/forms/signals`. Experimental in 21, stable in 22.
 - The model signal is the only copy of the data. Update it with `set` or `update`.
 - Rules go in the schema: `required(p.email)`, `validate(p.x, fn)`, `when` for conditions, `valueOf` for other fields.
 - Read state as signals: `form.email().errors()`, `form().valid()`.
-- Directive names changed between releases (`[field]` then `[formField]`). Check your version's docs.
+- Bind inputs with `[formField]` (early previews used `[field]`). Submit with `submit()`.

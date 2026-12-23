@@ -153,7 +153,7 @@ Point out these differences:
 
 A good rule is "RxJS at the edges, signals in the middle". Events come in as observables: typing, HTTP responses, WebSocket messages. You shape them with RxJS operators. Then you turn the final result into a signal with `toSignal`. The template and the `computed` values read signals.
 
-For simple loading of data by id, `resource` and `httpResource` can remove some RxJS code. Check the docs for your version to see if they are stable.
+For simple loading of data by id, `resource` and `httpResource` can remove some RxJS code. They are stable from Angular 22.
 
 </details>
 

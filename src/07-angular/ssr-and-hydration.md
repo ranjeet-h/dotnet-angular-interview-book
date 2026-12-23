@@ -70,7 +70,7 @@ ng add @angular/ssr        # add SSR to an existing app
 export const appConfig: ApplicationConfig = {
   providers: [
     provideRouter(routes),
-    provideHttpClient(withFetch()),          // fetch is recommended with SSR
+    provideHttpClient(withFetch()),          // Angular 21 and earlier; 22 uses fetch by default
     provideClientHydration(withEventReplay()) // event replay: Angular 18 preview, stable later
   ],
 };

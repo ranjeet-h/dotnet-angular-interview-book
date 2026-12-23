@@ -143,8 +143,8 @@ results$ = toObservable(this.searchTerm).pipe(
 | Angular 16 | `signal`, `computed`, `effect`, `toSignal` and `toObservable` arrive as developer preview. | "Signals came in 16 as a preview." |
 | Angular 17 | `signal` and `computed` become stable. The `mutate` method is removed; use `update` with a new object. `input()` arrives in 17.1, and `model()` and signal queries in 17.2. | "From 17 we used signals in production for local state." |
 | Angular 19 | `input`, `output`, `model` and `viewChild`-style signal queries are stable. `linkedSignal` (developer preview) and `resource` (experimental) arrive. Effects can write to signals without the `allowSignalWrites` flag. | "In 19 the whole component API can be signal-based." |
-| Angular 20 | `effect`, `linkedSignal` and `toSignal` become stable. Zoneless change detection is in developer preview. | "Since 20 all the core signal APIs are stable." |
-| Angular 21 and later | New projects are zoneless by default. Signal Forms arrive as experimental. Check the official release notes for later changes. | "New apps are zoneless, so signals are the main way to update the screen." |
+| Angular 20 | `effect`, `linkedSignal` and `toSignal` become stable. Zoneless change detection becomes stable in 20.2. | "Since 20 all the core signal APIs are stable." |
+| Angular 21 and later | New projects are zoneless by default. Signal Forms arrive as experimental in 21 and are stable in 22, with the resource APIs. | "New apps are zoneless, so signals are the main way to update the screen." |
 
 ## Interview questions
 

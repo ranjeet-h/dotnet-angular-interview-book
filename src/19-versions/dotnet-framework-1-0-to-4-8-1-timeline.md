@@ -39,6 +39,40 @@ Support dates that matter:
 - **3.5 and 4.x can sit side by side**, because they use different runtimes.
 - **4.8.x is the end of the line.** New features go to .NET (Core). Framework still gets security fixes with Windows.
 
+### Code from three eras
+
+The same task shows how far the language and libraries came.
+
+```csharp
+// .NET 1.1: no generics, so casts are needed
+ArrayList ids = new ArrayList();
+ids.Add(10);
+int first = (int)ids[0];          // unboxing; fails at run time if wrong
+
+// .NET 2.0: generics
+List<int> numbers = new List<int>();
+numbers.Add(10);
+
+// .NET 3.5: LINQ
+var big = numbers.Where(n => n > 5).ToList();
+
+// .NET 4.5: async, no thread waits for the reply
+string json = await new HttpClient().GetStringAsync(url);
+```
+
+### Why the history still matters in interviews
+
+- A job advert may say "3.5 and 4.x". These are two different runtimes on one server.
+- An IIS application pool shows "v2.0" or "v4.0". That is the CLR version, not the Framework version.
+- Old WCF, Workflow and Web Forms code comes from the 3.0 and 4.x years.
+- Support dates drive upgrade budgets, so managers ask about them.
+
+### Upgrade points
+
+- Move 4.6.1 apps to 4.8 first. It is the smallest safe step.
+- Then decide about modern .NET, project by project.
+- See [the first safe step](../04-moving-to-modern-dotnet/first-safe-step-4-6-1-to-4-8.md).
+
 ## What interviewers ask
 
 ### Q1. What is the difference between the Framework version and the CLR version?
@@ -82,6 +116,72 @@ Some behaviour changes are switched on by the target version in `web.config`. An
 ```
 
 </details>
+
+### Q4. Why does IIS show v4.0 when 4.8 is installed?
+
+**Say this first:** The application pool picks a CLR version. All 4.x releases use CLR 4.
+
+<details>
+<summary>Deeper answer</summary>
+
+The choices you will see are "v2.0", "v4.0" and "No Managed Code". ASP.NET Core apps use "No Managed Code". See [IIS app pools](../03-classic-dotnet-framework/iis-app-pools-pipelines-modules-and-handlers.md).
+
+</details>
+
+**Follow-ups:**
+- What happens if two apps need different CLR versions?
+
+### Q5. Is .NET Framework 4.8 going away soon?
+
+**Say this first:** No end date is listed. It is part of Windows and gets security fixes with Windows.
+
+<details>
+<summary>Deeper answer</summary>
+
+It gets no new features. New libraries often drop it, so the cost of staying grows over time.
+
+</details>
+
+**Follow-ups:**
+- How would you explain that cost to a manager?
+
+**Avoid saying:** "Microsoft has stopped supporting the whole Framework." Only old versions have ended.
+
+### Q6. What arrived in .NET Framework 3.0?
+
+**Say this first:** WCF for services, WPF for desktop screens, and Workflow Foundation. It still ran on CLR 2.0.
+
+<details>
+<summary>Deeper answer</summary>
+
+Many banking and insurance systems still use WCF. See [WCF basics](../03-classic-dotnet-framework/wcf-basics-address-binding-contract.md).
+
+</details>
+
+**Follow-ups:**
+- What would you use for a new service?
+
+### Q7. Why is 4.6.2 worth knowing right now?
+
+**Say this first:** Its support ends on January 12, 2027. That is very close, so apps on it should move to 4.8.
+
+<details>
+<summary>Deeper answer</summary>
+
+Moving within 4.x is usually a small change. Still test TLS, sign-in and serialization.
+
+</details>
+
+**Follow-ups:**
+- How would you find apps that still target it?
+
+## Common mistakes
+
+- Mixing up the CLR version and the Framework version.
+- Saying 4.6.1 and 4.8 can be installed side by side.
+- Saying 3.5 has ended. Version 3.5 SP1 is supported until January 2029.
+- Calling .NET 5 "Framework 5".
+- Guessing the installed version from the project file. Check the server.
 
 ## Remember this
 

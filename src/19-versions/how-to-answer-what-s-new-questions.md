@@ -36,6 +36,29 @@ A sample answer about C# records:
 
 "Before records, a data class needed a constructor, `Equals` and `GetHashCode`. A record writes those for you. I tried it in a small sample app. We cannot use it at work yet, because we are on C# 7.3."
 
+### Ready answers by stack
+
+Pick a few you can show in code. These have been stable for some time.
+
+| Area | Old way | Newer way | Problem it solves |
+| --- | --- | --- | --- |
+| C# | Class with `Equals` by hand | Record | Less repeated code |
+| C# | `if` with casts | Pattern matching | Fewer cast errors |
+| ASP.NET Core | `Startup.cs` | Minimal hosting | Less set-up code |
+| EF Core | Load then save many rows | `ExecuteUpdate` | One SQL statement |
+| Angular | `*ngIf`, `*ngFor` | `@if`, `@for` | Built in, `track` required |
+| Angular | `BehaviorSubject` for UI state | Signals | Simpler reads and updates |
+
+For Angular, know that versions 22 and later come about once a year. Check the release page for current support.
+
+### A second sample answer, for Angular
+
+"In older Angular, I used `*ngFor` and often forgot `trackBy`. The new `@for` block will not compile without `track`. So the list bug cannot happen by accident. I would move old templates with the migration command, one feature at a time."
+
+### A third sample answer, for .NET
+
+"On EF6, I loaded rows in a loop to change a status. EF Core 7 added `ExecuteUpdate`, which sends one statement. I would be careful, because it skips change tracking and save hooks."
+
 ## What interviewers ask
 
 ### Q1. What is new in the latest .NET?
@@ -80,6 +103,70 @@ Then connect it to something you know. For example: "I have not used union types
 </details>
 
 **Avoid saying:** A guess that sounds sure. A wrong fact costs more than "I don't know".
+
+### Q4. What is new in the latest Angular?
+
+**Say this first:** Angular 22 made Signal Forms and resources stable. It also made `OnPush` the default for components.
+
+<details>
+<summary>Deeper answer</summary>
+
+Then link one item to your work. For example, explain how `OnPush` affects a component that changes a plain field. See [Angular 22](angular-22.md).
+
+</details>
+
+**Follow-ups:**
+- What would you check before upgrading?
+
+### Q5. Which new feature would you not use yet?
+
+**Say this first:** Anything marked experimental or preview. The API can change, and support is weaker.
+
+<details>
+<summary>Deeper answer</summary>
+
+Name the status words you know: experimental, developer preview, stable and deprecated. Try early features in a side project.
+
+</details>
+
+**Follow-ups:**
+- What does deprecated mean?
+
+### Q6. How would you convince your team to upgrade?
+
+**Say this first:** I would talk about support dates and risk first. Then I would show one or two gains we can measure.
+
+<details>
+<summary>Deeper answer</summary>
+
+Offer a small plan: a test upgrade on one service, the effort seen, and a rollback path. Managers accept a small proof more easily than a big promise.
+
+</details>
+
+**Follow-ups:**
+- What if the business says there is no time?
+
+### Q7. Where do you read about new features?
+
+**Say this first:** The official "What's new" pages on Microsoft Learn, the .NET blog and the Angular blog. I check breaking changes too.
+
+<details>
+<summary>Deeper answer</summary>
+
+Name a source only if you really use it. Be ready to say the last thing you read there.
+
+</details>
+
+**Follow-ups:**
+- Tell me one thing you read last month.
+
+## Common mistakes
+
+- Listing ten feature names and explaining none.
+- Saying your team uses a feature that needs a newer version than you have.
+- Calling preview features stable.
+- Criticising your current project instead of showing how you would improve it.
+- Forgetting to prepare: check your own versions the day before.
 
 ## Remember this
 

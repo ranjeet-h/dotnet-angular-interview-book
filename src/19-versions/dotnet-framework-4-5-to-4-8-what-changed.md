@@ -44,6 +44,40 @@ For your project on 4.6.1:
 </system.web>
 ```
 
+### Code you gain by moving up
+
+```csharp
+// 4.6 and later: no new task object for a finished method
+public Task SaveAsync() => Task.CompletedTask;
+
+// 4.6 and later: no new empty array each time
+var none = Array.Empty<string>();
+
+// 4.6 and later: a value that follows the async call chain
+private static readonly AsyncLocal<string> CorrelationId = new AsyncLocal<string>();
+```
+
+**Why `AsyncLocal<T>` matters.** After `await`, code may continue on another thread. A `[ThreadStatic]` value is then lost. `AsyncLocal<T>` travels with the call.
+
+**Background work in 4.5.2** lets ASP.NET know about a short job, so it can wait during a recycle.
+
+```csharp
+HostingEnvironment.QueueBackgroundWorkItem(async token =>
+{
+    await SendWelcomeMailAsync(userId, token);
+});
+```
+
+This is not a queue you can trust for important work. The job is lost if the process dies.
+
+### A safe test plan for the upgrade
+
+1. List every app, its target version and its server.
+2. Run the tests on 4.6.1 and save the results.
+3. Change the target to 4.8 and rebuild.
+4. Compare outbound calls, date and number formats, and signed or encrypted data.
+5. Release to one server first and watch errors.
+
 ## What interviewers ask
 
 ### Q1. How would you move an app from 4.6.1 to 4.8?
@@ -88,6 +122,72 @@ A common old fix was setting `ServicePointManager.SecurityProtocol` to TLS 1.2 i
 Newer C# features may need runtime support that the Framework does not have. Do not change `LangVersion` by hand in a team project.
 
 </details>
+
+### Q4. What is the difference between `targetFramework` in `compilation` and in `httpRuntime`?
+
+**Say this first:** `compilation` sets what the pages are compiled against. `httpRuntime` sets which run-time behaviour ASP.NET uses.
+
+<details>
+<summary>Deeper answer</summary>
+
+If `httpRuntime` has no target, ASP.NET keeps old quirks behaviour. Set both to the same version and test.
+
+</details>
+
+**Follow-ups:**
+- What is quirks behaviour?
+
+### Q5. Why is `QueueBackgroundWorkItem` not enough for payments?
+
+**Say this first:** The job lives in memory. An app pool recycle or crash can lose it.
+
+<details>
+<summary>Deeper answer</summary>
+
+Use a durable queue or a job library with storage. Make the job safe to run twice. See [Windows services and jobs](../03-classic-dotnet-framework/windows-services-and-scheduled-jobs.md).
+
+</details>
+
+**Follow-ups:**
+- How do you make a job idempotent?
+
+**Avoid saying:** "`Task.Run` is fine for it." ASP.NET does not know about that work.
+
+### Q6. What could break when you move from 4.6.1 to 4.8?
+
+**Say this first:** Usually little. I check TLS settings, cryptography defaults, third-party libraries and anything that relied on a bug.
+
+<details>
+<summary>Deeper answer</summary>
+
+Microsoft publishes compatibility notes per target version. Read those for each step between 4.6.1 and 4.8.
+
+</details>
+
+**Follow-ups:**
+- How would you prove the upgrade is safe?
+
+### Q7. What is binding redirect trouble?
+
+**Say this first:** Two libraries ask for different versions of one package. A redirect in `web.config` points both to one version.
+
+<details>
+<summary>Deeper answer</summary>
+
+The typical error says it could not load a file or assembly. Upgrades often cause it. Update related packages together and regenerate the redirects.
+
+</details>
+
+**Follow-ups:**
+- How do you find which version was loaded?
+
+## Common mistakes
+
+- Changing only the `.csproj` and leaving `web.config` on the old target.
+- Testing on a developer PC that has a newer runtime than the server.
+- Keeping a hard-coded TLS 1.0 or 1.1 setting.
+- Upgrading all NuGet packages at once, so no one knows what broke.
+- Treating an upgrade to 4.8 as a move to modern .NET.
 
 ## Remember this
 

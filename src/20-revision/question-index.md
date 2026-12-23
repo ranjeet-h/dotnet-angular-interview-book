@@ -2977,6 +2977,8 @@ Every interview question in the book. Open the page title to read the answers.
 - Is hiding a button in Angular enough?
 - What are the common ways to authenticate users?
 - How do you secure all endpoints by default?
+- A user changes the id in the URL and sees another user's record. What is wrong?
+- Roles are in the token, and an admin removes a role. When does it take effect?
 
 ### [JWT in depth](../13-security/jwt-in-depth.md)
 
@@ -3037,6 +3039,8 @@ Every interview question in the book. Open the page title to read the answers.
 - What is second-order SQL injection?
 - Besides parameters, what else limits damage?
 - How do you find injection bugs in an old code base?
+- How do you write a safe search with many optional filters?
+- What about `LIKE` searches?
 
 ### [HTTPS, TLS, HSTS and security headers](../13-security/https-tls-hsts-and-security-headers.md)
 
@@ -3046,6 +3050,8 @@ Every interview question in the book. Open the page title to read the answers.
 - Which security headers do you set?
 - What is a content security policy?
 - A call to another service fails with a TLS error. How do you check?
+- What happens during a TLS handshake?
+- A certificate expires tonight. How do you avoid this next time?
 
 ### [Protecting personal data](../13-security/protecting-personal-data.md)
 
@@ -3057,7 +3063,123 @@ Every interview question in the book. Open the page title to read the answers.
 - What should never appear in logs?
 - What do you do if you find a data leak?
 
+## Part 14. Performance and production troubleshooting
+
+### ["The API is slow"](../14-troubleshooting/the-api-is-slow.md)
+
+- Users say the API is slow. What is your first step?
+- It is slow only for one customer. Why?
+- It is slow only after a deployment or restart. Why?
+- Why is P95 better than the average?
+- Will making the code async make this request faster?
+- Would you add more servers?
+- How do you stop this from happening again?
+- The API is slow and you have only the old .NET Framework 4.6.1 app with no tracing. What do you do?
+
+### [Memory leak in a .NET app](../14-troubleshooting/memory-leak-in-a-dotnet-app.md)
+
+- How can .NET leak memory with a garbage collector?
+- What is a GC root?
+- What are generations?
+- Should you call `GC.Collect()`?
+- How is a socket problem different from a memory leak?
+- How do you protect users while you investigate?
+- The managed heap is flat, but process memory grows. What next?
+
+### [High CPU and thread pool starvation](../14-troubleshooting/high-cpu-and-thread-pool-starvation.md)
+
+- CPU is at 100%. What do you do?
+- What is thread pool starvation?
+- Why is `.Result` bad on a server?
+- Does `Task.Run` help in an API?
+- Would you raise the minimum thread count?
+- Can garbage collection cause high CPU?
+- A .NET Framework 4.6.1 app hangs under load, but CPU is low. What do you suspect?
+
+### [Deadlocks in code and in the database](../14-troubleshooting/deadlocks-in-code-and-in-the-database.md)
+
+- What is a deadlock?
+- What does SQL Server do with a deadlock?
+- How do you prevent database deadlocks?
+- Why does `.Result` deadlock in classic ASP.NET?
+- How do you find a `lock` deadlock in .NET?
+- What should you never lock on?
+- A deadlock appears only in one stored procedure that reads and then updates. Why?
+
+### [A slow SQL query in production](../14-troubleshooting/a-slow-sql-query-in-production.md)
+
+- A query was fast yesterday and is slow today. Why?
+- What is the difference between a seek and a scan?
+- The query is fast in SSMS but slow from the app. Why?
+- Can you just add the index SSMS suggests?
+- How do you know your fix worked?
+- Would you use `NOLOCK` to speed it up?
+- A report over 50 million rows is slow. What options do you have?
+- An Entity Framework query is slow but its SQL looks strange. What do you check?
+
+### [A slow Angular page and a large bundle](../14-troubleshooting/a-slow-angular-page-and-a-large-bundle.md)
+
+- The page takes 8 seconds to open. What do you do first?
+- What does lazy loading do?
+- How is `@defer` different from lazy routes?
+- When does `OnPush` check a component?
+- Why is a method call in a template a problem?
+- What are Core Web Vitals?
+- Would server-side rendering fix a slow page?
+- The page is fine at first and gets slower after an hour of use. Why?
+- An old AngularJS screen with 3,000 rows is slow. What would you do?
+
+### [Diagnostic tools](../14-troubleshooting/diagnostic-tools.md)
+
+- How do you debug a problem you cannot reproduce?
+- What is structured logging?
+- What is a correlation ID?
+- When do you take a dump?
+- Metrics, logs and traces: how do they differ?
+- What would you alert on?
+- The app pool keeps recycling in production. How do you find why?
+
+### [Caching to reduce load](../14-troubleshooting/caching-to-reduce-load.md)
+
+- When should you cache?
+- What is cache-aside?
+- How can a removed key still end up stale?
+- In-memory or Redis?
+- What is a cache stampede?
+- Redis is down. What happens?
+- What goes into a cache key?
+- Users see old prices for some requests and new prices for others. Why?
+
+### [Handling a production incident](../14-troubleshooting/handling-a-production-incident.md)
+
+- Production is down. What do you do in the first ten minutes?
+- Roll back or fix forward?
+- Nothing was released, but it broke. Where do you look?
+- How do you communicate during an incident?
+- Tell me about an incident you handled.
+- Would you fix data directly in production?
+- The data is wrong for some customers, but nothing is down. Is it an incident?
+
+### [Writing a postmortem](../14-troubleshooting/writing-a-postmortem.md)
+
+- What is a blameless postmortem?
+- What goes into a postmortem?
+- What is the difference between root cause and trigger?
+- How do you make sure actions get done?
+- What actions would you prefer?
+- A manager wants a name in the report. What do you say?
+
 ## Part 15. System design
+
+### [How to run a design round](../15-system-design/how-to-run-a-design-round.md)
+
+- How do you start a design question?
+- How do you estimate traffic?
+- Why did you choose SQL Server?
+- Your design has a single point of failure. Where?
+- How would you scale this 10 times?
+- You do not know a technology they mention. What do you say?
+- The interviewer says, "Design it for your current .NET Framework app." What changes?
 
 ### [Building blocks: load balancers and CDN](../15-system-design/building-blocks-load-balancers-and-cdn.md)
 
@@ -3095,6 +3217,131 @@ Every interview question in the book. Open the page title to read the answers.
 - How do you keep data right across two services?
 - Optimistic or pessimistic concurrency?
 
+### [Design a URL shortener](../15-system-design/design-a-url-shortener.md)
+
+- How do you generate the short code?
+- 301 or 302?
+- How do you make reads fast?
+- What if two servers pick the same code?
+- How would you shard it?
+- How do you stop abuse?
+- A product owner wants one short code per long URL. What changes?
+
+### [Design a rate limiter](../15-system-design/design-a-rate-limiter.md)
+
+- Which algorithm would you use?
+- What is the edge problem in a fixed window?
+- How do you limit across 10 servers?
+- Where should the limiter sit?
+- Redis is down. Allow or block?
+- What do you limit by?
+- How is rate limiting different from throttling and quotas?
+- A customer says they are blocked although they are under the limit. How do you check?
+
+### [Design a notification service](../15-system-design/design-a-notification-service.md)
+
+- Why use a queue?
+- Can you guarantee a message is sent exactly once?
+- How do you stop a marketing blast from delaying OTPs?
+- The email provider is down for an hour. What happens?
+- How do you add a new channel, such as WhatsApp?
+- How do you handle a million recipients for one message?
+- A bug sends the same email to 50,000 users again. How do you limit the damage and prevent it?
+
+### [Design e-commerce orders](../15-system-design/design-e-commerce-orders.md)
+
+- How do you stop overselling?
+- What is an idempotency key?
+- Payment succeeded but your server crashed. What now?
+- What is the outbox pattern?
+- Would you start with microservices?
+- How do you handle a flash sale?
+- How does cancellation work?
+- Your existing system is a .NET Framework 4.6.1 monolith. How would you add these safeguards?
+
+### [Design file storage](../15-system-design/design-file-storage.md)
+
+- Why not store files in SQL Server?
+- What is a SAS link?
+- How do you upload a 2 GB file?
+- How do you scan for viruses?
+- How do you make downloads fast worldwide?
+- The row exists but the blob is missing. How?
+- Old files are rarely read but cost money. What do you do?
+- How do you keep one customer's files away from another?
+
+### [Design a leave and attendance system](../15-system-design/design-a-leave-and-attendance-system.md)
+
+- Why a ledger and not a balance column?
+- Two requests arrive at the same moment. What happens?
+- How do you handle rules that differ by company?
+- A biometric device was offline for a day. What happens?
+- How do you handle night shifts and time zones?
+- A monthly job ran twice. How do you protect the data?
+- HR changes a holiday after leave was approved. What happens?
+- How would you make the monthly report fast?
+
+### [Design ticket booking](../15-system-design/design-ticket-booking.md)
+
+- How do you stop double booking?
+- How does a seat hold expire?
+- Optimistic or pessimistic locking?
+- Payment arrives after the hold expired. What do you do?
+- Would you use Redis for holds?
+- How do you handle 50,000 users at once?
+- Two users each select seats A1 and A2 in opposite order. What can go wrong?
+
+### [Design a chat app](../15-system-design/design-a-chat-app.md)
+
+- How does a message reach the other person?
+- Why WebSockets and not polling?
+- How do you keep messages in order?
+- How do you avoid duplicate messages?
+- How would you handle a group of 5,000 members?
+- How do you show who is online?
+- When would you leave SQL Server?
+- A user has a phone and a laptop. How do both stay in step?
+
+### [LLD: parking lot](../15-system-design/lld-parking-lot.md)
+
+- What are the main classes and interfaces?
+- Which design patterns did you use?
+- How do you stop two cars getting one spot?
+- How do you add weekend pricing?
+- How do you add electric charging spots?
+- The program restarts. What happens to open tickets?
+- A truck needs two adjacent car spots. How does the design change?
+
+### [LLD: library management](../15-system-design/lld-library-management.md)
+
+- What are the main classes?
+- Why separate `Book` and `BookCopy`?
+- Where do borrowing rules live?
+- Two librarians lend the same copy at once. What happens?
+- How do you calculate a fine?
+- How would you add notifications?
+- How would you allow renewal?
+
+### [LLD: elevator](../15-system-design/lld-elevator.md)
+
+- What classes would you create?
+- Which scheduling method did you use?
+- Why an interface for the scheduler?
+- How do you handle button presses at the same time?
+- One lift breaks. What happens?
+- How would you add a VIP or emergency priority?
+- How would you change the design so a lift stops only for calls in its direction?
+
+### [LLD: splitting expenses](../15-system-design/lld-splitting-expenses.md)
+
+- How do you store money?
+- How do you split 100 rupees among 3?
+- How are balances worked out?
+- How do you reduce the number of payments?
+- Someone edits an old expense. What happens?
+- How do you add a new split type?
+- A user leaves the group with a balance. What should happen?
+
 ## Part 16. Coding round in C#
 
 ### [How to approach a problem](../16-coding-round/how-to-approach-a-problem.md)
@@ -3104,6 +3351,10 @@ Every interview question in the book. Open the page title to read the answers.
 - What do you do when you are stuck?
 - How do you test your code without running it?
 - Can you use built-in methods and LINQ?
+- What do you do if the interviewer gives a hint?
+- How do you handle a coding round on an online editor with tests?
+- What if you have seen the problem before?
+- How do you practise for coding rounds?
 
 ### [Time and space complexity](../16-coding-round/time-and-space-complexity.md)
 
@@ -3113,6 +3364,65 @@ Every interview question in the book. Open the page title to read the answers.
 - What is the cost of recursion in memory?
 - How do you find the cost of two loops?
 - Does LINQ change the cost?
+- A solution is O(n). Why can it still be slow?
+- What is a time and space trade-off?
+- What is the cost of searching with a database index?
+- How do you state space cost for a sorted copy?
+- What is the cost of adding to the middle of a sorted list?
+
+### [Arrays and strings](../16-coding-round/arrays-and-strings.md)
+
+- Why are strings immutable in .NET, and why does it matter in a loop?
+- When do you use an array and when a `List<T>`?
+- What does "in place" mean?
+- What does `ref` change when you pass an array to a method?
+
+### [Hashing and dictionaries](../16-coding-round/hashing-and-dictionaries.md)
+
+- How does a dictionary find a key?
+- What must you do when you use your own class as a key?
+- When is `ConcurrentDictionary` needed?
+- How would you count words in a large text file?
+
+### [Two pointers and sliding window](../16-coding-round/two-pointers-and-sliding-window.md)
+
+- How do you know a problem fits a sliding window?
+- Why is a while loop inside a for loop still O(n)?
+- Two pointers or a dictionary for a pair sum?
+
+### [Stacks and queues](../16-coding-round/stacks-and-queues.md)
+
+- Stack memory and `Stack<T>`: are they the same?
+- Where do queues appear in real projects?
+- What is `PriorityQueue` and when did .NET add it?
+- How do you design a simple job queue in a web API?
+
+### [Linked lists](../16-coding-round/linked-lists.md)
+
+- When is a linked list better than a `List<T>`?
+- Why is `LinkedList<T>` used in an LRU cache?
+- What are the common pointer mistakes?
+- Why do interviewers like linked list problems?
+
+### [Trees and graphs](../16-coding-round/trees-and-graphs.md)
+
+- DFS or BFS: how do you choose?
+- How do you store a graph in code?
+- Why can tree code fail on real data?
+
+### [Recursion and simple dynamic programming](../16-coding-round/recursion-and-simple-dynamic-programming.md)
+
+- What two parts does every recursion need?
+- What is memoization?
+- When does a greedy choice work?
+- Where have you used recursion at work?
+
+### [Sorting and searching](../16-coding-round/sorting-and-searching.md)
+
+- What is a stable sort and when does it matter?
+- How do you sort your own objects?
+- Where should sorting happen for a large table?
+- Can you write quicksort in words?
 
 ## Part 17. Behavioural, managerial and HR rounds
 
@@ -3128,6 +3438,14 @@ Every interview question in the book. Open the page title to read the answers.
 
 ## Part 18. Tech lead and architect rounds
 
+### [What changes in a lead-level interview](../18-lead-architect/what-changes-in-a-lead-level-interview.md)
+
+- How is your day different as a lead?
+- How do you delegate?
+- How do you keep quality when the team is under pressure?
+- How do you resolve a fight over code style?
+- Why should we hire you as a lead if you have not had the title?
+
 ### [Code reviews and coding standards](../18-lead-architect/code-reviews-and-coding-standards.md)
 
 - What do you look for in a code review?
@@ -3138,6 +3456,15 @@ Every interview question in the book. Open the page title to read the answers.
 - Reviews are slow. How do you fix it?
 - Can AI tools replace code review?
 
+### [Mentoring and hiring](../18-lead-architect/mentoring-and-hiring.md)
+
+- How do you help a junior who is stuck?
+- How do you give feedback on a poor pull request?
+- How do you hire for attitude and skill?
+- A strong candidate does not know Angular well. Do you hire?
+- How do you deal with a team member who is not improving?
+- How do you share knowledge so it is not stuck with one person?
+
 ### [Estimation and planning](../18-lead-architect/estimation-and-planning.md)
 
 - How do you estimate a task?
@@ -3146,6 +3473,20 @@ Every interview question in the book. Open the page title to read the answers.
 - Your estimate was wrong. What do you do?
 - How do you plan a sprint?
 - How do you estimate a migration from .NET Framework to modern .NET?
+- How do you estimate with many unknowns?
+- How do you handle work that depends on another team?
+- What is the difference between a Sprint goal and a list of tickets?
+- How much buffer do you keep?
+- How do you estimate a bug?
+
+### [Leading through a production incident](../18-lead-architect/leading-through-a-production-incident.md)
+
+- What is the first thing you do?
+- Roll back or fix forward?
+- How do you write a status update?
+- A senior developer keeps changing things without telling anyone. What do you do?
+- How do you stop it happening again?
+- How do you handle a client who is angry on the call?
 
 ### [Technical decisions and ADRs](../18-lead-architect/technical-decisions-and-adrs.md)
 
@@ -3155,6 +3496,37 @@ Every interview question in the book. Open the page title to read the answers.
 - A past decision turned out wrong. What now?
 - How do you make a decision with little information?
 - How do you get others to follow a decision?
+- How do you compare two options fairly?
+- What makes an ADR useful after two years?
+- How do you handle a decision made above you that you think is wrong?
+- Who approves an ADR?
+
+### [Talking with managers, clients and other teams](../18-lead-architect/talking-with-managers-clients-and-other-teams.md)
+
+- The client wants a change late in the sprint. What do you do?
+- How do you explain technical debt to a manager?
+- You made a mistake that the client noticed. What do you say?
+- Two stakeholders want opposite things. What do you do?
+- How do you work with a team in another time zone?
+
+### [Presenting a system you built](../18-lead-architect/presenting-a-system-you-built.md)
+
+- Why this architecture and not something simpler?
+- What happens if the worker processes a message twice?
+- Where is the bottleneck?
+- What would you do differently?
+- How did you secure the download link?
+
+### [Choosing technology](../18-lead-architect/choosing-technology.md)
+
+- SQL or NoSQL for a new module?
+- Should we rewrite this .NET Framework app in modern .NET?
+- How do you run a proof of concept?
+- A developer wants to add a new library. What do you check?
+- How do you say no to a popular tool?
+- How do you decide between a modular monolith and microservices?
+- NgRx or a service with signals for state?
+- App Service, containers or Azure Functions?
 
 ### [Using AI coding assistants at work](../18-lead-architect/using-ai-coding-assistants-at-work.md)
 
@@ -3163,6 +3535,9 @@ Every interview question in the book. Open the page title to read the answers.
 - How do you review AI-written code?
 - What data should you never give to such a tool?
 - As a lead, how would you bring these tools into a team?
+- How do you write a good request to the tool?
+- What changes with tools that edit many files or run commands?
+- Where have these tools not helped you?
 
 ## Part 19. Versions and what's new
 
@@ -3171,177 +3546,319 @@ Every interview question in the book. Open the page title to read the answers.
 - What is new in the latest .NET?
 - You work on an old version. How do you stay current?
 - What if you do not know the feature they ask about?
+- What is new in the latest Angular?
+- Which new feature would you not use yet?
+- How would you convince your team to upgrade?
+- Where do you read about new features?
 
 ### [.NET Framework 1.0 to 4.8.1 timeline](../19-versions/dotnet-framework-1-0-to-4-8-1-timeline.md)
 
 - What is the difference between the Framework version and the CLR version?
 - If a server has 4.8, will an app built for 4.6.1 run?
 - How do you find the installed 4.x version on a server?
+- Why does IIS show v4.0 when 4.8 is installed?
+- Is .NET Framework 4.8 going away soon?
+- What arrived in .NET Framework 3.0?
+- Why is 4.6.2 worth knowing right now?
 
 ### [.NET Framework 4.5 to 4.8: what changed](../19-versions/dotnet-framework-4-5-to-4-8-what-changed.md)
 
 - How would you move an app from 4.6.1 to 4.8?
 - Why did some apps fail to call APIs that need TLS 1.2?
 - Does upgrading to 4.8 give you new C# features?
+- What is the difference between `targetFramework` in `compilation` and in `httpRuntime`?
+- Why is `QueueBackgroundWorkItem` not enough for payments?
+- What could break when you move from 4.6.1 to 4.8?
+- What is binding redirect trouble?
 
 ### [.NET Core 1.0 to 3.1](../19-versions/dotnet-core-1-0-to-3-1.md)
 
 - Why did Microsoft create .NET Core?
 - What did the Framework have that .NET Core did not?
 - What is .NET Standard, and do you need it today?
+- Why use `IHttpClientFactory`?
+- What changed with JSON in 3.0?
+- What is Kestrel, and why put a proxy in front?
+- What is a Worker Service?
 
 ### [.NET 5](../19-versions/dotnet-5.md)
 
 - Why is there no .NET Core 4?
 - What is a record?
 - Should a team still run .NET 5?
+- What is a split query, and when does it hurt?
+- Why did string comparison change for some apps in .NET 5?
+- What was new in Entity Framework Core 5?
+- Can a .NET 5 app share code with a .NET Framework app?
+- You still have a .NET 5 service. Plan the upgrade.
 
 ### [.NET 6](../19-versions/dotnet-6.md)
 
 - Where did `Startup.cs` go?
 - Minimal API or controllers?
 - What is a temporal table?
+- What problem does `DateOnly` solve?
+- What are global using directives?
+- What is a migration bundle?
+- How do you keep minimal API code tidy?
+- What is Hot Reload, and what can it not do?
 
 ### [.NET 7](../19-versions/dotnet-7.md)
 
 - What do `ExecuteUpdate` and `ExecuteDelete` solve?
 - What is rate limiting?
 - Why would a team skip .NET 7?
+- When is `ExecuteUpdate` the wrong choice?
+- What is output caching?
+- What is an endpoint filter?
+- A connection stopped working after an EF Core 7 upgrade. Why?
+- What does Native AOT give and what does it cost?
 
 ### [.NET 8](../19-versions/dotnet-8.md)
 
 - What are keyed services?
 - What does `IExceptionHandler` do?
 - Your app is on .NET 8. What now?
+- Why did my container stop answering after moving to .NET 8?
+- What is a primary constructor on a class?
+- EF Core 8 broke a `Contains` query on an old database. What happened?
+- What are frozen collections?
+- How would you test code that depends on today's date?
 
 ### [.NET 9](../19-versions/dotnet-9.md)
 
 - What problem does `HybridCache` solve?
 - Where did Swagger go in new projects?
 - Why use version 7 GUIDs?
+- Why is `BinaryFormatter` dangerous?
+- What does `Task.WhenEach` change?
+- What changed in `lock` with C# 13?
+- How would you move from .NET 9 to .NET 10?
+- What did LINQ gain in .NET 9?
 
 ### [.NET 10](../19-versions/dotnet-10.md)
 
 - Why pick .NET 10 over .NET 11?
 - What are extension members?
 - What are named query filters for?
+- What is a file-based app?
+- How do you write a left join in LINQ now?
+- What does the `field` keyword give you?
+- What is passkey support in Identity?
+- What would make you delay a move to .NET 10?
 
 ### [.NET 11](../19-versions/dotnet-11.md)
 
 - What is a union type?
 - What is a closed hierarchy?
 - What should you check before upgrading to .NET 11?
+- What is runtime async?
+- What is new for CSRF protection?
+- What changes for SQL Server users of EF Core 11?
+- Would you use unions in a public library today?
 
 ### [C# versions timeline](../19-versions/csharp-versions-timeline.md)
 
 - Which C# version does your project use?
 - Which C# version added `async` and `await`?
 - Which version added LINQ?
+- Which version added records, and why do they matter?
+- What is the difference between a compiler feature and a runtime feature?
+- Your library is used by Framework and .NET 10 apps. Which features can you use?
+- Why did C# add nullable reference types so late?
+- Which three versions changed daily work the most?
 
 ### [C# 2 to 6](../19-versions/csharp-2-to-6.md)
 
 - What did generics fix?
 - What are extension methods?
 - What does `nameof` give you?
+- What is deferred execution?
+- What is the danger of optional parameters in a shared library?
+- When would you use `dynamic`?
+- What is an exception filter, and why is it better than catch and rethrow?
 
 ### [C# 7.x](../19-versions/csharp-7-x.md)
 
 - Tuple or a class: when do you use which?
 - What does `async Main` help with?
 - What can you not use on C# 7.3?
+- What is the difference between `Tuple<T1,T2>` and `(T1, T2)`?
+- What is pattern matching with `when`?
+- What does `private protected` mean?
+- What is `out var`, and why is it nicer?
+- Why is a local function sometimes better than a lambda?
 
 ### [C# 8 to 10](../19-versions/csharp-8-to-10.md)
 
 - What do nullable reference types do?
 - What is the difference between a class and a record?
 - What is an async stream?
+- What is a switch expression?
+- What does `init` do?
+- What is a default interface method?
+- Why are records a poor fit for EF Core entities?
+- Does `string name` guarantee the value is not null?
 
 ### [C# 11 and later](../19-versions/csharp-11-and-later.md)
 
 - What does `required` do?
 - What is a primary constructor?
 - Which newer feature would help your team most?
+- What is a list pattern?
+- What is a partial property?
+- How are a union and a closed class different?
+- What are static abstract members used for?
+- Can you use these features on .NET Framework 4.8?
 
 ### [ASP.NET history](../19-versions/aspdotnet-history.md)
 
 - What is the difference between ASP.NET and ASP.NET Core?
 - Why did Microsoft create MVC when Web Forms existed?
 - When did Web API and MVC become one?
+- What is OWIN, and why did it matter?
+- What happened to `HttpContext.Current`?
+- Where did `web.config` settings go?
+- What is Blazor, and where does it fit?
+- Can ASP.NET Core run on .NET Framework?
 
 ### [Entity Framework history](../19-versions/entity-framework-history.md)
 
 - What are the main differences between EF 6 and EF Core?
 - Why did a query that worked in EF Core 2 fail in EF Core 3?
 - Is EF 6 dead?
+- What is the difference between Database First, Model First and Code First?
+- Why does an entity's navigation property come back empty after a move to EF Core?
+- What are complex types?
+- How would you move from EF6 to EF Core?
+- Why check the SQL after an EF Core upgrade?
 
 ### [AngularJS to Angular 2: why the rewrite](../19-versions/angularjs-to-angular-2-why-the-rewrite.md)
 
 - Why did Angular not stay compatible with AngularJS?
 - What is the difference between AngularJS and Angular?
 - How would you plan a migration from AngularJS?
+- What is the digest cycle, and why is it slow on big pages?
+- What is a component in AngularJS 1.5, and why did it help migration?
+- What does `ngUpgrade` let you do?
+- Why did Angular choose TypeScript?
+- Your client wants to keep AngularJS for two more years. What do you say?
 
 ### [Angular 2 to 14](../19-versions/angular-2-to-14.md)
 
 - What is Ivy?
 - How do you upgrade an old Angular app?
 - What did typed forms give you?
+- What did `providedIn: 'root'` change?
+- What did AOT change for you?
+- What is lazy loading, and how do you check it works?
+- What did version 14 add that changed daily code?
+- You inherit an Angular 8 app. What is your first week?
 
 ### [Angular 15](../19-versions/angular-15.md)
 
 - What was the main change in Angular 15?
 - Why use functional guards?
 - What is the directive composition API?
+- How do you lazy load a standalone component?
+- How is a functional interceptor registered?
+- What did `NgOptimizedImage` add?
+- Do you still need `NgModule` anywhere after 15?
 
 ### [Angular 16](../19-versions/angular-16.md)
 
 - What are signals, and why did Angular add them?
 - What is hydration?
 - How do you stop memory leaks from subscriptions now?
+- What is `computed`, and when does it run?
+- What does `withComponentInputBinding` save you?
+- Why did the removal of `ngcc` matter?
+- What can break SSR when you turn hydration on?
+- Should a team on 16 move now?
 
 ### [Angular 17](../19-versions/angular-17.md)
 
 - Why is the new control flow better than `*ngFor`?
 - What does `@defer` do?
 - What changed in the build?
+- What should you track in `@for`?
+- When would `@defer` not help?
+- What changed for the deployment pipeline?
+- Can old and new control flow live together?
 
 ### [Angular 18](../19-versions/angular-18.md)
 
 - What is zoneless change detection?
 - Why prefer `provideHttpClient` to `HttpClientModule`?
 - What is event replay?
+- What does `@let` solve?
+- How would you test a component for zoneless readiness?
+- Why did the team move away from Zone.js?
+- Should new code still use `HttpClientModule`?
+- What is fallback content in `ng-content`?
 
 ### [Angular 19](../19-versions/angular-19.md)
 
 - What does "standalone by default" mean for an old project?
 - When would you use `linkedSignal`?
 - What are signal inputs?
+- What is `model()`?
+- What is incremental hydration?
+- What is render mode per route?
+- Would you use `resource` for saving data?
+- What is a safe migration path to signal inputs?
 
 ### [Angular 20](../19-versions/angular-20.md)
 
 - Are `*ngIf` and `*ngFor` still usable?
 - What is `toSignal`?
 - Is zoneless ready for production?
+- When should you use `effect`?
+- Why are `*ngIf` and `*ngFor` deprecated?
+- What changed about file names?
+- What replaces `@angular/animations` for simple effects?
+- How would you move a team from Angular 20 to 22?
 
 ### [Angular 21](../19-versions/angular-21.md)
 
 - What changes for an existing app when you upgrade to 21?
 - Would you use Signal Forms in production on version 21?
 - Why did the team pick Vitest?
+- What is Angular Aria?
+- How would you check that a zoneless app updates the screen?
+- What happens to tests that use `fakeAsync`?
+- Why keep reactive forms for now?
+- What should you say about AI tooling in the CLI?
 
 ### [Angular 22](../19-versions/angular-22.md)
 
 - What does the `OnPush` default change?
 - What should you check before upgrading to 22?
 - When would you use `httpResource` instead of `HttpClient`?
+- A screen stopped updating after the upgrade to 22. Where do you look?
+- What can the template `?.` change break?
+- How do you handle upload progress in 22?
+- What would you tell a manager about upgrading to 22?
+- What is `injectAsync` for?
 
 ### [TypeScript and RxJS versions that matter](../19-versions/typescript-and-rxjs-versions-that-matter.md)
 
 - What replaced `toPromise()`?
 - What is the difference between `any` and `unknown`?
 - Why can you not just install the newest TypeScript in an Angular app?
+- What does `satisfies` do?
+- What do TypeScript types not do?
+- What changed in TypeScript 6.0 that could break a build?
+- Which RxJS mistake do you see most?
+- Do signals replace RxJS in your app?
 
 ### [SQL Server versions](../19-versions/sql-server-versions.md)
 
 - Which SQL Server version do you use, and what did it give you?
 - What is the compatibility level?
 - What is new in SQL Server 2025?
+- Your server is SQL Server 2016. What do you tell the manager?
+- What is Parameter Sensitive Plan optimisation?
+- What is Intelligent Query Processing?
+- How is Azure SQL Database different from SQL Server on a virtual machine?
+- What is a temporal table used for?

@@ -2125,214 +2125,618 @@ id,question,part,page,level,source,date_added
 2124,Is hiding a button in Angular enough?,Part 13. Security,13-security/authentication-vs-authorization.md,Basic,book,2026-12-22
 2125,What are the common ways to authenticate users?,Part 13. Security,13-security/authentication-vs-authorization.md,Basic,book,2026-12-22
 2126,How do you secure all endpoints by default?,Part 13. Security,13-security/authentication-vs-authorization.md,Basic,book,2026-12-22
-2127,What is a JWT and what is inside it?,Part 13. Security,13-security/jwt-in-depth.md,Senior,book,2026-12-22
-2128,How does the API validate a token?,Part 13. Security,13-security/jwt-in-depth.md,Senior,book,2026-12-22
-2129,How do you log out or revoke a JWT?,Part 13. Security,13-security/jwt-in-depth.md,Senior,book,2026-12-22
-2130,What is a refresh token?,Part 13. Security,13-security/jwt-in-depth.md,Senior,book,2026-12-22
-2131,Where should an Angular app keep the token?,Part 13. Security,13-security/jwt-in-depth.md,Senior,book,2026-12-22
-2132,HS256 or RS256?,Part 13. Security,13-security/jwt-in-depth.md,Senior,book,2026-12-22
-2133,What attacks on JWT do you know?,Part 13. Security,13-security/jwt-in-depth.md,Senior,book,2026-12-22
-2134,JWT or server-side session?,Part 13. Security,13-security/jwt-in-depth.md,Senior,book,2026-12-22
-2135,What is the difference between OAuth 2.0 and OpenID Connect?,Part 13. Security,13-security/oauth-2-0-and-openid-connect-flows.md,Senior,book,2026-12-22
-2136,Explain the authorization code flow with PKCE.,Part 13. Security,13-security/oauth-2-0-and-openid-connect-flows.md,Senior,book,2026-12-22
-2137,What is the client credentials flow?,Part 13. Security,13-security/oauth-2-0-and-openid-connect-flows.md,Senior,book,2026-12-22
-2138,"What are access, ID and refresh tokens?",Part 13. Security,13-security/oauth-2-0-and-openid-connect-flows.md,Senior,book,2026-12-22
-2139,"What are `state`, `nonce` and the redirect URI for?",Part 13. Security,13-security/oauth-2-0-and-openid-connect-flows.md,Senior,book,2026-12-22
-2140,Why is the implicit flow not used now?,Part 13. Security,13-security/oauth-2-0-and-openid-connect-flows.md,Senior,book,2026-12-22
-2141,"What is single sign-on, and how does OIDC give it?",Part 13. Security,13-security/oauth-2-0-and-openid-connect-flows.md,Senior,book,2026-12-22
-2142,How should you store passwords?,Part 13. Security,13-security/password-hashing-and-identity.md,Mid,book,2026-12-22
-2143,What is the difference between hashing and encryption?,Part 13. Security,13-security/password-hashing-and-identity.md,Mid,book,2026-12-22
-2144,"What is a salt, and does it need to be secret?",Part 13. Security,13-security/password-hashing-and-identity.md,Mid,book,2026-12-22
-2145,Why not SHA-256?,Part 13. Security,13-security/password-hashing-and-identity.md,Mid,book,2026-12-22
-2146,What does ASP.NET Core Identity give you?,Part 13. Security,13-security/password-hashing-and-identity.md,Mid,book,2026-12-22
-2147,How do you stop password guessing?,Part 13. Security,13-security/password-hashing-and-identity.md,Mid,book,2026-12-22
-2148,How should password reset work?,Part 13. Security,13-security/password-hashing-and-identity.md,Mid,book,2026-12-22
-2149,Where do you keep connection strings and API keys?,Part 13. Security,13-security/secrets-management.md,Mid,book,2026-12-22
-2150,A secret was pushed to Git. What do you do?,Part 13. Security,13-security/secrets-management.md,Mid,book,2026-12-22
-2151,What is a managed identity?,Part 13. Security,13-security/secrets-management.md,Mid,book,2026-12-22
-2152,Can Angular keep a secret?,Part 13. Security,13-security/secrets-management.md,Mid,book,2026-12-22
-2153,How do you rotate a secret without downtime?,Part 13. Security,13-security/secrets-management.md,Mid,book,2026-12-22
-2154,How do you handle secrets in Azure DevOps pipelines?,Part 13. Security,13-security/secrets-management.md,Mid,book,2026-12-22
-2155,What is least privilege for secrets?,Part 13. Security,13-security/secrets-management.md,Mid,book,2026-12-22
-2156,What is XSS and how do you prevent it?,Part 13. Security,13-security/xss-csrf-and-cors-across-the-stack.md,Mid,book,2026-12-22
-2157,What is CSRF and how do you prevent it?,Part 13. Security,13-security/xss-csrf-and-cors-across-the-stack.md,Mid,book,2026-12-22
-2158,What is CORS?,Part 13. Security,13-security/xss-csrf-and-cors-across-the-stack.md,Mid,book,2026-12-22
-2159,"Why is ""allow any origin"" risky?",Part 13. Security,13-security/xss-csrf-and-cors-across-the-stack.md,Mid,book,2026-12-22
-2160,"How does Angular protect you, and where does it not?",Part 13. Security,13-security/xss-csrf-and-cors-across-the-stack.md,Mid,book,2026-12-22
-2161,"What do `HttpOnly`, `Secure` and `SameSite` mean?",Part 13. Security,13-security/xss-csrf-and-cors-across-the-stack.md,Mid,book,2026-12-22
-2162,An interviewer shows a CORS error. How do you debug it?,Part 13. Security,13-security/xss-csrf-and-cors-across-the-stack.md,Mid,book,2026-12-22
-2163,What is SQL injection and how do you prevent it?,Part 13. Security,13-security/sql-injection.md,Mid,book,2026-12-22
-2164,Do stored procedures prevent SQL injection?,Part 13. Security,13-security/sql-injection.md,Mid,book,2026-12-22
-2165,Does Entity Framework protect you fully?,Part 13. Security,13-security/sql-injection.md,Mid,book,2026-12-22
-2166,What is second-order SQL injection?,Part 13. Security,13-security/sql-injection.md,Mid,book,2026-12-22
-2167,"Besides parameters, what else limits damage?",Part 13. Security,13-security/sql-injection.md,Mid,book,2026-12-22
-2168,How do you find injection bugs in an old code base?,Part 13. Security,13-security/sql-injection.md,Mid,book,2026-12-22
-2169,How does HTTPS work?,Part 13. Security,13-security/https-tls-hsts-and-security-headers.md,Mid,book,2026-12-22
-2170,What is HSTS?,Part 13. Security,13-security/https-tls-hsts-and-security-headers.md,Mid,book,2026-12-22
-2171,Is redirecting HTTP to HTTPS enough for an API?,Part 13. Security,13-security/https-tls-hsts-and-security-headers.md,Mid,book,2026-12-22
-2172,Which security headers do you set?,Part 13. Security,13-security/https-tls-hsts-and-security-headers.md,Mid,book,2026-12-22
-2173,What is a content security policy?,Part 13. Security,13-security/https-tls-hsts-and-security-headers.md,Mid,book,2026-12-22
-2174,A call to another service fails with a TLS error. How do you check?,Part 13. Security,13-security/https-tls-hsts-and-security-headers.md,Mid,book,2026-12-22
-2175,How do you protect personal data in your application?,Part 13. Security,13-security/protecting-personal-data.md,Mid,book,2026-12-22
-2176,What is the difference between encryption in transit and at rest?,Part 13. Security,13-security/protecting-personal-data.md,Mid,book,2026-12-22
-2177,What is Always Encrypted?,Part 13. Security,13-security/protecting-personal-data.md,Mid,book,2026-12-22
-2178,How do you handle production data in test environments?,Part 13. Security,13-security/protecting-personal-data.md,Mid,book,2026-12-22
-2179,A user asks you to delete their data. What happens?,Part 13. Security,13-security/protecting-personal-data.md,Mid,book,2026-12-22
-2180,What should never appear in logs?,Part 13. Security,13-security/protecting-personal-data.md,Mid,book,2026-12-22
-2181,What do you do if you find a data leak?,Part 13. Security,13-security/protecting-personal-data.md,Mid,book,2026-12-22
-2182,What does a load balancer do?,Part 15. System design,15-system-design/building-blocks-load-balancers-and-cdn.md,Mid,book,2026-12-22
-2183,What is the difference between layer 4 and layer 7?,Part 15. System design,15-system-design/building-blocks-load-balancers-and-cdn.md,Mid,book,2026-12-22
-2184,"What are sticky sessions, and why avoid them?",Part 15. System design,15-system-design/building-blocks-load-balancers-and-cdn.md,Mid,book,2026-12-22
-2185,Your app works on one server but fails on two. Why?,Part 15. System design,15-system-design/building-blocks-load-balancers-and-cdn.md,Mid,book,2026-12-22
-2186,What is a CDN and when do you use it?,Part 15. System design,15-system-design/building-blocks-load-balancers-and-cdn.md,Mid,book,2026-12-22
-2187,Users see the old Angular app after a release. What do you check?,Part 15. System design,15-system-design/building-blocks-load-balancers-and-cdn.md,Mid,book,2026-12-22
-2188,What data should you cache?,Part 15. System design,15-system-design/building-blocks-caches-and-queues.md,Mid,book,2026-12-22
-2189,In-memory cache or Redis?,Part 15. System design,15-system-design/building-blocks-caches-and-queues.md,Mid,book,2026-12-22
-2190,How do you keep the cache and database in step?,Part 15. System design,15-system-design/building-blocks-caches-and-queues.md,Mid,book,2026-12-22
-2191,What is a cache stampede?,Part 15. System design,15-system-design/building-blocks-caches-and-queues.md,Mid,book,2026-12-22
-2192,When do you use a queue?,Part 15. System design,15-system-design/building-blocks-caches-and-queues.md,Mid,book,2026-12-22
-2193,A message is processed twice. What do you do?,Part 15. System design,15-system-design/building-blocks-caches-and-queues.md,Mid,book,2026-12-22
-2194,What is the difference between replication and sharding?,Part 15. System design,15-system-design/databases-at-scale-replication-and-sharding.md,Senior,book,2026-12-22
-2195,What is replication lag?,Part 15. System design,15-system-design/databases-at-scale-replication-and-sharding.md,Senior,book,2026-12-22
-2196,Synchronous or asynchronous replication?,Part 15. System design,15-system-design/databases-at-scale-replication-and-sharding.md,Senior,book,2026-12-22
-2197,How do you choose a shard key?,Part 15. System design,15-system-design/databases-at-scale-replication-and-sharding.md,Senior,book,2026-12-22
-2198,What gets harder after sharding?,Part 15. System design,15-system-design/databases-at-scale-replication-and-sharding.md,Senior,book,2026-12-22
-2199,Your database CPU is high. Do you shard?,Part 15. System design,15-system-design/databases-at-scale-replication-and-sharding.md,Senior,book,2026-12-22
-2200,Explain the CAP theorem.,Part 15. System design,15-system-design/databases-at-scale-cap-and-consistency.md,Senior,book,2026-12-22
-2201,What is eventual consistency?,Part 15. System design,15-system-design/databases-at-scale-cap-and-consistency.md,Senior,book,2026-12-22
-2202,CP or AP for seat booking?,Part 15. System design,15-system-design/databases-at-scale-cap-and-consistency.md,Senior,book,2026-12-22
-2203,ACID consistency and CAP consistency: same thing?,Part 15. System design,15-system-design/databases-at-scale-cap-and-consistency.md,Senior,book,2026-12-22
-2204,How do you keep data right across two services?,Part 15. System design,15-system-design/databases-at-scale-cap-and-consistency.md,Senior,book,2026-12-22
-2205,Optimistic or pessimistic concurrency?,Part 15. System design,15-system-design/databases-at-scale-cap-and-consistency.md,Senior,book,2026-12-22
-2206,What do you do first when you get a coding problem?,Part 16. Coding round in C#,16-coding-round/how-to-approach-a-problem.md,Basic,book,2026-12-22
-2207,What if you only know a slow solution?,Part 16. Coding round in C#,16-coding-round/how-to-approach-a-problem.md,Basic,book,2026-12-22
-2208,What do you do when you are stuck?,Part 16. Coding round in C#,16-coding-round/how-to-approach-a-problem.md,Basic,book,2026-12-22
-2209,How do you test your code without running it?,Part 16. Coding round in C#,16-coding-round/how-to-approach-a-problem.md,Basic,book,2026-12-22
-2210,Can you use built-in methods and LINQ?,Part 16. Coding round in C#,16-coding-round/how-to-approach-a-problem.md,Basic,book,2026-12-22
-2211,What is Big O?,Part 16. Coding round in C#,16-coding-round/time-and-space-complexity.md,Basic,book,2026-12-22
-2212,"What is the difference between best, average and worst case?",Part 16. Coding round in C#,16-coding-round/time-and-space-complexity.md,Basic,book,2026-12-22
-2213,What is amortised O(1)?,Part 16. Coding round in C#,16-coding-round/time-and-space-complexity.md,Basic,book,2026-12-22
-2214,What is the cost of recursion in memory?,Part 16. Coding round in C#,16-coding-round/time-and-space-complexity.md,Basic,book,2026-12-22
-2215,How do you find the cost of two loops?,Part 16. Coding round in C#,16-coding-round/time-and-space-complexity.md,Basic,book,2026-12-22
-2216,Does LINQ change the cost?,Part 16. Coding round in C#,16-coding-round/time-and-space-complexity.md,Basic,book,2026-12-22
-2217,What happens in your sprint?,"Part 17. Behavioural, managerial and HR rounds",17-behavioural/agile-and-scrum.md,Mid,book,2026-12-22
-2218,What are story points?,"Part 17. Behavioural, managerial and HR rounds",17-behavioural/agile-and-scrum.md,Mid,book,2026-12-22
-2219,"What is velocity, and can you compare teams with it?","Part 17. Behavioural, managerial and HR rounds",17-behavioural/agile-and-scrum.md,Mid,book,2026-12-22
-2220,What is the difference between Definition of Done and acceptance criteria?,"Part 17. Behavioural, managerial and HR rounds",17-behavioural/agile-and-scrum.md,Mid,book,2026-12-22
-2221,An urgent bug arrives mid sprint. What do you do?,"Part 17. Behavioural, managerial and HR rounds",17-behavioural/agile-and-scrum.md,Mid,book,2026-12-22
-2222,"Scrum or Kanban, what is the difference?","Part 17. Behavioural, managerial and HR rounds",17-behavioural/agile-and-scrum.md,Mid,book,2026-12-22
-2223,What is done in a retrospective?,"Part 17. Behavioural, managerial and HR rounds",17-behavioural/agile-and-scrum.md,Mid,book,2026-12-22
-2224,What do you look for in a code review?,Part 18. Tech lead and architect rounds,18-lead-architect/code-reviews-and-coding-standards.md,Senior,book,2026-12-22
-2225,How big should a pull request be?,Part 18. Tech lead and architect rounds,18-lead-architect/code-reviews-and-coding-standards.md,Senior,book,2026-12-22
-2226,How do you give feedback without upsetting people?,Part 18. Tech lead and architect rounds,18-lead-architect/code-reviews-and-coding-standards.md,Senior,book,2026-12-22
-2227,The author disagrees with your comment. What do you do?,Part 18. Tech lead and architect rounds,18-lead-architect/code-reviews-and-coding-standards.md,Senior,book,2026-12-22
-2228,How do you set coding standards for a team?,Part 18. Tech lead and architect rounds,18-lead-architect/code-reviews-and-coding-standards.md,Senior,book,2026-12-22
-2229,Reviews are slow. How do you fix it?,Part 18. Tech lead and architect rounds,18-lead-architect/code-reviews-and-coding-standards.md,Senior,book,2026-12-22
-2230,Can AI tools replace code review?,Part 18. Tech lead and architect rounds,18-lead-architect/code-reviews-and-coding-standards.md,Senior,book,2026-12-22
-2231,How do you estimate a task?,Part 18. Tech lead and architect rounds,18-lead-architect/estimation-and-planning.md,Senior,book,2026-12-22
-2232,"What are story points, and why not hours?",Part 18. Tech lead and architect rounds,18-lead-architect/estimation-and-planning.md,Senior,book,2026-12-22
-2233,A manager wants the work in half the time. What do you say?,Part 18. Tech lead and architect rounds,18-lead-architect/estimation-and-planning.md,Senior,book,2026-12-22
-2234,Your estimate was wrong. What do you do?,Part 18. Tech lead and architect rounds,18-lead-architect/estimation-and-planning.md,Senior,book,2026-12-22
-2235,How do you plan a sprint?,Part 18. Tech lead and architect rounds,18-lead-architect/estimation-and-planning.md,Senior,book,2026-12-22
-2236,How do you estimate a migration from .NET Framework to modern .NET?,Part 18. Tech lead and architect rounds,18-lead-architect/estimation-and-planning.md,Senior,book,2026-12-22
-2237,What is an ADR?,Part 18. Tech lead and architect rounds,18-lead-architect/technical-decisions-and-adrs.md,Senior,book,2026-12-22
-2238,Which decisions need an ADR?,Part 18. Tech lead and architect rounds,18-lead-architect/technical-decisions-and-adrs.md,Senior,book,2026-12-22
-2239,How do you decide when the team disagrees?,Part 18. Tech lead and architect rounds,18-lead-architect/technical-decisions-and-adrs.md,Senior,book,2026-12-22
-2240,A past decision turned out wrong. What now?,Part 18. Tech lead and architect rounds,18-lead-architect/technical-decisions-and-adrs.md,Senior,book,2026-12-22
-2241,How do you make a decision with little information?,Part 18. Tech lead and architect rounds,18-lead-architect/technical-decisions-and-adrs.md,Senior,book,2026-12-22
-2242,How do you get others to follow a decision?,Part 18. Tech lead and architect rounds,18-lead-architect/technical-decisions-and-adrs.md,Senior,book,2026-12-22
-2243,How do you use AI tools in your daily work?,Part 18. Tech lead and architect rounds,18-lead-architect/using-ai-coding-assistants-at-work.md,Mid,book,2026-12-22
-2244,What risks do these tools bring?,Part 18. Tech lead and architect rounds,18-lead-architect/using-ai-coding-assistants-at-work.md,Mid,book,2026-12-22
-2245,How do you review AI-written code?,Part 18. Tech lead and architect rounds,18-lead-architect/using-ai-coding-assistants-at-work.md,Mid,book,2026-12-22
-2246,What data should you never give to such a tool?,Part 18. Tech lead and architect rounds,18-lead-architect/using-ai-coding-assistants-at-work.md,Mid,book,2026-12-22
-2247,"As a lead, how would you bring these tools into a team?",Part 18. Tech lead and architect rounds,18-lead-architect/using-ai-coding-assistants-at-work.md,Mid,book,2026-12-22
-2248,What is new in the latest .NET?,Part 19. Versions and what's new,19-versions/how-to-answer-what-s-new-questions.md,,book,2026-12-22
-2249,You work on an old version. How do you stay current?,Part 19. Versions and what's new,19-versions/how-to-answer-what-s-new-questions.md,,book,2026-12-22
-2250,What if you do not know the feature they ask about?,Part 19. Versions and what's new,19-versions/how-to-answer-what-s-new-questions.md,,book,2026-12-22
-2251,What is the difference between the Framework version and the CLR version?,Part 19. Versions and what's new,19-versions/dotnet-framework-1-0-to-4-8-1-timeline.md,,book,2026-12-22
-2252,"If a server has 4.8, will an app built for 4.6.1 run?",Part 19. Versions and what's new,19-versions/dotnet-framework-1-0-to-4-8-1-timeline.md,,book,2026-12-22
-2253,How do you find the installed 4.x version on a server?,Part 19. Versions and what's new,19-versions/dotnet-framework-1-0-to-4-8-1-timeline.md,,book,2026-12-22
-2254,How would you move an app from 4.6.1 to 4.8?,Part 19. Versions and what's new,19-versions/dotnet-framework-4-5-to-4-8-what-changed.md,,book,2026-12-22
-2255,Why did some apps fail to call APIs that need TLS 1.2?,Part 19. Versions and what's new,19-versions/dotnet-framework-4-5-to-4-8-what-changed.md,,book,2026-12-22
-2256,Does upgrading to 4.8 give you new C# features?,Part 19. Versions and what's new,19-versions/dotnet-framework-4-5-to-4-8-what-changed.md,,book,2026-12-22
-2257,Why did Microsoft create .NET Core?,Part 19. Versions and what's new,19-versions/dotnet-core-1-0-to-3-1.md,,book,2026-12-22
-2258,What did the Framework have that .NET Core did not?,Part 19. Versions and what's new,19-versions/dotnet-core-1-0-to-3-1.md,,book,2026-12-22
-2259,"What is .NET Standard, and do you need it today?",Part 19. Versions and what's new,19-versions/dotnet-core-1-0-to-3-1.md,,book,2026-12-22
-2260,Why is there no .NET Core 4?,Part 19. Versions and what's new,19-versions/dotnet-5.md,,book,2026-12-22
-2261,What is a record?,Part 19. Versions and what's new,19-versions/dotnet-5.md,,book,2026-12-22
-2262,Should a team still run .NET 5?,Part 19. Versions and what's new,19-versions/dotnet-5.md,,book,2026-12-22
-2263,Where did `Startup.cs` go?,Part 19. Versions and what's new,19-versions/dotnet-6.md,,book,2026-12-22
-2264,Minimal API or controllers?,Part 19. Versions and what's new,19-versions/dotnet-6.md,,book,2026-12-22
-2265,What is a temporal table?,Part 19. Versions and what's new,19-versions/dotnet-6.md,,book,2026-12-22
-2266,What do `ExecuteUpdate` and `ExecuteDelete` solve?,Part 19. Versions and what's new,19-versions/dotnet-7.md,,book,2026-12-22
-2267,What is rate limiting?,Part 19. Versions and what's new,19-versions/dotnet-7.md,,book,2026-12-22
-2268,Why would a team skip .NET 7?,Part 19. Versions and what's new,19-versions/dotnet-7.md,,book,2026-12-22
-2269,What are keyed services?,Part 19. Versions and what's new,19-versions/dotnet-8.md,,book,2026-12-22
-2270,What does `IExceptionHandler` do?,Part 19. Versions and what's new,19-versions/dotnet-8.md,,book,2026-12-22
-2271,Your app is on .NET 8. What now?,Part 19. Versions and what's new,19-versions/dotnet-8.md,,book,2026-12-22
-2272,What problem does `HybridCache` solve?,Part 19. Versions and what's new,19-versions/dotnet-9.md,,book,2026-12-22
-2273,Where did Swagger go in new projects?,Part 19. Versions and what's new,19-versions/dotnet-9.md,,book,2026-12-22
-2274,Why use version 7 GUIDs?,Part 19. Versions and what's new,19-versions/dotnet-9.md,,book,2026-12-22
-2275,Why pick .NET 10 over .NET 11?,Part 19. Versions and what's new,19-versions/dotnet-10.md,,book,2026-12-22
-2276,What are extension members?,Part 19. Versions and what's new,19-versions/dotnet-10.md,,book,2026-12-22
-2277,What are named query filters for?,Part 19. Versions and what's new,19-versions/dotnet-10.md,,book,2026-12-22
-2278,What is a union type?,Part 19. Versions and what's new,19-versions/dotnet-11.md,,book,2026-12-22
-2279,What is a closed hierarchy?,Part 19. Versions and what's new,19-versions/dotnet-11.md,,book,2026-12-22
-2280,What should you check before upgrading to .NET 11?,Part 19. Versions and what's new,19-versions/dotnet-11.md,,book,2026-12-22
-2281,Which C# version does your project use?,Part 19. Versions and what's new,19-versions/csharp-versions-timeline.md,,book,2026-12-22
-2282,Which C# version added `async` and `await`?,Part 19. Versions and what's new,19-versions/csharp-versions-timeline.md,,book,2026-12-22
-2283,Which version added LINQ?,Part 19. Versions and what's new,19-versions/csharp-versions-timeline.md,,book,2026-12-22
-2284,What did generics fix?,Part 19. Versions and what's new,19-versions/csharp-2-to-6.md,,book,2026-12-22
-2285,What are extension methods?,Part 19. Versions and what's new,19-versions/csharp-2-to-6.md,,book,2026-12-22
-2286,What does `nameof` give you?,Part 19. Versions and what's new,19-versions/csharp-2-to-6.md,,book,2026-12-22
-2287,Tuple or a class: when do you use which?,Part 19. Versions and what's new,19-versions/csharp-7-x.md,,book,2026-12-22
-2288,What does `async Main` help with?,Part 19. Versions and what's new,19-versions/csharp-7-x.md,,book,2026-12-22
-2289,What can you not use on C# 7.3?,Part 19. Versions and what's new,19-versions/csharp-7-x.md,,book,2026-12-22
-2290,What do nullable reference types do?,Part 19. Versions and what's new,19-versions/csharp-8-to-10.md,,book,2026-12-22
-2291,What is the difference between a class and a record?,Part 19. Versions and what's new,19-versions/csharp-8-to-10.md,,book,2026-12-22
-2292,What is an async stream?,Part 19. Versions and what's new,19-versions/csharp-8-to-10.md,,book,2026-12-22
-2293,What does `required` do?,Part 19. Versions and what's new,19-versions/csharp-11-and-later.md,,book,2026-12-22
-2294,What is a primary constructor?,Part 19. Versions and what's new,19-versions/csharp-11-and-later.md,,book,2026-12-22
-2295,Which newer feature would help your team most?,Part 19. Versions and what's new,19-versions/csharp-11-and-later.md,,book,2026-12-22
-2296,What is the difference between ASP.NET and ASP.NET Core?,Part 19. Versions and what's new,19-versions/aspdotnet-history.md,,book,2026-12-22
-2297,Why did Microsoft create MVC when Web Forms existed?,Part 19. Versions and what's new,19-versions/aspdotnet-history.md,,book,2026-12-22
-2298,When did Web API and MVC become one?,Part 19. Versions and what's new,19-versions/aspdotnet-history.md,,book,2026-12-22
-2299,What are the main differences between EF 6 and EF Core?,Part 19. Versions and what's new,19-versions/entity-framework-history.md,,book,2026-12-22
-2300,Why did a query that worked in EF Core 2 fail in EF Core 3?,Part 19. Versions and what's new,19-versions/entity-framework-history.md,,book,2026-12-22
-2301,Is EF 6 dead?,Part 19. Versions and what's new,19-versions/entity-framework-history.md,,book,2026-12-22
-2302,Why did Angular not stay compatible with AngularJS?,Part 19. Versions and what's new,19-versions/angularjs-to-angular-2-why-the-rewrite.md,,book,2026-12-22
-2303,What is the difference between AngularJS and Angular?,Part 19. Versions and what's new,19-versions/angularjs-to-angular-2-why-the-rewrite.md,,book,2026-12-22
-2304,How would you plan a migration from AngularJS?,Part 19. Versions and what's new,19-versions/angularjs-to-angular-2-why-the-rewrite.md,,book,2026-12-22
-2305,What is Ivy?,Part 19. Versions and what's new,19-versions/angular-2-to-14.md,,book,2026-12-22
-2306,How do you upgrade an old Angular app?,Part 19. Versions and what's new,19-versions/angular-2-to-14.md,,book,2026-12-22
-2307,What did typed forms give you?,Part 19. Versions and what's new,19-versions/angular-2-to-14.md,,book,2026-12-22
-2308,What was the main change in Angular 15?,Part 19. Versions and what's new,19-versions/angular-15.md,,book,2026-12-22
-2309,Why use functional guards?,Part 19. Versions and what's new,19-versions/angular-15.md,,book,2026-12-22
-2310,What is the directive composition API?,Part 19. Versions and what's new,19-versions/angular-15.md,,book,2026-12-22
-2311,"What are signals, and why did Angular add them?",Part 19. Versions and what's new,19-versions/angular-16.md,,book,2026-12-22
-2312,What is hydration?,Part 19. Versions and what's new,19-versions/angular-16.md,,book,2026-12-22
-2313,How do you stop memory leaks from subscriptions now?,Part 19. Versions and what's new,19-versions/angular-16.md,,book,2026-12-22
-2314,Why is the new control flow better than `*ngFor`?,Part 19. Versions and what's new,19-versions/angular-17.md,,book,2026-12-22
-2315,What does `@defer` do?,Part 19. Versions and what's new,19-versions/angular-17.md,,book,2026-12-22
-2316,What changed in the build?,Part 19. Versions and what's new,19-versions/angular-17.md,,book,2026-12-22
-2317,What is zoneless change detection?,Part 19. Versions and what's new,19-versions/angular-18.md,,book,2026-12-22
-2318,Why prefer `provideHttpClient` to `HttpClientModule`?,Part 19. Versions and what's new,19-versions/angular-18.md,,book,2026-12-22
-2319,What is event replay?,Part 19. Versions and what's new,19-versions/angular-18.md,,book,2026-12-22
-2320,"What does ""standalone by default"" mean for an old project?",Part 19. Versions and what's new,19-versions/angular-19.md,,book,2026-12-22
-2321,When would you use `linkedSignal`?,Part 19. Versions and what's new,19-versions/angular-19.md,,book,2026-12-22
-2322,What are signal inputs?,Part 19. Versions and what's new,19-versions/angular-19.md,,book,2026-12-22
-2323,Are `*ngIf` and `*ngFor` still usable?,Part 19. Versions and what's new,19-versions/angular-20.md,,book,2026-12-22
-2324,What is `toSignal`?,Part 19. Versions and what's new,19-versions/angular-20.md,,book,2026-12-22
-2325,Is zoneless ready for production?,Part 19. Versions and what's new,19-versions/angular-20.md,,book,2026-12-22
-2326,What changes for an existing app when you upgrade to 21?,Part 19. Versions and what's new,19-versions/angular-21.md,,book,2026-12-22
-2327,Would you use Signal Forms in production on version 21?,Part 19. Versions and what's new,19-versions/angular-21.md,,book,2026-12-22
-2328,Why did the team pick Vitest?,Part 19. Versions and what's new,19-versions/angular-21.md,,book,2026-12-22
-2329,What does the `OnPush` default change?,Part 19. Versions and what's new,19-versions/angular-22.md,,book,2026-12-22
-2330,What should you check before upgrading to 22?,Part 19. Versions and what's new,19-versions/angular-22.md,,book,2026-12-22
-2331,When would you use `httpResource` instead of `HttpClient`?,Part 19. Versions and what's new,19-versions/angular-22.md,,book,2026-12-22
-2332,What replaced `toPromise()`?,Part 19. Versions and what's new,19-versions/typescript-and-rxjs-versions-that-matter.md,,book,2026-12-22
-2333,What is the difference between `any` and `unknown`?,Part 19. Versions and what's new,19-versions/typescript-and-rxjs-versions-that-matter.md,,book,2026-12-22
-2334,Why can you not just install the newest TypeScript in an Angular app?,Part 19. Versions and what's new,19-versions/typescript-and-rxjs-versions-that-matter.md,,book,2026-12-22
-2335,"Which SQL Server version do you use, and what did it give you?",Part 19. Versions and what's new,19-versions/sql-server-versions.md,,book,2026-12-22
-2336,What is the compatibility level?,Part 19. Versions and what's new,19-versions/sql-server-versions.md,,book,2026-12-22
-2337,What is new in SQL Server 2025?,Part 19. Versions and what's new,19-versions/sql-server-versions.md,,book,2026-12-22
+2127,A user changes the id in the URL and sees another user's record. What is wrong?,Part 13. Security,13-security/authentication-vs-authorization.md,Basic,book,2026-12-22
+2128,"Roles are in the token, and an admin removes a role. When does it take effect?",Part 13. Security,13-security/authentication-vs-authorization.md,Basic,book,2026-12-22
+2129,What is a JWT and what is inside it?,Part 13. Security,13-security/jwt-in-depth.md,Senior,book,2026-12-22
+2130,How does the API validate a token?,Part 13. Security,13-security/jwt-in-depth.md,Senior,book,2026-12-22
+2131,How do you log out or revoke a JWT?,Part 13. Security,13-security/jwt-in-depth.md,Senior,book,2026-12-22
+2132,What is a refresh token?,Part 13. Security,13-security/jwt-in-depth.md,Senior,book,2026-12-22
+2133,Where should an Angular app keep the token?,Part 13. Security,13-security/jwt-in-depth.md,Senior,book,2026-12-22
+2134,HS256 or RS256?,Part 13. Security,13-security/jwt-in-depth.md,Senior,book,2026-12-22
+2135,What attacks on JWT do you know?,Part 13. Security,13-security/jwt-in-depth.md,Senior,book,2026-12-22
+2136,JWT or server-side session?,Part 13. Security,13-security/jwt-in-depth.md,Senior,book,2026-12-22
+2137,What is the difference between OAuth 2.0 and OpenID Connect?,Part 13. Security,13-security/oauth-2-0-and-openid-connect-flows.md,Senior,book,2026-12-22
+2138,Explain the authorization code flow with PKCE.,Part 13. Security,13-security/oauth-2-0-and-openid-connect-flows.md,Senior,book,2026-12-22
+2139,What is the client credentials flow?,Part 13. Security,13-security/oauth-2-0-and-openid-connect-flows.md,Senior,book,2026-12-22
+2140,"What are access, ID and refresh tokens?",Part 13. Security,13-security/oauth-2-0-and-openid-connect-flows.md,Senior,book,2026-12-22
+2141,"What are `state`, `nonce` and the redirect URI for?",Part 13. Security,13-security/oauth-2-0-and-openid-connect-flows.md,Senior,book,2026-12-22
+2142,Why is the implicit flow not used now?,Part 13. Security,13-security/oauth-2-0-and-openid-connect-flows.md,Senior,book,2026-12-22
+2143,"What is single sign-on, and how does OIDC give it?",Part 13. Security,13-security/oauth-2-0-and-openid-connect-flows.md,Senior,book,2026-12-22
+2144,How should you store passwords?,Part 13. Security,13-security/password-hashing-and-identity.md,Mid,book,2026-12-22
+2145,What is the difference between hashing and encryption?,Part 13. Security,13-security/password-hashing-and-identity.md,Mid,book,2026-12-22
+2146,"What is a salt, and does it need to be secret?",Part 13. Security,13-security/password-hashing-and-identity.md,Mid,book,2026-12-22
+2147,Why not SHA-256?,Part 13. Security,13-security/password-hashing-and-identity.md,Mid,book,2026-12-22
+2148,What does ASP.NET Core Identity give you?,Part 13. Security,13-security/password-hashing-and-identity.md,Mid,book,2026-12-22
+2149,How do you stop password guessing?,Part 13. Security,13-security/password-hashing-and-identity.md,Mid,book,2026-12-22
+2150,How should password reset work?,Part 13. Security,13-security/password-hashing-and-identity.md,Mid,book,2026-12-22
+2151,Where do you keep connection strings and API keys?,Part 13. Security,13-security/secrets-management.md,Mid,book,2026-12-22
+2152,A secret was pushed to Git. What do you do?,Part 13. Security,13-security/secrets-management.md,Mid,book,2026-12-22
+2153,What is a managed identity?,Part 13. Security,13-security/secrets-management.md,Mid,book,2026-12-22
+2154,Can Angular keep a secret?,Part 13. Security,13-security/secrets-management.md,Mid,book,2026-12-22
+2155,How do you rotate a secret without downtime?,Part 13. Security,13-security/secrets-management.md,Mid,book,2026-12-22
+2156,How do you handle secrets in Azure DevOps pipelines?,Part 13. Security,13-security/secrets-management.md,Mid,book,2026-12-22
+2157,What is least privilege for secrets?,Part 13. Security,13-security/secrets-management.md,Mid,book,2026-12-22
+2158,What is XSS and how do you prevent it?,Part 13. Security,13-security/xss-csrf-and-cors-across-the-stack.md,Mid,book,2026-12-22
+2159,What is CSRF and how do you prevent it?,Part 13. Security,13-security/xss-csrf-and-cors-across-the-stack.md,Mid,book,2026-12-22
+2160,What is CORS?,Part 13. Security,13-security/xss-csrf-and-cors-across-the-stack.md,Mid,book,2026-12-22
+2161,"Why is ""allow any origin"" risky?",Part 13. Security,13-security/xss-csrf-and-cors-across-the-stack.md,Mid,book,2026-12-22
+2162,"How does Angular protect you, and where does it not?",Part 13. Security,13-security/xss-csrf-and-cors-across-the-stack.md,Mid,book,2026-12-22
+2163,"What do `HttpOnly`, `Secure` and `SameSite` mean?",Part 13. Security,13-security/xss-csrf-and-cors-across-the-stack.md,Mid,book,2026-12-22
+2164,An interviewer shows a CORS error. How do you debug it?,Part 13. Security,13-security/xss-csrf-and-cors-across-the-stack.md,Mid,book,2026-12-22
+2165,What is SQL injection and how do you prevent it?,Part 13. Security,13-security/sql-injection.md,Mid,book,2026-12-22
+2166,Do stored procedures prevent SQL injection?,Part 13. Security,13-security/sql-injection.md,Mid,book,2026-12-22
+2167,Does Entity Framework protect you fully?,Part 13. Security,13-security/sql-injection.md,Mid,book,2026-12-22
+2168,What is second-order SQL injection?,Part 13. Security,13-security/sql-injection.md,Mid,book,2026-12-22
+2169,"Besides parameters, what else limits damage?",Part 13. Security,13-security/sql-injection.md,Mid,book,2026-12-22
+2170,How do you find injection bugs in an old code base?,Part 13. Security,13-security/sql-injection.md,Mid,book,2026-12-22
+2171,How do you write a safe search with many optional filters?,Part 13. Security,13-security/sql-injection.md,Mid,book,2026-12-22
+2172,What about `LIKE` searches?,Part 13. Security,13-security/sql-injection.md,Mid,book,2026-12-22
+2173,How does HTTPS work?,Part 13. Security,13-security/https-tls-hsts-and-security-headers.md,Mid,book,2026-12-22
+2174,What is HSTS?,Part 13. Security,13-security/https-tls-hsts-and-security-headers.md,Mid,book,2026-12-22
+2175,Is redirecting HTTP to HTTPS enough for an API?,Part 13. Security,13-security/https-tls-hsts-and-security-headers.md,Mid,book,2026-12-22
+2176,Which security headers do you set?,Part 13. Security,13-security/https-tls-hsts-and-security-headers.md,Mid,book,2026-12-22
+2177,What is a content security policy?,Part 13. Security,13-security/https-tls-hsts-and-security-headers.md,Mid,book,2026-12-22
+2178,A call to another service fails with a TLS error. How do you check?,Part 13. Security,13-security/https-tls-hsts-and-security-headers.md,Mid,book,2026-12-22
+2179,What happens during a TLS handshake?,Part 13. Security,13-security/https-tls-hsts-and-security-headers.md,Mid,book,2026-12-22
+2180,A certificate expires tonight. How do you avoid this next time?,Part 13. Security,13-security/https-tls-hsts-and-security-headers.md,Mid,book,2026-12-22
+2181,How do you protect personal data in your application?,Part 13. Security,13-security/protecting-personal-data.md,Mid,book,2026-12-22
+2182,What is the difference between encryption in transit and at rest?,Part 13. Security,13-security/protecting-personal-data.md,Mid,book,2026-12-22
+2183,What is Always Encrypted?,Part 13. Security,13-security/protecting-personal-data.md,Mid,book,2026-12-22
+2184,How do you handle production data in test environments?,Part 13. Security,13-security/protecting-personal-data.md,Mid,book,2026-12-22
+2185,A user asks you to delete their data. What happens?,Part 13. Security,13-security/protecting-personal-data.md,Mid,book,2026-12-22
+2186,What should never appear in logs?,Part 13. Security,13-security/protecting-personal-data.md,Mid,book,2026-12-22
+2187,What do you do if you find a data leak?,Part 13. Security,13-security/protecting-personal-data.md,Mid,book,2026-12-22
+2188,Users say the API is slow. What is your first step?,Part 14. Performance and production troubleshooting,14-troubleshooting/the-api-is-slow.md,Senior,book,2026-12-22
+2189,It is slow only for one customer. Why?,Part 14. Performance and production troubleshooting,14-troubleshooting/the-api-is-slow.md,Senior,book,2026-12-22
+2190,It is slow only after a deployment or restart. Why?,Part 14. Performance and production troubleshooting,14-troubleshooting/the-api-is-slow.md,Senior,book,2026-12-22
+2191,Why is P95 better than the average?,Part 14. Performance and production troubleshooting,14-troubleshooting/the-api-is-slow.md,Senior,book,2026-12-22
+2192,Will making the code async make this request faster?,Part 14. Performance and production troubleshooting,14-troubleshooting/the-api-is-slow.md,Senior,book,2026-12-22
+2193,Would you add more servers?,Part 14. Performance and production troubleshooting,14-troubleshooting/the-api-is-slow.md,Senior,book,2026-12-22
+2194,How do you stop this from happening again?,Part 14. Performance and production troubleshooting,14-troubleshooting/the-api-is-slow.md,Senior,book,2026-12-22
+2195,The API is slow and you have only the old .NET Framework 4.6.1 app with no tracing. What do you do?,Part 14. Performance and production troubleshooting,14-troubleshooting/the-api-is-slow.md,Senior,book,2026-12-22
+2196,How can .NET leak memory with a garbage collector?,Part 14. Performance and production troubleshooting,14-troubleshooting/memory-leak-in-a-dotnet-app.md,Senior,book,2026-12-22
+2197,What is a GC root?,Part 14. Performance and production troubleshooting,14-troubleshooting/memory-leak-in-a-dotnet-app.md,Senior,book,2026-12-22
+2198,What are generations?,Part 14. Performance and production troubleshooting,14-troubleshooting/memory-leak-in-a-dotnet-app.md,Senior,book,2026-12-22
+2199,Should you call `GC.Collect()`?,Part 14. Performance and production troubleshooting,14-troubleshooting/memory-leak-in-a-dotnet-app.md,Senior,book,2026-12-22
+2200,How is a socket problem different from a memory leak?,Part 14. Performance and production troubleshooting,14-troubleshooting/memory-leak-in-a-dotnet-app.md,Senior,book,2026-12-22
+2201,How do you protect users while you investigate?,Part 14. Performance and production troubleshooting,14-troubleshooting/memory-leak-in-a-dotnet-app.md,Senior,book,2026-12-22
+2202,"The managed heap is flat, but process memory grows. What next?",Part 14. Performance and production troubleshooting,14-troubleshooting/memory-leak-in-a-dotnet-app.md,Senior,book,2026-12-22
+2203,CPU is at 100%. What do you do?,Part 14. Performance and production troubleshooting,14-troubleshooting/high-cpu-and-thread-pool-starvation.md,Senior,book,2026-12-22
+2204,What is thread pool starvation?,Part 14. Performance and production troubleshooting,14-troubleshooting/high-cpu-and-thread-pool-starvation.md,Senior,book,2026-12-22
+2205,Why is `.Result` bad on a server?,Part 14. Performance and production troubleshooting,14-troubleshooting/high-cpu-and-thread-pool-starvation.md,Senior,book,2026-12-22
+2206,Does `Task.Run` help in an API?,Part 14. Performance and production troubleshooting,14-troubleshooting/high-cpu-and-thread-pool-starvation.md,Senior,book,2026-12-22
+2207,Would you raise the minimum thread count?,Part 14. Performance and production troubleshooting,14-troubleshooting/high-cpu-and-thread-pool-starvation.md,Senior,book,2026-12-22
+2208,Can garbage collection cause high CPU?,Part 14. Performance and production troubleshooting,14-troubleshooting/high-cpu-and-thread-pool-starvation.md,Senior,book,2026-12-22
+2209,"A .NET Framework 4.6.1 app hangs under load, but CPU is low. What do you suspect?",Part 14. Performance and production troubleshooting,14-troubleshooting/high-cpu-and-thread-pool-starvation.md,Senior,book,2026-12-22
+2210,What is a deadlock?,Part 14. Performance and production troubleshooting,14-troubleshooting/deadlocks-in-code-and-in-the-database.md,Senior,book,2026-12-22
+2211,What does SQL Server do with a deadlock?,Part 14. Performance and production troubleshooting,14-troubleshooting/deadlocks-in-code-and-in-the-database.md,Senior,book,2026-12-22
+2212,How do you prevent database deadlocks?,Part 14. Performance and production troubleshooting,14-troubleshooting/deadlocks-in-code-and-in-the-database.md,Senior,book,2026-12-22
+2213,Why does `.Result` deadlock in classic ASP.NET?,Part 14. Performance and production troubleshooting,14-troubleshooting/deadlocks-in-code-and-in-the-database.md,Senior,book,2026-12-22
+2214,How do you find a `lock` deadlock in .NET?,Part 14. Performance and production troubleshooting,14-troubleshooting/deadlocks-in-code-and-in-the-database.md,Senior,book,2026-12-22
+2215,What should you never lock on?,Part 14. Performance and production troubleshooting,14-troubleshooting/deadlocks-in-code-and-in-the-database.md,Senior,book,2026-12-22
+2216,A deadlock appears only in one stored procedure that reads and then updates. Why?,Part 14. Performance and production troubleshooting,14-troubleshooting/deadlocks-in-code-and-in-the-database.md,Senior,book,2026-12-22
+2217,A query was fast yesterday and is slow today. Why?,Part 14. Performance and production troubleshooting,14-troubleshooting/a-slow-sql-query-in-production.md,Senior,book,2026-12-22
+2218,What is the difference between a seek and a scan?,Part 14. Performance and production troubleshooting,14-troubleshooting/a-slow-sql-query-in-production.md,Senior,book,2026-12-22
+2219,The query is fast in SSMS but slow from the app. Why?,Part 14. Performance and production troubleshooting,14-troubleshooting/a-slow-sql-query-in-production.md,Senior,book,2026-12-22
+2220,Can you just add the index SSMS suggests?,Part 14. Performance and production troubleshooting,14-troubleshooting/a-slow-sql-query-in-production.md,Senior,book,2026-12-22
+2221,How do you know your fix worked?,Part 14. Performance and production troubleshooting,14-troubleshooting/a-slow-sql-query-in-production.md,Senior,book,2026-12-22
+2222,Would you use `NOLOCK` to speed it up?,Part 14. Performance and production troubleshooting,14-troubleshooting/a-slow-sql-query-in-production.md,Senior,book,2026-12-22
+2223,A report over 50 million rows is slow. What options do you have?,Part 14. Performance and production troubleshooting,14-troubleshooting/a-slow-sql-query-in-production.md,Senior,book,2026-12-22
+2224,An Entity Framework query is slow but its SQL looks strange. What do you check?,Part 14. Performance and production troubleshooting,14-troubleshooting/a-slow-sql-query-in-production.md,Senior,book,2026-12-22
+2225,The page takes 8 seconds to open. What do you do first?,Part 14. Performance and production troubleshooting,14-troubleshooting/a-slow-angular-page-and-a-large-bundle.md,Senior,book,2026-12-22
+2226,What does lazy loading do?,Part 14. Performance and production troubleshooting,14-troubleshooting/a-slow-angular-page-and-a-large-bundle.md,Senior,book,2026-12-22
+2227,How is `@defer` different from lazy routes?,Part 14. Performance and production troubleshooting,14-troubleshooting/a-slow-angular-page-and-a-large-bundle.md,Senior,book,2026-12-22
+2228,When does `OnPush` check a component?,Part 14. Performance and production troubleshooting,14-troubleshooting/a-slow-angular-page-and-a-large-bundle.md,Senior,book,2026-12-22
+2229,Why is a method call in a template a problem?,Part 14. Performance and production troubleshooting,14-troubleshooting/a-slow-angular-page-and-a-large-bundle.md,Senior,book,2026-12-22
+2230,What are Core Web Vitals?,Part 14. Performance and production troubleshooting,14-troubleshooting/a-slow-angular-page-and-a-large-bundle.md,Senior,book,2026-12-22
+2231,Would server-side rendering fix a slow page?,Part 14. Performance and production troubleshooting,14-troubleshooting/a-slow-angular-page-and-a-large-bundle.md,Senior,book,2026-12-22
+2232,The page is fine at first and gets slower after an hour of use. Why?,Part 14. Performance and production troubleshooting,14-troubleshooting/a-slow-angular-page-and-a-large-bundle.md,Senior,book,2026-12-22
+2233,"An old AngularJS screen with 3,000 rows is slow. What would you do?",Part 14. Performance and production troubleshooting,14-troubleshooting/a-slow-angular-page-and-a-large-bundle.md,Senior,book,2026-12-22
+2234,How do you debug a problem you cannot reproduce?,Part 14. Performance and production troubleshooting,14-troubleshooting/diagnostic-tools.md,Mid,book,2026-12-22
+2235,What is structured logging?,Part 14. Performance and production troubleshooting,14-troubleshooting/diagnostic-tools.md,Mid,book,2026-12-22
+2236,What is a correlation ID?,Part 14. Performance and production troubleshooting,14-troubleshooting/diagnostic-tools.md,Mid,book,2026-12-22
+2237,When do you take a dump?,Part 14. Performance and production troubleshooting,14-troubleshooting/diagnostic-tools.md,Mid,book,2026-12-22
+2238,"Metrics, logs and traces: how do they differ?",Part 14. Performance and production troubleshooting,14-troubleshooting/diagnostic-tools.md,Mid,book,2026-12-22
+2239,What would you alert on?,Part 14. Performance and production troubleshooting,14-troubleshooting/diagnostic-tools.md,Mid,book,2026-12-22
+2240,The app pool keeps recycling in production. How do you find why?,Part 14. Performance and production troubleshooting,14-troubleshooting/diagnostic-tools.md,Mid,book,2026-12-22
+2241,When should you cache?,Part 14. Performance and production troubleshooting,14-troubleshooting/caching-to-reduce-load.md,Mid,book,2026-12-22
+2242,What is cache-aside?,Part 14. Performance and production troubleshooting,14-troubleshooting/caching-to-reduce-load.md,Mid,book,2026-12-22
+2243,How can a removed key still end up stale?,Part 14. Performance and production troubleshooting,14-troubleshooting/caching-to-reduce-load.md,Mid,book,2026-12-22
+2244,In-memory or Redis?,Part 14. Performance and production troubleshooting,14-troubleshooting/caching-to-reduce-load.md,Mid,book,2026-12-22
+2245,What is a cache stampede?,Part 14. Performance and production troubleshooting,14-troubleshooting/caching-to-reduce-load.md,Mid,book,2026-12-22
+2246,Redis is down. What happens?,Part 14. Performance and production troubleshooting,14-troubleshooting/caching-to-reduce-load.md,Mid,book,2026-12-22
+2247,What goes into a cache key?,Part 14. Performance and production troubleshooting,14-troubleshooting/caching-to-reduce-load.md,Mid,book,2026-12-22
+2248,Users see old prices for some requests and new prices for others. Why?,Part 14. Performance and production troubleshooting,14-troubleshooting/caching-to-reduce-load.md,Mid,book,2026-12-22
+2249,Production is down. What do you do in the first ten minutes?,Part 14. Performance and production troubleshooting,14-troubleshooting/handling-a-production-incident.md,Senior,book,2026-12-22
+2250,Roll back or fix forward?,Part 14. Performance and production troubleshooting,14-troubleshooting/handling-a-production-incident.md,Senior,book,2026-12-22
+2251,"Nothing was released, but it broke. Where do you look?",Part 14. Performance and production troubleshooting,14-troubleshooting/handling-a-production-incident.md,Senior,book,2026-12-22
+2252,How do you communicate during an incident?,Part 14. Performance and production troubleshooting,14-troubleshooting/handling-a-production-incident.md,Senior,book,2026-12-22
+2253,Tell me about an incident you handled.,Part 14. Performance and production troubleshooting,14-troubleshooting/handling-a-production-incident.md,Senior,book,2026-12-22
+2254,Would you fix data directly in production?,Part 14. Performance and production troubleshooting,14-troubleshooting/handling-a-production-incident.md,Senior,book,2026-12-22
+2255,"The data is wrong for some customers, but nothing is down. Is it an incident?",Part 14. Performance and production troubleshooting,14-troubleshooting/handling-a-production-incident.md,Senior,book,2026-12-22
+2256,What is a blameless postmortem?,Part 14. Performance and production troubleshooting,14-troubleshooting/writing-a-postmortem.md,Mid,book,2026-12-22
+2257,What goes into a postmortem?,Part 14. Performance and production troubleshooting,14-troubleshooting/writing-a-postmortem.md,Mid,book,2026-12-22
+2258,What is the difference between root cause and trigger?,Part 14. Performance and production troubleshooting,14-troubleshooting/writing-a-postmortem.md,Mid,book,2026-12-22
+2259,How do you make sure actions get done?,Part 14. Performance and production troubleshooting,14-troubleshooting/writing-a-postmortem.md,Mid,book,2026-12-22
+2260,What actions would you prefer?,Part 14. Performance and production troubleshooting,14-troubleshooting/writing-a-postmortem.md,Mid,book,2026-12-22
+2261,A manager wants a name in the report. What do you say?,Part 14. Performance and production troubleshooting,14-troubleshooting/writing-a-postmortem.md,Mid,book,2026-12-22
+2262,How do you start a design question?,Part 15. System design,15-system-design/how-to-run-a-design-round.md,Mid,book,2026-12-22
+2263,How do you estimate traffic?,Part 15. System design,15-system-design/how-to-run-a-design-round.md,Mid,book,2026-12-22
+2264,Why did you choose SQL Server?,Part 15. System design,15-system-design/how-to-run-a-design-round.md,Mid,book,2026-12-22
+2265,Your design has a single point of failure. Where?,Part 15. System design,15-system-design/how-to-run-a-design-round.md,Mid,book,2026-12-22
+2266,How would you scale this 10 times?,Part 15. System design,15-system-design/how-to-run-a-design-round.md,Mid,book,2026-12-22
+2267,You do not know a technology they mention. What do you say?,Part 15. System design,15-system-design/how-to-run-a-design-round.md,Mid,book,2026-12-22
+2268,"The interviewer says, ""Design it for your current .NET Framework app."" What changes?",Part 15. System design,15-system-design/how-to-run-a-design-round.md,Mid,book,2026-12-22
+2269,What does a load balancer do?,Part 15. System design,15-system-design/building-blocks-load-balancers-and-cdn.md,Mid,book,2026-12-22
+2270,What is the difference between layer 4 and layer 7?,Part 15. System design,15-system-design/building-blocks-load-balancers-and-cdn.md,Mid,book,2026-12-22
+2271,"What are sticky sessions, and why avoid them?",Part 15. System design,15-system-design/building-blocks-load-balancers-and-cdn.md,Mid,book,2026-12-22
+2272,Your app works on one server but fails on two. Why?,Part 15. System design,15-system-design/building-blocks-load-balancers-and-cdn.md,Mid,book,2026-12-22
+2273,What is a CDN and when do you use it?,Part 15. System design,15-system-design/building-blocks-load-balancers-and-cdn.md,Mid,book,2026-12-22
+2274,Users see the old Angular app after a release. What do you check?,Part 15. System design,15-system-design/building-blocks-load-balancers-and-cdn.md,Mid,book,2026-12-22
+2275,What data should you cache?,Part 15. System design,15-system-design/building-blocks-caches-and-queues.md,Mid,book,2026-12-22
+2276,In-memory cache or Redis?,Part 15. System design,15-system-design/building-blocks-caches-and-queues.md,Mid,book,2026-12-22
+2277,How do you keep the cache and database in step?,Part 15. System design,15-system-design/building-blocks-caches-and-queues.md,Mid,book,2026-12-22
+2278,What is a cache stampede?,Part 15. System design,15-system-design/building-blocks-caches-and-queues.md,Mid,book,2026-12-22
+2279,When do you use a queue?,Part 15. System design,15-system-design/building-blocks-caches-and-queues.md,Mid,book,2026-12-22
+2280,A message is processed twice. What do you do?,Part 15. System design,15-system-design/building-blocks-caches-and-queues.md,Mid,book,2026-12-22
+2281,What is the difference between replication and sharding?,Part 15. System design,15-system-design/databases-at-scale-replication-and-sharding.md,Senior,book,2026-12-22
+2282,What is replication lag?,Part 15. System design,15-system-design/databases-at-scale-replication-and-sharding.md,Senior,book,2026-12-22
+2283,Synchronous or asynchronous replication?,Part 15. System design,15-system-design/databases-at-scale-replication-and-sharding.md,Senior,book,2026-12-22
+2284,How do you choose a shard key?,Part 15. System design,15-system-design/databases-at-scale-replication-and-sharding.md,Senior,book,2026-12-22
+2285,What gets harder after sharding?,Part 15. System design,15-system-design/databases-at-scale-replication-and-sharding.md,Senior,book,2026-12-22
+2286,Your database CPU is high. Do you shard?,Part 15. System design,15-system-design/databases-at-scale-replication-and-sharding.md,Senior,book,2026-12-22
+2287,Explain the CAP theorem.,Part 15. System design,15-system-design/databases-at-scale-cap-and-consistency.md,Senior,book,2026-12-22
+2288,What is eventual consistency?,Part 15. System design,15-system-design/databases-at-scale-cap-and-consistency.md,Senior,book,2026-12-22
+2289,CP or AP for seat booking?,Part 15. System design,15-system-design/databases-at-scale-cap-and-consistency.md,Senior,book,2026-12-22
+2290,ACID consistency and CAP consistency: same thing?,Part 15. System design,15-system-design/databases-at-scale-cap-and-consistency.md,Senior,book,2026-12-22
+2291,How do you keep data right across two services?,Part 15. System design,15-system-design/databases-at-scale-cap-and-consistency.md,Senior,book,2026-12-22
+2292,Optimistic or pessimistic concurrency?,Part 15. System design,15-system-design/databases-at-scale-cap-and-consistency.md,Senior,book,2026-12-22
+2293,How do you generate the short code?,Part 15. System design,15-system-design/design-a-url-shortener.md,Mid,book,2026-12-22
+2294,301 or 302?,Part 15. System design,15-system-design/design-a-url-shortener.md,Mid,book,2026-12-22
+2295,How do you make reads fast?,Part 15. System design,15-system-design/design-a-url-shortener.md,Mid,book,2026-12-22
+2296,What if two servers pick the same code?,Part 15. System design,15-system-design/design-a-url-shortener.md,Mid,book,2026-12-22
+2297,How would you shard it?,Part 15. System design,15-system-design/design-a-url-shortener.md,Mid,book,2026-12-22
+2298,How do you stop abuse?,Part 15. System design,15-system-design/design-a-url-shortener.md,Mid,book,2026-12-22
+2299,A product owner wants one short code per long URL. What changes?,Part 15. System design,15-system-design/design-a-url-shortener.md,Mid,book,2026-12-22
+2300,Which algorithm would you use?,Part 15. System design,15-system-design/design-a-rate-limiter.md,Senior,book,2026-12-22
+2301,What is the edge problem in a fixed window?,Part 15. System design,15-system-design/design-a-rate-limiter.md,Senior,book,2026-12-22
+2302,How do you limit across 10 servers?,Part 15. System design,15-system-design/design-a-rate-limiter.md,Senior,book,2026-12-22
+2303,Where should the limiter sit?,Part 15. System design,15-system-design/design-a-rate-limiter.md,Senior,book,2026-12-22
+2304,Redis is down. Allow or block?,Part 15. System design,15-system-design/design-a-rate-limiter.md,Senior,book,2026-12-22
+2305,What do you limit by?,Part 15. System design,15-system-design/design-a-rate-limiter.md,Senior,book,2026-12-22
+2306,How is rate limiting different from throttling and quotas?,Part 15. System design,15-system-design/design-a-rate-limiter.md,Senior,book,2026-12-22
+2307,A customer says they are blocked although they are under the limit. How do you check?,Part 15. System design,15-system-design/design-a-rate-limiter.md,Senior,book,2026-12-22
+2308,Why use a queue?,Part 15. System design,15-system-design/design-a-notification-service.md,Senior,book,2026-12-22
+2309,Can you guarantee a message is sent exactly once?,Part 15. System design,15-system-design/design-a-notification-service.md,Senior,book,2026-12-22
+2310,How do you stop a marketing blast from delaying OTPs?,Part 15. System design,15-system-design/design-a-notification-service.md,Senior,book,2026-12-22
+2311,The email provider is down for an hour. What happens?,Part 15. System design,15-system-design/design-a-notification-service.md,Senior,book,2026-12-22
+2312,"How do you add a new channel, such as WhatsApp?",Part 15. System design,15-system-design/design-a-notification-service.md,Senior,book,2026-12-22
+2313,How do you handle a million recipients for one message?,Part 15. System design,15-system-design/design-a-notification-service.md,Senior,book,2026-12-22
+2314,"A bug sends the same email to 50,000 users again. How do you limit the damage and prevent it?",Part 15. System design,15-system-design/design-a-notification-service.md,Senior,book,2026-12-22
+2315,How do you stop overselling?,Part 15. System design,15-system-design/design-e-commerce-orders.md,Senior,book,2026-12-22
+2316,What is an idempotency key?,Part 15. System design,15-system-design/design-e-commerce-orders.md,Senior,book,2026-12-22
+2317,Payment succeeded but your server crashed. What now?,Part 15. System design,15-system-design/design-e-commerce-orders.md,Senior,book,2026-12-22
+2318,What is the outbox pattern?,Part 15. System design,15-system-design/design-e-commerce-orders.md,Senior,book,2026-12-22
+2319,Would you start with microservices?,Part 15. System design,15-system-design/design-e-commerce-orders.md,Senior,book,2026-12-22
+2320,How do you handle a flash sale?,Part 15. System design,15-system-design/design-e-commerce-orders.md,Senior,book,2026-12-22
+2321,How does cancellation work?,Part 15. System design,15-system-design/design-e-commerce-orders.md,Senior,book,2026-12-22
+2322,Your existing system is a .NET Framework 4.6.1 monolith. How would you add these safeguards?,Part 15. System design,15-system-design/design-e-commerce-orders.md,Senior,book,2026-12-22
+2323,Why not store files in SQL Server?,Part 15. System design,15-system-design/design-file-storage.md,Senior,book,2026-12-22
+2324,What is a SAS link?,Part 15. System design,15-system-design/design-file-storage.md,Senior,book,2026-12-22
+2325,How do you upload a 2 GB file?,Part 15. System design,15-system-design/design-file-storage.md,Senior,book,2026-12-22
+2326,How do you scan for viruses?,Part 15. System design,15-system-design/design-file-storage.md,Senior,book,2026-12-22
+2327,How do you make downloads fast worldwide?,Part 15. System design,15-system-design/design-file-storage.md,Senior,book,2026-12-22
+2328,The row exists but the blob is missing. How?,Part 15. System design,15-system-design/design-file-storage.md,Senior,book,2026-12-22
+2329,Old files are rarely read but cost money. What do you do?,Part 15. System design,15-system-design/design-file-storage.md,Senior,book,2026-12-22
+2330,How do you keep one customer's files away from another?,Part 15. System design,15-system-design/design-file-storage.md,Senior,book,2026-12-22
+2331,Why a ledger and not a balance column?,Part 15. System design,15-system-design/design-a-leave-and-attendance-system.md,Mid,book,2026-12-22
+2332,Two requests arrive at the same moment. What happens?,Part 15. System design,15-system-design/design-a-leave-and-attendance-system.md,Mid,book,2026-12-22
+2333,How do you handle rules that differ by company?,Part 15. System design,15-system-design/design-a-leave-and-attendance-system.md,Mid,book,2026-12-22
+2334,A biometric device was offline for a day. What happens?,Part 15. System design,15-system-design/design-a-leave-and-attendance-system.md,Mid,book,2026-12-22
+2335,How do you handle night shifts and time zones?,Part 15. System design,15-system-design/design-a-leave-and-attendance-system.md,Mid,book,2026-12-22
+2336,A monthly job ran twice. How do you protect the data?,Part 15. System design,15-system-design/design-a-leave-and-attendance-system.md,Mid,book,2026-12-22
+2337,HR changes a holiday after leave was approved. What happens?,Part 15. System design,15-system-design/design-a-leave-and-attendance-system.md,Mid,book,2026-12-22
+2338,How would you make the monthly report fast?,Part 15. System design,15-system-design/design-a-leave-and-attendance-system.md,Mid,book,2026-12-22
+2339,How do you stop double booking?,Part 15. System design,15-system-design/design-ticket-booking.md,Senior,book,2026-12-22
+2340,How does a seat hold expire?,Part 15. System design,15-system-design/design-ticket-booking.md,Senior,book,2026-12-22
+2341,Optimistic or pessimistic locking?,Part 15. System design,15-system-design/design-ticket-booking.md,Senior,book,2026-12-22
+2342,Payment arrives after the hold expired. What do you do?,Part 15. System design,15-system-design/design-ticket-booking.md,Senior,book,2026-12-22
+2343,Would you use Redis for holds?,Part 15. System design,15-system-design/design-ticket-booking.md,Senior,book,2026-12-22
+2344,"How do you handle 50,000 users at once?",Part 15. System design,15-system-design/design-ticket-booking.md,Senior,book,2026-12-22
+2345,Two users each select seats A1 and A2 in opposite order. What can go wrong?,Part 15. System design,15-system-design/design-ticket-booking.md,Senior,book,2026-12-22
+2346,How does a message reach the other person?,Part 15. System design,15-system-design/design-a-chat-app.md,Senior,book,2026-12-22
+2347,Why WebSockets and not polling?,Part 15. System design,15-system-design/design-a-chat-app.md,Senior,book,2026-12-22
+2348,How do you keep messages in order?,Part 15. System design,15-system-design/design-a-chat-app.md,Senior,book,2026-12-22
+2349,How do you avoid duplicate messages?,Part 15. System design,15-system-design/design-a-chat-app.md,Senior,book,2026-12-22
+2350,"How would you handle a group of 5,000 members?",Part 15. System design,15-system-design/design-a-chat-app.md,Senior,book,2026-12-22
+2351,How do you show who is online?,Part 15. System design,15-system-design/design-a-chat-app.md,Senior,book,2026-12-22
+2352,When would you leave SQL Server?,Part 15. System design,15-system-design/design-a-chat-app.md,Senior,book,2026-12-22
+2353,A user has a phone and a laptop. How do both stay in step?,Part 15. System design,15-system-design/design-a-chat-app.md,Senior,book,2026-12-22
+2354,What are the main classes and interfaces?,Part 15. System design,15-system-design/lld-parking-lot.md,Mid,book,2026-12-22
+2355,Which design patterns did you use?,Part 15. System design,15-system-design/lld-parking-lot.md,Mid,book,2026-12-22
+2356,How do you stop two cars getting one spot?,Part 15. System design,15-system-design/lld-parking-lot.md,Mid,book,2026-12-22
+2357,How do you add weekend pricing?,Part 15. System design,15-system-design/lld-parking-lot.md,Mid,book,2026-12-22
+2358,How do you add electric charging spots?,Part 15. System design,15-system-design/lld-parking-lot.md,Mid,book,2026-12-22
+2359,The program restarts. What happens to open tickets?,Part 15. System design,15-system-design/lld-parking-lot.md,Mid,book,2026-12-22
+2360,A truck needs two adjacent car spots. How does the design change?,Part 15. System design,15-system-design/lld-parking-lot.md,Mid,book,2026-12-22
+2361,What are the main classes?,Part 15. System design,15-system-design/lld-library-management.md,Mid,book,2026-12-22
+2362,Why separate `Book` and `BookCopy`?,Part 15. System design,15-system-design/lld-library-management.md,Mid,book,2026-12-22
+2363,Where do borrowing rules live?,Part 15. System design,15-system-design/lld-library-management.md,Mid,book,2026-12-22
+2364,Two librarians lend the same copy at once. What happens?,Part 15. System design,15-system-design/lld-library-management.md,Mid,book,2026-12-22
+2365,How do you calculate a fine?,Part 15. System design,15-system-design/lld-library-management.md,Mid,book,2026-12-22
+2366,How would you add notifications?,Part 15. System design,15-system-design/lld-library-management.md,Mid,book,2026-12-22
+2367,How would you allow renewal?,Part 15. System design,15-system-design/lld-library-management.md,Mid,book,2026-12-22
+2368,What classes would you create?,Part 15. System design,15-system-design/lld-elevator.md,Senior,book,2026-12-22
+2369,Which scheduling method did you use?,Part 15. System design,15-system-design/lld-elevator.md,Senior,book,2026-12-22
+2370,Why an interface for the scheduler?,Part 15. System design,15-system-design/lld-elevator.md,Senior,book,2026-12-22
+2371,How do you handle button presses at the same time?,Part 15. System design,15-system-design/lld-elevator.md,Senior,book,2026-12-22
+2372,One lift breaks. What happens?,Part 15. System design,15-system-design/lld-elevator.md,Senior,book,2026-12-22
+2373,How would you add a VIP or emergency priority?,Part 15. System design,15-system-design/lld-elevator.md,Senior,book,2026-12-22
+2374,How would you change the design so a lift stops only for calls in its direction?,Part 15. System design,15-system-design/lld-elevator.md,Senior,book,2026-12-22
+2375,How do you store money?,Part 15. System design,15-system-design/lld-splitting-expenses.md,Mid,book,2026-12-22
+2376,How do you split 100 rupees among 3?,Part 15. System design,15-system-design/lld-splitting-expenses.md,Mid,book,2026-12-22
+2377,How are balances worked out?,Part 15. System design,15-system-design/lld-splitting-expenses.md,Mid,book,2026-12-22
+2378,How do you reduce the number of payments?,Part 15. System design,15-system-design/lld-splitting-expenses.md,Mid,book,2026-12-22
+2379,Someone edits an old expense. What happens?,Part 15. System design,15-system-design/lld-splitting-expenses.md,Mid,book,2026-12-22
+2380,How do you add a new split type?,Part 15. System design,15-system-design/lld-splitting-expenses.md,Mid,book,2026-12-22
+2381,A user leaves the group with a balance. What should happen?,Part 15. System design,15-system-design/lld-splitting-expenses.md,Mid,book,2026-12-22
+2382,What do you do first when you get a coding problem?,Part 16. Coding round in C#,16-coding-round/how-to-approach-a-problem.md,Basic,book,2026-12-22
+2383,What if you only know a slow solution?,Part 16. Coding round in C#,16-coding-round/how-to-approach-a-problem.md,Basic,book,2026-12-22
+2384,What do you do when you are stuck?,Part 16. Coding round in C#,16-coding-round/how-to-approach-a-problem.md,Basic,book,2026-12-22
+2385,How do you test your code without running it?,Part 16. Coding round in C#,16-coding-round/how-to-approach-a-problem.md,Basic,book,2026-12-22
+2386,Can you use built-in methods and LINQ?,Part 16. Coding round in C#,16-coding-round/how-to-approach-a-problem.md,Basic,book,2026-12-22
+2387,What do you do if the interviewer gives a hint?,Part 16. Coding round in C#,16-coding-round/how-to-approach-a-problem.md,Basic,book,2026-12-22
+2388,How do you handle a coding round on an online editor with tests?,Part 16. Coding round in C#,16-coding-round/how-to-approach-a-problem.md,Basic,book,2026-12-22
+2389,What if you have seen the problem before?,Part 16. Coding round in C#,16-coding-round/how-to-approach-a-problem.md,Basic,book,2026-12-22
+2390,How do you practise for coding rounds?,Part 16. Coding round in C#,16-coding-round/how-to-approach-a-problem.md,Basic,book,2026-12-22
+2391,What is Big O?,Part 16. Coding round in C#,16-coding-round/time-and-space-complexity.md,Basic,book,2026-12-22
+2392,"What is the difference between best, average and worst case?",Part 16. Coding round in C#,16-coding-round/time-and-space-complexity.md,Basic,book,2026-12-22
+2393,What is amortised O(1)?,Part 16. Coding round in C#,16-coding-round/time-and-space-complexity.md,Basic,book,2026-12-22
+2394,What is the cost of recursion in memory?,Part 16. Coding round in C#,16-coding-round/time-and-space-complexity.md,Basic,book,2026-12-22
+2395,How do you find the cost of two loops?,Part 16. Coding round in C#,16-coding-round/time-and-space-complexity.md,Basic,book,2026-12-22
+2396,Does LINQ change the cost?,Part 16. Coding round in C#,16-coding-round/time-and-space-complexity.md,Basic,book,2026-12-22
+2397,A solution is O(n). Why can it still be slow?,Part 16. Coding round in C#,16-coding-round/time-and-space-complexity.md,Basic,book,2026-12-22
+2398,What is a time and space trade-off?,Part 16. Coding round in C#,16-coding-round/time-and-space-complexity.md,Basic,book,2026-12-22
+2399,What is the cost of searching with a database index?,Part 16. Coding round in C#,16-coding-round/time-and-space-complexity.md,Basic,book,2026-12-22
+2400,How do you state space cost for a sorted copy?,Part 16. Coding round in C#,16-coding-round/time-and-space-complexity.md,Basic,book,2026-12-22
+2401,What is the cost of adding to the middle of a sorted list?,Part 16. Coding round in C#,16-coding-round/time-and-space-complexity.md,Basic,book,2026-12-22
+2402,"Why are strings immutable in .NET, and why does it matter in a loop?",Part 16. Coding round in C#,16-coding-round/arrays-and-strings.md,Basic,book,2026-12-22
+2403,When do you use an array and when a `List<T>`?,Part 16. Coding round in C#,16-coding-round/arrays-and-strings.md,Basic,book,2026-12-22
+2404,"What does ""in place"" mean?",Part 16. Coding round in C#,16-coding-round/arrays-and-strings.md,Basic,book,2026-12-22
+2405,What does `ref` change when you pass an array to a method?,Part 16. Coding round in C#,16-coding-round/arrays-and-strings.md,Basic,book,2026-12-22
+2406,How does a dictionary find a key?,Part 16. Coding round in C#,16-coding-round/hashing-and-dictionaries.md,Basic,book,2026-12-22
+2407,What must you do when you use your own class as a key?,Part 16. Coding round in C#,16-coding-round/hashing-and-dictionaries.md,Basic,book,2026-12-22
+2408,When is `ConcurrentDictionary` needed?,Part 16. Coding round in C#,16-coding-round/hashing-and-dictionaries.md,Basic,book,2026-12-22
+2409,How would you count words in a large text file?,Part 16. Coding round in C#,16-coding-round/hashing-and-dictionaries.md,Basic,book,2026-12-22
+2410,How do you know a problem fits a sliding window?,Part 16. Coding round in C#,16-coding-round/two-pointers-and-sliding-window.md,Mid,book,2026-12-22
+2411,Why is a while loop inside a for loop still O(n)?,Part 16. Coding round in C#,16-coding-round/two-pointers-and-sliding-window.md,Mid,book,2026-12-22
+2412,Two pointers or a dictionary for a pair sum?,Part 16. Coding round in C#,16-coding-round/two-pointers-and-sliding-window.md,Mid,book,2026-12-22
+2413,Stack memory and `Stack<T>`: are they the same?,Part 16. Coding round in C#,16-coding-round/stacks-and-queues.md,Mid,book,2026-12-22
+2414,Where do queues appear in real projects?,Part 16. Coding round in C#,16-coding-round/stacks-and-queues.md,Mid,book,2026-12-22
+2415,What is `PriorityQueue` and when did .NET add it?,Part 16. Coding round in C#,16-coding-round/stacks-and-queues.md,Mid,book,2026-12-22
+2416,How do you design a simple job queue in a web API?,Part 16. Coding round in C#,16-coding-round/stacks-and-queues.md,Mid,book,2026-12-22
+2417,When is a linked list better than a `List<T>`?,Part 16. Coding round in C#,16-coding-round/linked-lists.md,Mid,book,2026-12-22
+2418,Why is `LinkedList<T>` used in an LRU cache?,Part 16. Coding round in C#,16-coding-round/linked-lists.md,Mid,book,2026-12-22
+2419,What are the common pointer mistakes?,Part 16. Coding round in C#,16-coding-round/linked-lists.md,Mid,book,2026-12-22
+2420,Why do interviewers like linked list problems?,Part 16. Coding round in C#,16-coding-round/linked-lists.md,Mid,book,2026-12-22
+2421,DFS or BFS: how do you choose?,Part 16. Coding round in C#,16-coding-round/trees-and-graphs.md,Mid,book,2026-12-22
+2422,How do you store a graph in code?,Part 16. Coding round in C#,16-coding-round/trees-and-graphs.md,Mid,book,2026-12-22
+2423,Why can tree code fail on real data?,Part 16. Coding round in C#,16-coding-round/trees-and-graphs.md,Mid,book,2026-12-22
+2424,What two parts does every recursion need?,Part 16. Coding round in C#,16-coding-round/recursion-and-simple-dynamic-programming.md,Mid,book,2026-12-22
+2425,What is memoization?,Part 16. Coding round in C#,16-coding-round/recursion-and-simple-dynamic-programming.md,Mid,book,2026-12-22
+2426,When does a greedy choice work?,Part 16. Coding round in C#,16-coding-round/recursion-and-simple-dynamic-programming.md,Mid,book,2026-12-22
+2427,Where have you used recursion at work?,Part 16. Coding round in C#,16-coding-round/recursion-and-simple-dynamic-programming.md,Mid,book,2026-12-22
+2428,What is a stable sort and when does it matter?,Part 16. Coding round in C#,16-coding-round/sorting-and-searching.md,Mid,book,2026-12-22
+2429,How do you sort your own objects?,Part 16. Coding round in C#,16-coding-round/sorting-and-searching.md,Mid,book,2026-12-22
+2430,Where should sorting happen for a large table?,Part 16. Coding round in C#,16-coding-round/sorting-and-searching.md,Mid,book,2026-12-22
+2431,Can you write quicksort in words?,Part 16. Coding round in C#,16-coding-round/sorting-and-searching.md,Mid,book,2026-12-22
+2432,What happens in your sprint?,"Part 17. Behavioural, managerial and HR rounds",17-behavioural/agile-and-scrum.md,Mid,book,2026-12-22
+2433,What are story points?,"Part 17. Behavioural, managerial and HR rounds",17-behavioural/agile-and-scrum.md,Mid,book,2026-12-22
+2434,"What is velocity, and can you compare teams with it?","Part 17. Behavioural, managerial and HR rounds",17-behavioural/agile-and-scrum.md,Mid,book,2026-12-22
+2435,What is the difference between Definition of Done and acceptance criteria?,"Part 17. Behavioural, managerial and HR rounds",17-behavioural/agile-and-scrum.md,Mid,book,2026-12-22
+2436,An urgent bug arrives mid sprint. What do you do?,"Part 17. Behavioural, managerial and HR rounds",17-behavioural/agile-and-scrum.md,Mid,book,2026-12-22
+2437,"Scrum or Kanban, what is the difference?","Part 17. Behavioural, managerial and HR rounds",17-behavioural/agile-and-scrum.md,Mid,book,2026-12-22
+2438,What is done in a retrospective?,"Part 17. Behavioural, managerial and HR rounds",17-behavioural/agile-and-scrum.md,Mid,book,2026-12-22
+2439,How is your day different as a lead?,Part 18. Tech lead and architect rounds,18-lead-architect/what-changes-in-a-lead-level-interview.md,Senior,book,2026-12-22
+2440,How do you delegate?,Part 18. Tech lead and architect rounds,18-lead-architect/what-changes-in-a-lead-level-interview.md,Senior,book,2026-12-22
+2441,How do you keep quality when the team is under pressure?,Part 18. Tech lead and architect rounds,18-lead-architect/what-changes-in-a-lead-level-interview.md,Senior,book,2026-12-22
+2442,How do you resolve a fight over code style?,Part 18. Tech lead and architect rounds,18-lead-architect/what-changes-in-a-lead-level-interview.md,Senior,book,2026-12-22
+2443,Why should we hire you as a lead if you have not had the title?,Part 18. Tech lead and architect rounds,18-lead-architect/what-changes-in-a-lead-level-interview.md,Senior,book,2026-12-22
+2444,What do you look for in a code review?,Part 18. Tech lead and architect rounds,18-lead-architect/code-reviews-and-coding-standards.md,Senior,book,2026-12-22
+2445,How big should a pull request be?,Part 18. Tech lead and architect rounds,18-lead-architect/code-reviews-and-coding-standards.md,Senior,book,2026-12-22
+2446,How do you give feedback without upsetting people?,Part 18. Tech lead and architect rounds,18-lead-architect/code-reviews-and-coding-standards.md,Senior,book,2026-12-22
+2447,The author disagrees with your comment. What do you do?,Part 18. Tech lead and architect rounds,18-lead-architect/code-reviews-and-coding-standards.md,Senior,book,2026-12-22
+2448,How do you set coding standards for a team?,Part 18. Tech lead and architect rounds,18-lead-architect/code-reviews-and-coding-standards.md,Senior,book,2026-12-22
+2449,Reviews are slow. How do you fix it?,Part 18. Tech lead and architect rounds,18-lead-architect/code-reviews-and-coding-standards.md,Senior,book,2026-12-22
+2450,Can AI tools replace code review?,Part 18. Tech lead and architect rounds,18-lead-architect/code-reviews-and-coding-standards.md,Senior,book,2026-12-22
+2451,How do you help a junior who is stuck?,Part 18. Tech lead and architect rounds,18-lead-architect/mentoring-and-hiring.md,Senior,book,2026-12-22
+2452,How do you give feedback on a poor pull request?,Part 18. Tech lead and architect rounds,18-lead-architect/mentoring-and-hiring.md,Senior,book,2026-12-22
+2453,How do you hire for attitude and skill?,Part 18. Tech lead and architect rounds,18-lead-architect/mentoring-and-hiring.md,Senior,book,2026-12-22
+2454,A strong candidate does not know Angular well. Do you hire?,Part 18. Tech lead and architect rounds,18-lead-architect/mentoring-and-hiring.md,Senior,book,2026-12-22
+2455,How do you deal with a team member who is not improving?,Part 18. Tech lead and architect rounds,18-lead-architect/mentoring-and-hiring.md,Senior,book,2026-12-22
+2456,How do you share knowledge so it is not stuck with one person?,Part 18. Tech lead and architect rounds,18-lead-architect/mentoring-and-hiring.md,Senior,book,2026-12-22
+2457,How do you estimate a task?,Part 18. Tech lead and architect rounds,18-lead-architect/estimation-and-planning.md,Senior,book,2026-12-22
+2458,"What are story points, and why not hours?",Part 18. Tech lead and architect rounds,18-lead-architect/estimation-and-planning.md,Senior,book,2026-12-22
+2459,A manager wants the work in half the time. What do you say?,Part 18. Tech lead and architect rounds,18-lead-architect/estimation-and-planning.md,Senior,book,2026-12-22
+2460,Your estimate was wrong. What do you do?,Part 18. Tech lead and architect rounds,18-lead-architect/estimation-and-planning.md,Senior,book,2026-12-22
+2461,How do you plan a sprint?,Part 18. Tech lead and architect rounds,18-lead-architect/estimation-and-planning.md,Senior,book,2026-12-22
+2462,How do you estimate a migration from .NET Framework to modern .NET?,Part 18. Tech lead and architect rounds,18-lead-architect/estimation-and-planning.md,Senior,book,2026-12-22
+2463,How do you estimate with many unknowns?,Part 18. Tech lead and architect rounds,18-lead-architect/estimation-and-planning.md,Senior,book,2026-12-22
+2464,How do you handle work that depends on another team?,Part 18. Tech lead and architect rounds,18-lead-architect/estimation-and-planning.md,Senior,book,2026-12-22
+2465,What is the difference between a Sprint goal and a list of tickets?,Part 18. Tech lead and architect rounds,18-lead-architect/estimation-and-planning.md,Senior,book,2026-12-22
+2466,How much buffer do you keep?,Part 18. Tech lead and architect rounds,18-lead-architect/estimation-and-planning.md,Senior,book,2026-12-22
+2467,How do you estimate a bug?,Part 18. Tech lead and architect rounds,18-lead-architect/estimation-and-planning.md,Senior,book,2026-12-22
+2468,What is the first thing you do?,Part 18. Tech lead and architect rounds,18-lead-architect/leading-through-a-production-incident.md,Senior,book,2026-12-22
+2469,Roll back or fix forward?,Part 18. Tech lead and architect rounds,18-lead-architect/leading-through-a-production-incident.md,Senior,book,2026-12-22
+2470,How do you write a status update?,Part 18. Tech lead and architect rounds,18-lead-architect/leading-through-a-production-incident.md,Senior,book,2026-12-22
+2471,A senior developer keeps changing things without telling anyone. What do you do?,Part 18. Tech lead and architect rounds,18-lead-architect/leading-through-a-production-incident.md,Senior,book,2026-12-22
+2472,How do you stop it happening again?,Part 18. Tech lead and architect rounds,18-lead-architect/leading-through-a-production-incident.md,Senior,book,2026-12-22
+2473,How do you handle a client who is angry on the call?,Part 18. Tech lead and architect rounds,18-lead-architect/leading-through-a-production-incident.md,Senior,book,2026-12-22
+2474,What is an ADR?,Part 18. Tech lead and architect rounds,18-lead-architect/technical-decisions-and-adrs.md,Senior,book,2026-12-22
+2475,Which decisions need an ADR?,Part 18. Tech lead and architect rounds,18-lead-architect/technical-decisions-and-adrs.md,Senior,book,2026-12-22
+2476,How do you decide when the team disagrees?,Part 18. Tech lead and architect rounds,18-lead-architect/technical-decisions-and-adrs.md,Senior,book,2026-12-22
+2477,A past decision turned out wrong. What now?,Part 18. Tech lead and architect rounds,18-lead-architect/technical-decisions-and-adrs.md,Senior,book,2026-12-22
+2478,How do you make a decision with little information?,Part 18. Tech lead and architect rounds,18-lead-architect/technical-decisions-and-adrs.md,Senior,book,2026-12-22
+2479,How do you get others to follow a decision?,Part 18. Tech lead and architect rounds,18-lead-architect/technical-decisions-and-adrs.md,Senior,book,2026-12-22
+2480,How do you compare two options fairly?,Part 18. Tech lead and architect rounds,18-lead-architect/technical-decisions-and-adrs.md,Senior,book,2026-12-22
+2481,What makes an ADR useful after two years?,Part 18. Tech lead and architect rounds,18-lead-architect/technical-decisions-and-adrs.md,Senior,book,2026-12-22
+2482,How do you handle a decision made above you that you think is wrong?,Part 18. Tech lead and architect rounds,18-lead-architect/technical-decisions-and-adrs.md,Senior,book,2026-12-22
+2483,Who approves an ADR?,Part 18. Tech lead and architect rounds,18-lead-architect/technical-decisions-and-adrs.md,Senior,book,2026-12-22
+2484,The client wants a change late in the sprint. What do you do?,Part 18. Tech lead and architect rounds,18-lead-architect/talking-with-managers-clients-and-other-teams.md,Senior,book,2026-12-22
+2485,How do you explain technical debt to a manager?,Part 18. Tech lead and architect rounds,18-lead-architect/talking-with-managers-clients-and-other-teams.md,Senior,book,2026-12-22
+2486,You made a mistake that the client noticed. What do you say?,Part 18. Tech lead and architect rounds,18-lead-architect/talking-with-managers-clients-and-other-teams.md,Senior,book,2026-12-22
+2487,Two stakeholders want opposite things. What do you do?,Part 18. Tech lead and architect rounds,18-lead-architect/talking-with-managers-clients-and-other-teams.md,Senior,book,2026-12-22
+2488,How do you work with a team in another time zone?,Part 18. Tech lead and architect rounds,18-lead-architect/talking-with-managers-clients-and-other-teams.md,Senior,book,2026-12-22
+2489,Why this architecture and not something simpler?,Part 18. Tech lead and architect rounds,18-lead-architect/presenting-a-system-you-built.md,Senior,book,2026-12-22
+2490,What happens if the worker processes a message twice?,Part 18. Tech lead and architect rounds,18-lead-architect/presenting-a-system-you-built.md,Senior,book,2026-12-22
+2491,Where is the bottleneck?,Part 18. Tech lead and architect rounds,18-lead-architect/presenting-a-system-you-built.md,Senior,book,2026-12-22
+2492,What would you do differently?,Part 18. Tech lead and architect rounds,18-lead-architect/presenting-a-system-you-built.md,Senior,book,2026-12-22
+2493,How did you secure the download link?,Part 18. Tech lead and architect rounds,18-lead-architect/presenting-a-system-you-built.md,Senior,book,2026-12-22
+2494,SQL or NoSQL for a new module?,Part 18. Tech lead and architect rounds,18-lead-architect/choosing-technology.md,Senior,book,2026-12-22
+2495,Should we rewrite this .NET Framework app in modern .NET?,Part 18. Tech lead and architect rounds,18-lead-architect/choosing-technology.md,Senior,book,2026-12-22
+2496,How do you run a proof of concept?,Part 18. Tech lead and architect rounds,18-lead-architect/choosing-technology.md,Senior,book,2026-12-22
+2497,A developer wants to add a new library. What do you check?,Part 18. Tech lead and architect rounds,18-lead-architect/choosing-technology.md,Senior,book,2026-12-22
+2498,How do you say no to a popular tool?,Part 18. Tech lead and architect rounds,18-lead-architect/choosing-technology.md,Senior,book,2026-12-22
+2499,How do you decide between a modular monolith and microservices?,Part 18. Tech lead and architect rounds,18-lead-architect/choosing-technology.md,Senior,book,2026-12-22
+2500,NgRx or a service with signals for state?,Part 18. Tech lead and architect rounds,18-lead-architect/choosing-technology.md,Senior,book,2026-12-22
+2501,"App Service, containers or Azure Functions?",Part 18. Tech lead and architect rounds,18-lead-architect/choosing-technology.md,Senior,book,2026-12-22
+2502,How do you use AI tools in your daily work?,Part 18. Tech lead and architect rounds,18-lead-architect/using-ai-coding-assistants-at-work.md,Mid,book,2026-12-22
+2503,What risks do these tools bring?,Part 18. Tech lead and architect rounds,18-lead-architect/using-ai-coding-assistants-at-work.md,Mid,book,2026-12-22
+2504,How do you review AI-written code?,Part 18. Tech lead and architect rounds,18-lead-architect/using-ai-coding-assistants-at-work.md,Mid,book,2026-12-22
+2505,What data should you never give to such a tool?,Part 18. Tech lead and architect rounds,18-lead-architect/using-ai-coding-assistants-at-work.md,Mid,book,2026-12-22
+2506,"As a lead, how would you bring these tools into a team?",Part 18. Tech lead and architect rounds,18-lead-architect/using-ai-coding-assistants-at-work.md,Mid,book,2026-12-22
+2507,How do you write a good request to the tool?,Part 18. Tech lead and architect rounds,18-lead-architect/using-ai-coding-assistants-at-work.md,Mid,book,2026-12-22
+2508,What changes with tools that edit many files or run commands?,Part 18. Tech lead and architect rounds,18-lead-architect/using-ai-coding-assistants-at-work.md,Mid,book,2026-12-22
+2509,Where have these tools not helped you?,Part 18. Tech lead and architect rounds,18-lead-architect/using-ai-coding-assistants-at-work.md,Mid,book,2026-12-22
+2510,What is new in the latest .NET?,Part 19. Versions and what's new,19-versions/how-to-answer-what-s-new-questions.md,,book,2026-12-22
+2511,You work on an old version. How do you stay current?,Part 19. Versions and what's new,19-versions/how-to-answer-what-s-new-questions.md,,book,2026-12-22
+2512,What if you do not know the feature they ask about?,Part 19. Versions and what's new,19-versions/how-to-answer-what-s-new-questions.md,,book,2026-12-22
+2513,What is new in the latest Angular?,Part 19. Versions and what's new,19-versions/how-to-answer-what-s-new-questions.md,,book,2026-12-22
+2514,Which new feature would you not use yet?,Part 19. Versions and what's new,19-versions/how-to-answer-what-s-new-questions.md,,book,2026-12-22
+2515,How would you convince your team to upgrade?,Part 19. Versions and what's new,19-versions/how-to-answer-what-s-new-questions.md,,book,2026-12-22
+2516,Where do you read about new features?,Part 19. Versions and what's new,19-versions/how-to-answer-what-s-new-questions.md,,book,2026-12-22
+2517,What is the difference between the Framework version and the CLR version?,Part 19. Versions and what's new,19-versions/dotnet-framework-1-0-to-4-8-1-timeline.md,,book,2026-12-22
+2518,"If a server has 4.8, will an app built for 4.6.1 run?",Part 19. Versions and what's new,19-versions/dotnet-framework-1-0-to-4-8-1-timeline.md,,book,2026-12-22
+2519,How do you find the installed 4.x version on a server?,Part 19. Versions and what's new,19-versions/dotnet-framework-1-0-to-4-8-1-timeline.md,,book,2026-12-22
+2520,Why does IIS show v4.0 when 4.8 is installed?,Part 19. Versions and what's new,19-versions/dotnet-framework-1-0-to-4-8-1-timeline.md,,book,2026-12-22
+2521,Is .NET Framework 4.8 going away soon?,Part 19. Versions and what's new,19-versions/dotnet-framework-1-0-to-4-8-1-timeline.md,,book,2026-12-22
+2522,What arrived in .NET Framework 3.0?,Part 19. Versions and what's new,19-versions/dotnet-framework-1-0-to-4-8-1-timeline.md,,book,2026-12-22
+2523,Why is 4.6.2 worth knowing right now?,Part 19. Versions and what's new,19-versions/dotnet-framework-1-0-to-4-8-1-timeline.md,,book,2026-12-22
+2524,How would you move an app from 4.6.1 to 4.8?,Part 19. Versions and what's new,19-versions/dotnet-framework-4-5-to-4-8-what-changed.md,,book,2026-12-22
+2525,Why did some apps fail to call APIs that need TLS 1.2?,Part 19. Versions and what's new,19-versions/dotnet-framework-4-5-to-4-8-what-changed.md,,book,2026-12-22
+2526,Does upgrading to 4.8 give you new C# features?,Part 19. Versions and what's new,19-versions/dotnet-framework-4-5-to-4-8-what-changed.md,,book,2026-12-22
+2527,What is the difference between `targetFramework` in `compilation` and in `httpRuntime`?,Part 19. Versions and what's new,19-versions/dotnet-framework-4-5-to-4-8-what-changed.md,,book,2026-12-22
+2528,Why is `QueueBackgroundWorkItem` not enough for payments?,Part 19. Versions and what's new,19-versions/dotnet-framework-4-5-to-4-8-what-changed.md,,book,2026-12-22
+2529,What could break when you move from 4.6.1 to 4.8?,Part 19. Versions and what's new,19-versions/dotnet-framework-4-5-to-4-8-what-changed.md,,book,2026-12-22
+2530,What is binding redirect trouble?,Part 19. Versions and what's new,19-versions/dotnet-framework-4-5-to-4-8-what-changed.md,,book,2026-12-22
+2531,Why did Microsoft create .NET Core?,Part 19. Versions and what's new,19-versions/dotnet-core-1-0-to-3-1.md,,book,2026-12-22
+2532,What did the Framework have that .NET Core did not?,Part 19. Versions and what's new,19-versions/dotnet-core-1-0-to-3-1.md,,book,2026-12-22
+2533,"What is .NET Standard, and do you need it today?",Part 19. Versions and what's new,19-versions/dotnet-core-1-0-to-3-1.md,,book,2026-12-22
+2534,Why use `IHttpClientFactory`?,Part 19. Versions and what's new,19-versions/dotnet-core-1-0-to-3-1.md,,book,2026-12-22
+2535,What changed with JSON in 3.0?,Part 19. Versions and what's new,19-versions/dotnet-core-1-0-to-3-1.md,,book,2026-12-22
+2536,"What is Kestrel, and why put a proxy in front?",Part 19. Versions and what's new,19-versions/dotnet-core-1-0-to-3-1.md,,book,2026-12-22
+2537,What is a Worker Service?,Part 19. Versions and what's new,19-versions/dotnet-core-1-0-to-3-1.md,,book,2026-12-22
+2538,Why is there no .NET Core 4?,Part 19. Versions and what's new,19-versions/dotnet-5.md,,book,2026-12-22
+2539,What is a record?,Part 19. Versions and what's new,19-versions/dotnet-5.md,,book,2026-12-22
+2540,Should a team still run .NET 5?,Part 19. Versions and what's new,19-versions/dotnet-5.md,,book,2026-12-22
+2541,"What is a split query, and when does it hurt?",Part 19. Versions and what's new,19-versions/dotnet-5.md,,book,2026-12-22
+2542,Why did string comparison change for some apps in .NET 5?,Part 19. Versions and what's new,19-versions/dotnet-5.md,,book,2026-12-22
+2543,What was new in Entity Framework Core 5?,Part 19. Versions and what's new,19-versions/dotnet-5.md,,book,2026-12-22
+2544,Can a .NET 5 app share code with a .NET Framework app?,Part 19. Versions and what's new,19-versions/dotnet-5.md,,book,2026-12-22
+2545,You still have a .NET 5 service. Plan the upgrade.,Part 19. Versions and what's new,19-versions/dotnet-5.md,,book,2026-12-22
+2546,Where did `Startup.cs` go?,Part 19. Versions and what's new,19-versions/dotnet-6.md,,book,2026-12-22
+2547,Minimal API or controllers?,Part 19. Versions and what's new,19-versions/dotnet-6.md,,book,2026-12-22
+2548,What is a temporal table?,Part 19. Versions and what's new,19-versions/dotnet-6.md,,book,2026-12-22
+2549,What problem does `DateOnly` solve?,Part 19. Versions and what's new,19-versions/dotnet-6.md,,book,2026-12-22
+2550,What are global using directives?,Part 19. Versions and what's new,19-versions/dotnet-6.md,,book,2026-12-22
+2551,What is a migration bundle?,Part 19. Versions and what's new,19-versions/dotnet-6.md,,book,2026-12-22
+2552,How do you keep minimal API code tidy?,Part 19. Versions and what's new,19-versions/dotnet-6.md,,book,2026-12-22
+2553,"What is Hot Reload, and what can it not do?",Part 19. Versions and what's new,19-versions/dotnet-6.md,,book,2026-12-22
+2554,What do `ExecuteUpdate` and `ExecuteDelete` solve?,Part 19. Versions and what's new,19-versions/dotnet-7.md,,book,2026-12-22
+2555,What is rate limiting?,Part 19. Versions and what's new,19-versions/dotnet-7.md,,book,2026-12-22
+2556,Why would a team skip .NET 7?,Part 19. Versions and what's new,19-versions/dotnet-7.md,,book,2026-12-22
+2557,When is `ExecuteUpdate` the wrong choice?,Part 19. Versions and what's new,19-versions/dotnet-7.md,,book,2026-12-22
+2558,What is output caching?,Part 19. Versions and what's new,19-versions/dotnet-7.md,,book,2026-12-22
+2559,What is an endpoint filter?,Part 19. Versions and what's new,19-versions/dotnet-7.md,,book,2026-12-22
+2560,A connection stopped working after an EF Core 7 upgrade. Why?,Part 19. Versions and what's new,19-versions/dotnet-7.md,,book,2026-12-22
+2561,What does Native AOT give and what does it cost?,Part 19. Versions and what's new,19-versions/dotnet-7.md,,book,2026-12-22
+2562,What are keyed services?,Part 19. Versions and what's new,19-versions/dotnet-8.md,,book,2026-12-22
+2563,What does `IExceptionHandler` do?,Part 19. Versions and what's new,19-versions/dotnet-8.md,,book,2026-12-22
+2564,Your app is on .NET 8. What now?,Part 19. Versions and what's new,19-versions/dotnet-8.md,,book,2026-12-22
+2565,Why did my container stop answering after moving to .NET 8?,Part 19. Versions and what's new,19-versions/dotnet-8.md,,book,2026-12-22
+2566,What is a primary constructor on a class?,Part 19. Versions and what's new,19-versions/dotnet-8.md,,book,2026-12-22
+2567,EF Core 8 broke a `Contains` query on an old database. What happened?,Part 19. Versions and what's new,19-versions/dotnet-8.md,,book,2026-12-22
+2568,What are frozen collections?,Part 19. Versions and what's new,19-versions/dotnet-8.md,,book,2026-12-22
+2569,How would you test code that depends on today's date?,Part 19. Versions and what's new,19-versions/dotnet-8.md,,book,2026-12-22
+2570,What problem does `HybridCache` solve?,Part 19. Versions and what's new,19-versions/dotnet-9.md,,book,2026-12-22
+2571,Where did Swagger go in new projects?,Part 19. Versions and what's new,19-versions/dotnet-9.md,,book,2026-12-22
+2572,Why use version 7 GUIDs?,Part 19. Versions and what's new,19-versions/dotnet-9.md,,book,2026-12-22
+2573,Why is `BinaryFormatter` dangerous?,Part 19. Versions and what's new,19-versions/dotnet-9.md,,book,2026-12-22
+2574,What does `Task.WhenEach` change?,Part 19. Versions and what's new,19-versions/dotnet-9.md,,book,2026-12-22
+2575,What changed in `lock` with C# 13?,Part 19. Versions and what's new,19-versions/dotnet-9.md,,book,2026-12-22
+2576,How would you move from .NET 9 to .NET 10?,Part 19. Versions and what's new,19-versions/dotnet-9.md,,book,2026-12-22
+2577,What did LINQ gain in .NET 9?,Part 19. Versions and what's new,19-versions/dotnet-9.md,,book,2026-12-22
+2578,Why pick .NET 10 over .NET 11?,Part 19. Versions and what's new,19-versions/dotnet-10.md,,book,2026-12-22
+2579,What are extension members?,Part 19. Versions and what's new,19-versions/dotnet-10.md,,book,2026-12-22
+2580,What are named query filters for?,Part 19. Versions and what's new,19-versions/dotnet-10.md,,book,2026-12-22
+2581,What is a file-based app?,Part 19. Versions and what's new,19-versions/dotnet-10.md,,book,2026-12-22
+2582,How do you write a left join in LINQ now?,Part 19. Versions and what's new,19-versions/dotnet-10.md,,book,2026-12-22
+2583,What does the `field` keyword give you?,Part 19. Versions and what's new,19-versions/dotnet-10.md,,book,2026-12-22
+2584,What is passkey support in Identity?,Part 19. Versions and what's new,19-versions/dotnet-10.md,,book,2026-12-22
+2585,What would make you delay a move to .NET 10?,Part 19. Versions and what's new,19-versions/dotnet-10.md,,book,2026-12-22
+2586,What is a union type?,Part 19. Versions and what's new,19-versions/dotnet-11.md,,book,2026-12-22
+2587,What is a closed hierarchy?,Part 19. Versions and what's new,19-versions/dotnet-11.md,,book,2026-12-22
+2588,What should you check before upgrading to .NET 11?,Part 19. Versions and what's new,19-versions/dotnet-11.md,,book,2026-12-22
+2589,What is runtime async?,Part 19. Versions and what's new,19-versions/dotnet-11.md,,book,2026-12-22
+2590,What is new for CSRF protection?,Part 19. Versions and what's new,19-versions/dotnet-11.md,,book,2026-12-22
+2591,What changes for SQL Server users of EF Core 11?,Part 19. Versions and what's new,19-versions/dotnet-11.md,,book,2026-12-22
+2592,Would you use unions in a public library today?,Part 19. Versions and what's new,19-versions/dotnet-11.md,,book,2026-12-22
+2593,Which C# version does your project use?,Part 19. Versions and what's new,19-versions/csharp-versions-timeline.md,,book,2026-12-22
+2594,Which C# version added `async` and `await`?,Part 19. Versions and what's new,19-versions/csharp-versions-timeline.md,,book,2026-12-22
+2595,Which version added LINQ?,Part 19. Versions and what's new,19-versions/csharp-versions-timeline.md,,book,2026-12-22
+2596,"Which version added records, and why do they matter?",Part 19. Versions and what's new,19-versions/csharp-versions-timeline.md,,book,2026-12-22
+2597,What is the difference between a compiler feature and a runtime feature?,Part 19. Versions and what's new,19-versions/csharp-versions-timeline.md,,book,2026-12-22
+2598,Your library is used by Framework and .NET 10 apps. Which features can you use?,Part 19. Versions and what's new,19-versions/csharp-versions-timeline.md,,book,2026-12-22
+2599,Why did C# add nullable reference types so late?,Part 19. Versions and what's new,19-versions/csharp-versions-timeline.md,,book,2026-12-22
+2600,Which three versions changed daily work the most?,Part 19. Versions and what's new,19-versions/csharp-versions-timeline.md,,book,2026-12-22
+2601,What did generics fix?,Part 19. Versions and what's new,19-versions/csharp-2-to-6.md,,book,2026-12-22
+2602,What are extension methods?,Part 19. Versions and what's new,19-versions/csharp-2-to-6.md,,book,2026-12-22
+2603,What does `nameof` give you?,Part 19. Versions and what's new,19-versions/csharp-2-to-6.md,,book,2026-12-22
+2604,What is deferred execution?,Part 19. Versions and what's new,19-versions/csharp-2-to-6.md,,book,2026-12-22
+2605,What is the danger of optional parameters in a shared library?,Part 19. Versions and what's new,19-versions/csharp-2-to-6.md,,book,2026-12-22
+2606,When would you use `dynamic`?,Part 19. Versions and what's new,19-versions/csharp-2-to-6.md,,book,2026-12-22
+2607,"What is an exception filter, and why is it better than catch and rethrow?",Part 19. Versions and what's new,19-versions/csharp-2-to-6.md,,book,2026-12-22
+2608,Tuple or a class: when do you use which?,Part 19. Versions and what's new,19-versions/csharp-7-x.md,,book,2026-12-22
+2609,What does `async Main` help with?,Part 19. Versions and what's new,19-versions/csharp-7-x.md,,book,2026-12-22
+2610,What can you not use on C# 7.3?,Part 19. Versions and what's new,19-versions/csharp-7-x.md,,book,2026-12-22
+2611,"What is the difference between `Tuple<T1,T2>` and `(T1, T2)`?",Part 19. Versions and what's new,19-versions/csharp-7-x.md,,book,2026-12-22
+2612,What is pattern matching with `when`?,Part 19. Versions and what's new,19-versions/csharp-7-x.md,,book,2026-12-22
+2613,What does `private protected` mean?,Part 19. Versions and what's new,19-versions/csharp-7-x.md,,book,2026-12-22
+2614,"What is `out var`, and why is it nicer?",Part 19. Versions and what's new,19-versions/csharp-7-x.md,,book,2026-12-22
+2615,Why is a local function sometimes better than a lambda?,Part 19. Versions and what's new,19-versions/csharp-7-x.md,,book,2026-12-22
+2616,What do nullable reference types do?,Part 19. Versions and what's new,19-versions/csharp-8-to-10.md,,book,2026-12-22
+2617,What is the difference between a class and a record?,Part 19. Versions and what's new,19-versions/csharp-8-to-10.md,,book,2026-12-22
+2618,What is an async stream?,Part 19. Versions and what's new,19-versions/csharp-8-to-10.md,,book,2026-12-22
+2619,What is a switch expression?,Part 19. Versions and what's new,19-versions/csharp-8-to-10.md,,book,2026-12-22
+2620,What does `init` do?,Part 19. Versions and what's new,19-versions/csharp-8-to-10.md,,book,2026-12-22
+2621,What is a default interface method?,Part 19. Versions and what's new,19-versions/csharp-8-to-10.md,,book,2026-12-22
+2622,Why are records a poor fit for EF Core entities?,Part 19. Versions and what's new,19-versions/csharp-8-to-10.md,,book,2026-12-22
+2623,Does `string name` guarantee the value is not null?,Part 19. Versions and what's new,19-versions/csharp-8-to-10.md,,book,2026-12-22
+2624,What does `required` do?,Part 19. Versions and what's new,19-versions/csharp-11-and-later.md,,book,2026-12-22
+2625,What is a primary constructor?,Part 19. Versions and what's new,19-versions/csharp-11-and-later.md,,book,2026-12-22
+2626,Which newer feature would help your team most?,Part 19. Versions and what's new,19-versions/csharp-11-and-later.md,,book,2026-12-22
+2627,What is a list pattern?,Part 19. Versions and what's new,19-versions/csharp-11-and-later.md,,book,2026-12-22
+2628,What is a partial property?,Part 19. Versions and what's new,19-versions/csharp-11-and-later.md,,book,2026-12-22
+2629,How are a union and a closed class different?,Part 19. Versions and what's new,19-versions/csharp-11-and-later.md,,book,2026-12-22
+2630,What are static abstract members used for?,Part 19. Versions and what's new,19-versions/csharp-11-and-later.md,,book,2026-12-22
+2631,Can you use these features on .NET Framework 4.8?,Part 19. Versions and what's new,19-versions/csharp-11-and-later.md,,book,2026-12-22
+2632,What is the difference between ASP.NET and ASP.NET Core?,Part 19. Versions and what's new,19-versions/aspdotnet-history.md,,book,2026-12-22
+2633,Why did Microsoft create MVC when Web Forms existed?,Part 19. Versions and what's new,19-versions/aspdotnet-history.md,,book,2026-12-22
+2634,When did Web API and MVC become one?,Part 19. Versions and what's new,19-versions/aspdotnet-history.md,,book,2026-12-22
+2635,"What is OWIN, and why did it matter?",Part 19. Versions and what's new,19-versions/aspdotnet-history.md,,book,2026-12-22
+2636,What happened to `HttpContext.Current`?,Part 19. Versions and what's new,19-versions/aspdotnet-history.md,,book,2026-12-22
+2637,Where did `web.config` settings go?,Part 19. Versions and what's new,19-versions/aspdotnet-history.md,,book,2026-12-22
+2638,"What is Blazor, and where does it fit?",Part 19. Versions and what's new,19-versions/aspdotnet-history.md,,book,2026-12-22
+2639,Can ASP.NET Core run on .NET Framework?,Part 19. Versions and what's new,19-versions/aspdotnet-history.md,,book,2026-12-22
+2640,What are the main differences between EF 6 and EF Core?,Part 19. Versions and what's new,19-versions/entity-framework-history.md,,book,2026-12-22
+2641,Why did a query that worked in EF Core 2 fail in EF Core 3?,Part 19. Versions and what's new,19-versions/entity-framework-history.md,,book,2026-12-22
+2642,Is EF 6 dead?,Part 19. Versions and what's new,19-versions/entity-framework-history.md,,book,2026-12-22
+2643,"What is the difference between Database First, Model First and Code First?",Part 19. Versions and what's new,19-versions/entity-framework-history.md,,book,2026-12-22
+2644,Why does an entity's navigation property come back empty after a move to EF Core?,Part 19. Versions and what's new,19-versions/entity-framework-history.md,,book,2026-12-22
+2645,What are complex types?,Part 19. Versions and what's new,19-versions/entity-framework-history.md,,book,2026-12-22
+2646,How would you move from EF6 to EF Core?,Part 19. Versions and what's new,19-versions/entity-framework-history.md,,book,2026-12-22
+2647,Why check the SQL after an EF Core upgrade?,Part 19. Versions and what's new,19-versions/entity-framework-history.md,,book,2026-12-22
+2648,Why did Angular not stay compatible with AngularJS?,Part 19. Versions and what's new,19-versions/angularjs-to-angular-2-why-the-rewrite.md,,book,2026-12-22
+2649,What is the difference between AngularJS and Angular?,Part 19. Versions and what's new,19-versions/angularjs-to-angular-2-why-the-rewrite.md,,book,2026-12-22
+2650,How would you plan a migration from AngularJS?,Part 19. Versions and what's new,19-versions/angularjs-to-angular-2-why-the-rewrite.md,,book,2026-12-22
+2651,"What is the digest cycle, and why is it slow on big pages?",Part 19. Versions and what's new,19-versions/angularjs-to-angular-2-why-the-rewrite.md,,book,2026-12-22
+2652,"What is a component in AngularJS 1.5, and why did it help migration?",Part 19. Versions and what's new,19-versions/angularjs-to-angular-2-why-the-rewrite.md,,book,2026-12-22
+2653,What does `ngUpgrade` let you do?,Part 19. Versions and what's new,19-versions/angularjs-to-angular-2-why-the-rewrite.md,,book,2026-12-22
+2654,Why did Angular choose TypeScript?,Part 19. Versions and what's new,19-versions/angularjs-to-angular-2-why-the-rewrite.md,,book,2026-12-22
+2655,Your client wants to keep AngularJS for two more years. What do you say?,Part 19. Versions and what's new,19-versions/angularjs-to-angular-2-why-the-rewrite.md,,book,2026-12-22
+2656,What is Ivy?,Part 19. Versions and what's new,19-versions/angular-2-to-14.md,,book,2026-12-22
+2657,How do you upgrade an old Angular app?,Part 19. Versions and what's new,19-versions/angular-2-to-14.md,,book,2026-12-22
+2658,What did typed forms give you?,Part 19. Versions and what's new,19-versions/angular-2-to-14.md,,book,2026-12-22
+2659,What did `providedIn: 'root'` change?,Part 19. Versions and what's new,19-versions/angular-2-to-14.md,,book,2026-12-22
+2660,What did AOT change for you?,Part 19. Versions and what's new,19-versions/angular-2-to-14.md,,book,2026-12-22
+2661,"What is lazy loading, and how do you check it works?",Part 19. Versions and what's new,19-versions/angular-2-to-14.md,,book,2026-12-22
+2662,What did version 14 add that changed daily code?,Part 19. Versions and what's new,19-versions/angular-2-to-14.md,,book,2026-12-22
+2663,You inherit an Angular 8 app. What is your first week?,Part 19. Versions and what's new,19-versions/angular-2-to-14.md,,book,2026-12-22
+2664,What was the main change in Angular 15?,Part 19. Versions and what's new,19-versions/angular-15.md,,book,2026-12-22
+2665,Why use functional guards?,Part 19. Versions and what's new,19-versions/angular-15.md,,book,2026-12-22
+2666,What is the directive composition API?,Part 19. Versions and what's new,19-versions/angular-15.md,,book,2026-12-22
+2667,How do you lazy load a standalone component?,Part 19. Versions and what's new,19-versions/angular-15.md,,book,2026-12-22
+2668,How is a functional interceptor registered?,Part 19. Versions and what's new,19-versions/angular-15.md,,book,2026-12-22
+2669,What did `NgOptimizedImage` add?,Part 19. Versions and what's new,19-versions/angular-15.md,,book,2026-12-22
+2670,Do you still need `NgModule` anywhere after 15?,Part 19. Versions and what's new,19-versions/angular-15.md,,book,2026-12-22
+2671,"What are signals, and why did Angular add them?",Part 19. Versions and what's new,19-versions/angular-16.md,,book,2026-12-22
+2672,What is hydration?,Part 19. Versions and what's new,19-versions/angular-16.md,,book,2026-12-22
+2673,How do you stop memory leaks from subscriptions now?,Part 19. Versions and what's new,19-versions/angular-16.md,,book,2026-12-22
+2674,"What is `computed`, and when does it run?",Part 19. Versions and what's new,19-versions/angular-16.md,,book,2026-12-22
+2675,What does `withComponentInputBinding` save you?,Part 19. Versions and what's new,19-versions/angular-16.md,,book,2026-12-22
+2676,Why did the removal of `ngcc` matter?,Part 19. Versions and what's new,19-versions/angular-16.md,,book,2026-12-22
+2677,What can break SSR when you turn hydration on?,Part 19. Versions and what's new,19-versions/angular-16.md,,book,2026-12-22
+2678,Should a team on 16 move now?,Part 19. Versions and what's new,19-versions/angular-16.md,,book,2026-12-22
+2679,Why is the new control flow better than `*ngFor`?,Part 19. Versions and what's new,19-versions/angular-17.md,,book,2026-12-22
+2680,What does `@defer` do?,Part 19. Versions and what's new,19-versions/angular-17.md,,book,2026-12-22
+2681,What changed in the build?,Part 19. Versions and what's new,19-versions/angular-17.md,,book,2026-12-22
+2682,What should you track in `@for`?,Part 19. Versions and what's new,19-versions/angular-17.md,,book,2026-12-22
+2683,When would `@defer` not help?,Part 19. Versions and what's new,19-versions/angular-17.md,,book,2026-12-22
+2684,What changed for the deployment pipeline?,Part 19. Versions and what's new,19-versions/angular-17.md,,book,2026-12-22
+2685,Can old and new control flow live together?,Part 19. Versions and what's new,19-versions/angular-17.md,,book,2026-12-22
+2686,What is zoneless change detection?,Part 19. Versions and what's new,19-versions/angular-18.md,,book,2026-12-22
+2687,Why prefer `provideHttpClient` to `HttpClientModule`?,Part 19. Versions and what's new,19-versions/angular-18.md,,book,2026-12-22
+2688,What is event replay?,Part 19. Versions and what's new,19-versions/angular-18.md,,book,2026-12-22
+2689,What does `@let` solve?,Part 19. Versions and what's new,19-versions/angular-18.md,,book,2026-12-22
+2690,How would you test a component for zoneless readiness?,Part 19. Versions and what's new,19-versions/angular-18.md,,book,2026-12-22
+2691,Why did the team move away from Zone.js?,Part 19. Versions and what's new,19-versions/angular-18.md,,book,2026-12-22
+2692,Should new code still use `HttpClientModule`?,Part 19. Versions and what's new,19-versions/angular-18.md,,book,2026-12-22
+2693,What is fallback content in `ng-content`?,Part 19. Versions and what's new,19-versions/angular-18.md,,book,2026-12-22
+2694,"What does ""standalone by default"" mean for an old project?",Part 19. Versions and what's new,19-versions/angular-19.md,,book,2026-12-22
+2695,When would you use `linkedSignal`?,Part 19. Versions and what's new,19-versions/angular-19.md,,book,2026-12-22
+2696,What are signal inputs?,Part 19. Versions and what's new,19-versions/angular-19.md,,book,2026-12-22
+2697,What is `model()`?,Part 19. Versions and what's new,19-versions/angular-19.md,,book,2026-12-22
+2698,What is incremental hydration?,Part 19. Versions and what's new,19-versions/angular-19.md,,book,2026-12-22
+2699,What is render mode per route?,Part 19. Versions and what's new,19-versions/angular-19.md,,book,2026-12-22
+2700,Would you use `resource` for saving data?,Part 19. Versions and what's new,19-versions/angular-19.md,,book,2026-12-22
+2701,What is a safe migration path to signal inputs?,Part 19. Versions and what's new,19-versions/angular-19.md,,book,2026-12-22
+2702,Are `*ngIf` and `*ngFor` still usable?,Part 19. Versions and what's new,19-versions/angular-20.md,,book,2026-12-22
+2703,What is `toSignal`?,Part 19. Versions and what's new,19-versions/angular-20.md,,book,2026-12-22
+2704,Is zoneless ready for production?,Part 19. Versions and what's new,19-versions/angular-20.md,,book,2026-12-22
+2705,When should you use `effect`?,Part 19. Versions and what's new,19-versions/angular-20.md,,book,2026-12-22
+2706,Why are `*ngIf` and `*ngFor` deprecated?,Part 19. Versions and what's new,19-versions/angular-20.md,,book,2026-12-22
+2707,What changed about file names?,Part 19. Versions and what's new,19-versions/angular-20.md,,book,2026-12-22
+2708,What replaces `@angular/animations` for simple effects?,Part 19. Versions and what's new,19-versions/angular-20.md,,book,2026-12-22
+2709,How would you move a team from Angular 20 to 22?,Part 19. Versions and what's new,19-versions/angular-20.md,,book,2026-12-22
+2710,What changes for an existing app when you upgrade to 21?,Part 19. Versions and what's new,19-versions/angular-21.md,,book,2026-12-22
+2711,Would you use Signal Forms in production on version 21?,Part 19. Versions and what's new,19-versions/angular-21.md,,book,2026-12-22
+2712,Why did the team pick Vitest?,Part 19. Versions and what's new,19-versions/angular-21.md,,book,2026-12-22
+2713,What is Angular Aria?,Part 19. Versions and what's new,19-versions/angular-21.md,,book,2026-12-22
+2714,How would you check that a zoneless app updates the screen?,Part 19. Versions and what's new,19-versions/angular-21.md,,book,2026-12-22
+2715,What happens to tests that use `fakeAsync`?,Part 19. Versions and what's new,19-versions/angular-21.md,,book,2026-12-22
+2716,Why keep reactive forms for now?,Part 19. Versions and what's new,19-versions/angular-21.md,,book,2026-12-22
+2717,What should you say about AI tooling in the CLI?,Part 19. Versions and what's new,19-versions/angular-21.md,,book,2026-12-22
+2718,What does the `OnPush` default change?,Part 19. Versions and what's new,19-versions/angular-22.md,,book,2026-12-22
+2719,What should you check before upgrading to 22?,Part 19. Versions and what's new,19-versions/angular-22.md,,book,2026-12-22
+2720,When would you use `httpResource` instead of `HttpClient`?,Part 19. Versions and what's new,19-versions/angular-22.md,,book,2026-12-22
+2721,A screen stopped updating after the upgrade to 22. Where do you look?,Part 19. Versions and what's new,19-versions/angular-22.md,,book,2026-12-22
+2722,What can the template `?.` change break?,Part 19. Versions and what's new,19-versions/angular-22.md,,book,2026-12-22
+2723,How do you handle upload progress in 22?,Part 19. Versions and what's new,19-versions/angular-22.md,,book,2026-12-22
+2724,What would you tell a manager about upgrading to 22?,Part 19. Versions and what's new,19-versions/angular-22.md,,book,2026-12-22
+2725,What is `injectAsync` for?,Part 19. Versions and what's new,19-versions/angular-22.md,,book,2026-12-22
+2726,What replaced `toPromise()`?,Part 19. Versions and what's new,19-versions/typescript-and-rxjs-versions-that-matter.md,,book,2026-12-22
+2727,What is the difference between `any` and `unknown`?,Part 19. Versions and what's new,19-versions/typescript-and-rxjs-versions-that-matter.md,,book,2026-12-22
+2728,Why can you not just install the newest TypeScript in an Angular app?,Part 19. Versions and what's new,19-versions/typescript-and-rxjs-versions-that-matter.md,,book,2026-12-22
+2729,What does `satisfies` do?,Part 19. Versions and what's new,19-versions/typescript-and-rxjs-versions-that-matter.md,,book,2026-12-22
+2730,What do TypeScript types not do?,Part 19. Versions and what's new,19-versions/typescript-and-rxjs-versions-that-matter.md,,book,2026-12-22
+2731,What changed in TypeScript 6.0 that could break a build?,Part 19. Versions and what's new,19-versions/typescript-and-rxjs-versions-that-matter.md,,book,2026-12-22
+2732,Which RxJS mistake do you see most?,Part 19. Versions and what's new,19-versions/typescript-and-rxjs-versions-that-matter.md,,book,2026-12-22
+2733,Do signals replace RxJS in your app?,Part 19. Versions and what's new,19-versions/typescript-and-rxjs-versions-that-matter.md,,book,2026-12-22
+2734,"Which SQL Server version do you use, and what did it give you?",Part 19. Versions and what's new,19-versions/sql-server-versions.md,,book,2026-12-22
+2735,What is the compatibility level?,Part 19. Versions and what's new,19-versions/sql-server-versions.md,,book,2026-12-22
+2736,What is new in SQL Server 2025?,Part 19. Versions and what's new,19-versions/sql-server-versions.md,,book,2026-12-22
+2737,Your server is SQL Server 2016. What do you tell the manager?,Part 19. Versions and what's new,19-versions/sql-server-versions.md,,book,2026-12-22
+2738,What is Parameter Sensitive Plan optimisation?,Part 19. Versions and what's new,19-versions/sql-server-versions.md,,book,2026-12-22
+2739,What is Intelligent Query Processing?,Part 19. Versions and what's new,19-versions/sql-server-versions.md,,book,2026-12-22
+2740,How is Azure SQL Database different from SQL Server on a virtual machine?,Part 19. Versions and what's new,19-versions/sql-server-versions.md,,book,2026-12-22
+2741,What is a temporal table used for?,Part 19. Versions and what's new,19-versions/sql-server-versions.md,,book,2026-12-22

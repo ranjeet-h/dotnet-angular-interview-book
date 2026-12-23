@@ -91,9 +91,11 @@ The document reads in one call, with no join. But nothing stops a line from poin
 -- SQL Server 2016 and later
 ALTER TABLE dbo.Products ADD Attributes NVARCHAR(MAX) NULL
     CONSTRAINT CK_Products_Attributes CHECK (ISJSON(Attributes) = 1);
+GO   -- new columns are visible only to the next batch
 
 -- Index one JSON field through a computed column, so this filter can seek
 ALTER TABLE dbo.Products ADD RamGb AS CAST(JSON_VALUE(Attributes, '$.ramGb') AS INT);
+GO
 CREATE INDEX IX_Products_RamGb ON dbo.Products(RamGb);
 
 SELECT Id, Name FROM dbo.Products WHERE RamGb = 8;

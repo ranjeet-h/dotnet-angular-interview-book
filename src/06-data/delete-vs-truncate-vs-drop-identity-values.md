@@ -211,9 +211,9 @@ For many rows at once, use the `OUTPUT` clause. It returns every new id, not jus
 
 ```sql
 BEGIN TRAN;
-INSERT INTO dbo.Demo (Name) VALUES ('X');   -- gets Id 5
+INSERT INTO dbo.Demo (Name) VALUES ('X');   -- say the last Id was 1: X takes Id 2
 ROLLBACK;
-INSERT INTO dbo.Demo (Name) VALUES ('Y');   -- gets Id 6; 5 is never reused
+INSERT INTO dbo.Demo (Name) VALUES ('Y');   -- Y gets Id 3; 2 is never reused
 ```
 
 Sometimes the business needs a gap-free number, like an invoice series with no missing numbers. Do not use identity for that. Keep a separate counter table and update it inside the same transaction as the invoice insert. That costs some speed, because inserts must wait for the counter row.

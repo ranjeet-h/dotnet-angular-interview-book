@@ -94,6 +94,7 @@ FROM dbo.Orders AS o                               -- two-part names are require
 GROUP BY o.OrderDate;
 GO
 CREATE UNIQUE CLUSTERED INDEX IX_vDailySales ON dbo.vDailySales (OrderDate); -- this stores the data
+GO   -- the index must exist before a query can use the NOEXPAND hint
 
 -- Standard edition: ask for the stored data with NOEXPAND, or SQL Server reads the base table.
 SELECT TotalAmount FROM dbo.vDailySales WITH (NOEXPAND) WHERE OrderDate = '2026-12-01';

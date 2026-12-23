@@ -79,7 +79,9 @@ CREATE TABLE dbo.Users
 );
 
 -- To change a column you must drop and re-create the indexes and constraints that use it first
+ALTER TABLE dbo.Users DROP CONSTRAINT UQ_Users_Email;
 ALTER TABLE dbo.Users ALTER COLUMN Email NVARCHAR(256) COLLATE Latin1_General_CS_AS NOT NULL;
+ALTER TABLE dbo.Users ADD CONSTRAINT UQ_Users_Email UNIQUE (Email);
 ```
 
 In EF Core 5 and later, you can set the collation from C#:

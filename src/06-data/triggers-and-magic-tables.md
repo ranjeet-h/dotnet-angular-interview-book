@@ -139,6 +139,7 @@ modelBuilder.Entity<Product>()
 They have the same columns as the table the trigger is on. You can read them, but you cannot change them. They are also available in the `OUTPUT` clause of `INSERT`, `UPDATE`, `DELETE` and `MERGE`, outside triggers:
 
 ```sql
+-- This form fails if the table has an enabled trigger. Then use OUTPUT ... INTO a table.
 UPDATE dbo.Products SET Price = Price * 1.10
 OUTPUT deleted.Price AS OldPrice, inserted.Price AS NewPrice
 WHERE CategoryId = 5;

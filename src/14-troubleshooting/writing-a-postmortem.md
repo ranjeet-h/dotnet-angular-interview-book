@@ -81,7 +81,7 @@ This example is invented.
 
 **Title:** Checkout errors on 10 March.
 
-**Summary:** A release added a required column with no default. New orders failed for 25 minutes.
+**Summary:** A release added a required column with no default. New orders failed for 40 minutes.
 
 **Impact:** About 300 orders failed. No money was taken.
 

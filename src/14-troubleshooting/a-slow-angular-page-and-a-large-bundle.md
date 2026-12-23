@@ -239,7 +239,7 @@ It has triggers such as `on viewport`, `on idle` and `on interaction`. Add a pla
 <details>
 <summary>Deeper answer</summary>
 
-Changing an array with `push` keeps the same reference, so the view may not update. The `async` pipe marks the view for you.
+Changing an array with `push` keeps the same reference, so the view may not update. The `async` pipe marks the view for you. From Angular 22, `OnPush` is the default for components that set no strategy.
 
 </details>
 

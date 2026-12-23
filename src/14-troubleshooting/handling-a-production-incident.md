@@ -57,7 +57,7 @@ In a small team one person may hold two roles. Say who holds each one.
 
 ```text
 What: Checkout fails for some users with an error.
-Impact: About 1 in 5 payments since 10:15.
+Impact: About 1 in 5 payments since 10:00.
 Now: Rolling back the 10:00 release.
 Next update: 10:45.
 ```

@@ -145,6 +145,7 @@ builder.Services.AddHttpClient<CurrencyClient>(c =>
     c.BaseAddress = new Uri(builder.Configuration["Currency:Url"]!);
 })
 .AddStandardResilienceHandler();   // timeouts, retry and circuit breaker with defaults
+// It also retries POST calls. Turn that off when a repeat could do harm.
 ```
 
 `HttpClient` waits 100 seconds by default. That is far too long for a user. Set a short timeout. A **circuit breaker** stops calling a service for a while after many failures.
@@ -296,6 +297,35 @@ context.Database.Log = sql => System.Diagnostics.Trace.WriteLine(sql);
 
 **Follow-ups:**
 - What does a long list of near-identical SQL statements tell you?
+
+### Q9. You see "timeout expired prior to obtaining a connection from the pool". What does it mean?
+
+**Say this first:** All connections in the pool are in use, so new requests wait and then fail. I look for connections that are not disposed and for slow queries that hold them.
+
+<details>
+<summary>Deeper answer</summary>
+
+ADO.NET keeps a pool of open connections for each connection string. `Max Pool Size` is 100 by default. A connection goes back to the pool only when you close or dispose it.
+
+```csharp
+// Dispose returns the connection to the pool, even when the query throws.
+using (var connection = new SqlConnection(connectionString))
+using (var command = new SqlCommand("SELECT COUNT(*) FROM dbo.Orders", connection))
+{
+    await connection.OpenAsync();
+    var count = (int)await command.ExecuteScalarAsync();
+}
+```
+
+Raising the pool size only delays the failure when there is a leak.
+
+</details>
+
+**Follow-ups:**
+- How can one slow query exhaust the pool?
+- How does `async` code change the number of connections you need?
+
+**Avoid saying:** "I increase `Max Pool Size`." First find why connections are not coming back.
 
 ## Common mistakes
 

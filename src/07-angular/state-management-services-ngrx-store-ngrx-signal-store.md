@@ -155,8 +155,10 @@ export const CartStore = signalStore(
   withMethods((store, http = inject(HttpClient)) => ({
     load() {
       patchState(store, { loading: true });
-      http.get<CartItem[]>('/api/cart').subscribe(items =>
-        patchState(store, { items, loading: false }));
+      http.get<CartItem[]>('/api/cart').subscribe({
+        next: items => patchState(store, { items, loading: false }),
+        error: () => patchState(store, { loading: false }), // never leave the spinner on
+      });
     },
   })),
   withHooks({ onInit: store => store.load() }), // load once when the store is created
@@ -303,7 +305,7 @@ A simple shape: `{ items: [], loading: false, error: null }`. The template shows
 
 In an NgRx effect, catch the error inside the inner observable, like `switchMap(() => http.get(...).pipe(catchError(...)))`. If you catch outside, the effect stream ends after the first error. Then it stops listening for actions.
 
-For read-only data in Angular 19 and later, `httpResource` also gives `value()`, `isLoading()` and `error()` signals for you.
+For read-only data in Angular 19.2 and later (stable in 22), `httpResource` also gives `value()`, `isLoading()` and `error()` signals for you.
 
 </details>
 

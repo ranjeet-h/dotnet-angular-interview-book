@@ -11,7 +11,9 @@ A KYC form needs a PAN number in the right format. The email must not already be
 - **custom validators** for your own rules
 - **async validators** that call the API
 - **cross-field validators** that compare fields
-- **dynamic forms** that add or remove fields at run time Interviewers use these to see if you have built real forms, not only login pages.
+- **dynamic forms** that add or remove fields at run time
+
+Interviewers use these to see if you have built real forms, not only login pages.
 
 ## The idea in plain words
 
@@ -160,8 +162,14 @@ buildForm(fields: FieldConfig[]) {
   }
   return form;
 }
-// Template: @for (f of fields; track f.key) { <input [formControlName]="f.key" [type]="f.type" /> }
+// Template:
+// @for (f of fields; track f.key) {
+//   @if (f.type === 'number') { <input type="number" [formControlName]="f.key" /> }
+//   @else { <input type="text" [formControlName]="f.key" /> }
+// }
 ```
+
+Write `type="number"` as fixed text, as above. With `[type]="f.type"`, Angular does not apply its number handling, so the control gets the string `'42'`, not `42`.
 
 ## Version notes
 
@@ -172,7 +180,7 @@ buildForm(fields: FieldConfig[]) {
 | Angular 12.2 | `addValidators`, `removeValidators` and `hasValidator` arrive. | "Now we can add or remove one validator without touching the others." |
 | Angular 14 | Typed forms. Typed `FormArray<T>` and `FormRecord` for dynamic keys. | "Typed `FormArray` catches wrong field names in dynamic lists." |
 | Angular 18 | The `events` observable on every control reports value, status, touched and pristine changes. | "We can react when a field becomes touched, which helps custom error display." |
-| Angular 21 and later | Signal Forms (experimental) use schema functions like `required`, `validate` and `validateAsync`. | "Signal Forms move validation into a schema. The ideas are the same." |
+| Angular 21 and later | Signal Forms (experimental in 21, stable in 22) use schema functions like `required`, `validate` and `validateAsync`. | "Signal Forms move validation into a schema. The ideas are the same." |
 
 ## Interview questions
 
@@ -315,6 +323,35 @@ For async rules, use `NG_ASYNC_VALIDATORS` and implement `AsyncValidator`. `mult
 <summary>Deeper answer</summary>
 
 Angular calls `writeValue` when the form sets a value. Your component calls the saved `onChange` function when the user changes it, and `onTouched` on blur. Register it with `{ provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => StarRatingComponent), multi: true }`. Then validators, touched and dirty all work on your component as on a normal input.
+
+```typescript
+@Component({
+  selector: 'app-star-rating',
+  template: `
+    @for (s of [1, 2, 3, 4, 5]; track s) {
+      <button type="button" [disabled]="disabled()" [attr.aria-label]="s + ' stars'"
+              (click)="pick(s)" (blur)="onTouched()">{{ s <= value() ? '★' : '☆' }}</button>
+    }
+  `,
+  providers: [{ provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => StarRating), multi: true }],
+})
+export class StarRating implements ControlValueAccessor {
+  value = signal(0);
+  disabled = signal(false);
+  private onChange: (v: number) => void = () => {};
+  onTouched: () => void = () => {};
+
+  writeValue(v: number | null) { this.value.set(v ?? 0); }        // form -> screen
+  registerOnChange(fn: (v: number) => void) { this.onChange = fn; }
+  registerOnTouched(fn: () => void) { this.onTouched = fn; }
+  setDisabledState(isDisabled: boolean) { this.disabled.set(isDisabled); }
+
+  pick(s: number) { this.value.set(s); this.onChange(s); }        // screen -> form
+}
+// <app-star-rating formControlName="rating" />
+```
+
+Signal Forms have their own, shorter contract for custom controls, called `FormValueControl`. The component exposes a `value = model()` property. Components built with `ControlValueAccessor` still work there.
 
 </details>
 

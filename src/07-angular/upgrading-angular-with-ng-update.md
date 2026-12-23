@@ -6,7 +6,7 @@
 
 Your app is on Angular 12. A security scan in the Azure DevOps pipeline flags old packages. A new library you need works only with Angular 17 and later. The team tries `npm install @angular/core@latest`, and the build breaks in 300 places.
 
-Angular releases a new major version about every 6 months. So every Angular developer upgrades apps again and again. Interviewers ask how you do it to see if you can upgrade safely, without breaking production.
+Angular releases a new major version every year, and every 6 months before version 22. So every Angular developer upgrades apps again and again. Interviewers ask how you do it to see if you can upgrade safely, without breaking production.
 
 ## The idea in plain words
 
@@ -99,7 +99,7 @@ steps:
 | Angular 20 to 21 | Zoneless is stable from 20.2. In 21, new apps are zoneless and use Vitest for unit tests. Old apps keep zone.js until you move them. | "Updating to 21 does not force zoneless. We plan that move on its own." |
 | Angular 22 and later | OnPush becomes the default strategy, and the migration adds the Eager strategy to old components. Check the official release notes for the full list. | "I read the Update Guide for every hop, because each one has its own migrations." |
 
-Each major version gets 18 months of support: 6 months of active support, then 12 months of long-term support (LTS). LTS gets only critical and security fixes.
+From version 22, each major gets 24 months of support: 12 months active, then 12 months of long-term support (LTS). LTS gets only critical and security fixes. Older majors came every 6 months with about 18 months of support. In late 2026, only versions 21 and 22 are still supported.
 
 ## Interview questions
 
@@ -192,12 +192,12 @@ Steps I follow:
 
 ### Q5. What is Angular's release and support policy?
 
-**Say this first:** Angular releases a major version about every 6 months, with minor and patch releases in between. Each major gets 18 months of support. That is 6 months of active support and 12 months of long-term support for critical and security fixes.
+**Say this first:** From version 22, Angular releases one major version a year, with minor and patch releases in between. Each major gets 24 months of support. That is 12 months of active support and 12 months of long-term support. Before version 22, majors came every 6 months.
 
 <details>
 <summary>Deeper answer</summary>
 
-So an app that is two or three majors behind may already be out of support. Many companies plan an upgrade at least once a year. Breaking changes go through a **deprecation** first. A deprecated API usually stays for at least two majors before removal. The compiler and the docs warn you, so you can fix it early.
+So an app that is two or three majors behind may already be out of support. Many companies plan an upgrade at least once a year. Breaking changes go through a **deprecation** first. A deprecated API stays for at least one more major version, and is removed only in a major release. The compiler and the docs warn you, so you can fix it early.
 
 </details>
 
@@ -205,7 +205,7 @@ So an app that is two or three majors behind may already be out of support. Many
 - Where would you check if your version is still supported? (the releases page on angular.dev)
 - How do you find deprecated APIs in your code? (build warnings, IDE strikethrough, the Update Guide)
 
-**Avoid saying:** "Every Angular version is supported forever." Old majors lose support after 18 months.
+**Avoid saying:** "Every Angular version is supported forever." Old majors lose support when their LTS window ends.
 
 ### Q6. How do you upgrade without stopping feature work?
 
@@ -283,4 +283,4 @@ Pick the ones you really faced, and say what you did. A real story beats a long 
 - `ng update @angular/core@N @angular/cli@N`, then Angular libraries, then the rest.
 - Update Node and TypeScript locally and in the pipeline, using the compatibility table.
 - Build, test and commit after every hop. Keep refactoring for later.
-- Each major gets 18 months of support: 6 active, 12 LTS.
+- From 22: one major a year, 24 months of support (12 active, 12 LTS). Before: every 6 months.

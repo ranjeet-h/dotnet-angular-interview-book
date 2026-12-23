@@ -100,8 +100,8 @@ constructor() {
 | AngularJS 1.x | `$scope.$on('$destroy', fn)` for cleanup. `$watch` and `$on` return a function that removes them. Call `$interval.cancel` and `$timeout.cancel`. | "In AngularJS we called the deregister function in `$destroy`." |
 | Angular 2 to 15 | `ngOnDestroy` with `unsubscribe()`, a `Subscription` you `add` to, or a `destroy$` subject with `takeUntil`. The `async` pipe unsubscribes for you. | "We used `takeUntil(this.destroy$)` as the last operator, and the async pipe where we could." |
 | Angular 16 | `DestroyRef` and `takeUntilDestroyed()` arrive in `@angular/core/rxjs-interop` (developer preview at first). `toSignal` arrives too. | "takeUntilDestroyed removed the destroy$ boilerplate." |
-| Angular 17 to 19 | Same tools. Signals and `toSignal` mean fewer manual subscriptions. | "Most template data comes through `toSignal`, so we rarely subscribe by hand." |
-| Angular 20 and later | `toSignal` is stable. Check the docs for your version for the status of `takeUntilDestroyed`. | "My default is: async pipe or `toSignal` first, `takeUntilDestroyed` second." |
+| Angular 17 to 18 | Same tools. Signals and `toSignal` mean fewer manual subscriptions. | "Most template data comes through `toSignal`, so we rarely subscribe by hand." |
+| Angular 19 and later | `takeUntilDestroyed` is stable from 19, and `toSignal` from 20. | "My default is: async pipe or `toSignal` first, `takeUntilDestroyed` second." |
 
 ## Interview questions
 

@@ -147,7 +147,7 @@ this.customerApi.getById(id).subscribe(c => this.form.patchValue(c)); // fills o
 this.form.controls.address.controls.pinCode.valueChanges.pipe(
   debounceTime(400),
   filter(pin => /^\d{6}$/.test(pin)),
-  switchMap(pin => this.pinApi.lookup(pin)),
+  switchMap(pin => this.pinApi.lookup(pin).pipe(catchError(() => EMPTY))), // one failure must not end the stream
   takeUntilDestroyed(),                           // call in the constructor
 ).subscribe(place => this.form.controls.address.controls.city.setValue(place.city));
 ```
@@ -161,7 +161,8 @@ this.form.controls.address.controls.pinCode.valueChanges.pipe(
 | Angular 14 | **Typed forms.** `FormControl<string \| null>`, `nonNullable`, `FormRecord`. `ng update` changes old code to `UntypedFormGroup` and `UntypedFormControl`. | "Typed forms catch wrong field names and types at compile time." |
 | Angular 15 to 17 | Standalone components import `FormsModule` or `ReactiveFormsModule` directly. | "Forms work the same in standalone components; only the imports moved." |
 | Angular 18 | Each control has an `events` observable. It reports value, status, touched, pristine, submit and reset changes in one stream. | "In 18 we can listen to touched and pristine changes, which was hard before." |
-| Angular 21 and later | **Signal Forms** arrive as experimental, in `@angular/forms/signals`. Template-driven and reactive forms are still fully supported. | "Signal Forms are the new option. For production I still choose reactive forms unless the team accepts experimental APIs." |
+| Angular 21 | **Signal Forms** arrive as experimental, in `@angular/forms/signals`. | "In 21 they were experimental, so we stayed on reactive forms." |
+| Angular 22 and later | Signal Forms are stable. Template-driven and reactive forms are still fully supported. | "For new forms on 22, I can use Signal Forms. I keep working reactive forms." |
 
 ## Interview questions
 
@@ -333,8 +334,8 @@ Use `'blur'` for expensive checks, like an async "is this username taken?" call.
 | --- | --- | --- | --- |
 | Where the form lives | HTML | TypeScript `FormGroup` | A signal holding the model |
 | How you read values | Bound model object | `form.value`, `valueChanges` | Signals, like `form.email().value()` |
-| Status | Stable since Angular 2 | Stable since Angular 2 | Experimental from Angular 21 |
-| Best for | Small forms | Big, dynamic, tested forms | New signal-based apps, once stable |
+| Status | Stable since Angular 2 | Stable since Angular 2 | Stable from Angular 22 |
+| Best for | Small forms | Big, dynamic, tested forms | New forms in signal-based apps |
 
 For the new style, see [Signal Forms](signal-forms.md). For custom rules and dynamic fields, see [Validators and dynamic forms](validators-and-dynamic-forms.md).
 

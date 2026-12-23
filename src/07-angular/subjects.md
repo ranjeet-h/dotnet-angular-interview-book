@@ -91,7 +91,9 @@ private save$ = new Subject<void>();          // an event has no "current value"
 
 constructor() {
   this.save$.pipe(
-    exhaustMap(() => this.http.post('/api/orders', this.form.getRawValue())), // ignore double clicks
+    exhaustMap(() => this.http.post('/api/orders', this.form.getRawValue()).pipe( // ignore double clicks
+      catchError(() => EMPTY),   // catch inside, or one failed save ends the whole stream
+    )),
     takeUntilDestroyed(),                                                     // Angular 16+
   ).subscribe();
 }

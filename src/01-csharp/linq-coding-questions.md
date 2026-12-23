@@ -170,7 +170,8 @@ Without `Distinct`, the answer would be 70000 again. That is the most common wro
 - **Only one distinct salary.** `Skip(1)` leaves nothing, so the method returns null.
 - **Empty list.** Returns null.
 - **N is 0 or negative.** `Skip` treats a negative count as 0, so you would get the highest salary. The guard clause throws instead.
-- **Many rows in the database.** Do not load all rows into memory. Run the same query on an EF `IQueryable`, so SQL Server does the sorting.
+- **Many rows in the database.** Do not load all rows into memory. Write the same chain on the EF `IQueryable` itself, so SQL Server does the sorting.
+- **Passing a `DbSet` to this method.** The parameter is `IEnumerable<Employee>`, so every row loads first. Change the parameter to `IQueryable<Employee>` for database use.
 
 ## Follow-up versions
 

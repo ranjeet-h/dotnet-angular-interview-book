@@ -226,7 +226,7 @@ public Report Build(DateTime? from = null)
 }
 ```
 
-Optional parameters also show up in ASP.NET. In Web API 2 or ASP.NET Core, `public IHttpActionResult Get(int page = 1)` makes the `page` query value optional.
+Optional parameters also show up in ASP.NET. An action like `Get(int page = 1)` makes the `page` query value optional. This works in Web API 2 and in ASP.NET Core.
 
 For public library methods, many teams prefer overloads. An overload's default lives inside the library, so it updates with the library.
 

@@ -109,7 +109,8 @@ orders.RemoveAll(o => o.Status == OrderStatus.Cancelled);
 | C# 8 (.NET Core 3.0) | `await foreach` loops over `IAsyncEnumerable<T>`, which gives items one by one as they arrive. | "We use `await foreach` to stream rows without loading all of them." |
 | .NET Core 3.0 and later | `Dictionary<TKey, TValue>.Remove` no longer breaks a running `foreach`. Adding an item still throws. | "On .NET Framework, removing from a dictionary inside `foreach` throws. On .NET Core 3.0 and later it is allowed." |
 | .NET 9 and later | LINQ has `Index()`, which gives each item with its position: `foreach (var (i, item) in list.Index())`. | "On older versions, I use a `for` loop or `Select((item, i) => ...)`." |
-| .NET 10 and later | No change to loop rules. | "Loop keywords have not changed since C# 1." |
+| .NET 10 | No change to loop rules. | "Loops work the same as before." |
+| .NET 11 and later (C# 15) | **Labeled `break` and `continue`**: `outer: for (...)` then `break outer;` or `continue outer;`. | "C# 15 can leave two loops at once. On older versions, I use a method and `return`." |
 
 ## Interview questions
 
@@ -142,7 +143,7 @@ In a `for` loop, `continue` still runs the update part, `i++`. In a `while` loop
 
 ### Q2. How do you break out of two nested loops?
 
-**Say this first:** C# has no labelled `break`, so `break` leaves only the inner loop. The cleanest way is to move the loops into a method and use `return`. Other options are a `bool` flag, or `goto`.
+**Say this first:** Before C# 15, C# has no labeled `break`, so `break` leaves only the inner loop. The cleanest way is to move the loops into a method and use `return`. Other options are a `bool` flag, or `goto`. C# 15 adds `break outer;`.
 
 <details>
 <summary>Deeper answer</summary>
@@ -170,7 +171,7 @@ for (int r = 0; r < rows && !found; r++)
 </details>
 
 **Follow-ups:**
-- Does Java-style `break outer;` work in C#? (No.)
+- Does Java-style `break outer;` work in C#? (Yes, from C# 15 with .NET 11. Not on .NET 10 or older.)
 - What does `return` inside a `foreach` do to the enumerator? (The `foreach` still disposes it, through a hidden `finally`.)
 
 **Avoid saying:** "`break` exits all loops." It exits only the nearest one.
@@ -316,7 +317,7 @@ In EF, you can also use `Include` to load related data in the same query. In pla
 
 **Follow-ups:**
 - How would you find N+1 queries? (SQL Server Profiler, Extended Events, or EF logging.)
-- Is there a limit on items in `Contains`? (SQL Server allows about 2,100 parameters per query. EF Core 8 and later send the list as one JSON parameter instead.)
+- Is there a limit on items in `Contains`? (SQL Server allows about 2,100 parameters per query. EF Core 8 and 9 send the list as one JSON parameter by default. EF Core 10 uses separate parameters again by default. Check the docs for your version.)
 
 **Avoid saying:** "It is fine because SQL Server is fast." The network round trips are the cost, not the query.
 

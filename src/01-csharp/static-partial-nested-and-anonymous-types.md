@@ -98,7 +98,7 @@ A source-generated partial method. This needs .NET 7 or later:
 ```csharp
 public static partial class Validators
 {
-    [GeneratedRegex(@"^[6-9]\d{9}$")]           // Indian mobile number
+    [GeneratedRegex(@"^[6-9][0-9]{9}\z")]       // Indian mobile number
     public static partial Regex MobileRegex();  // the generator writes the body at build time
 }
 ```

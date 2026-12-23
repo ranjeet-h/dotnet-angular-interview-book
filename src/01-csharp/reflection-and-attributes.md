@@ -67,6 +67,7 @@ public static string ToCsv<T>(IEnumerable<T> rows)
     var headers = props.Select(p => p.GetCustomAttribute<CsvColumnAttribute>()?.Header ?? p.Name);
     var sb = new StringBuilder(string.Join(",", headers)).AppendLine();
 
+    // real code must also quote values that contain commas, quotes or new lines
     foreach (var row in rows)
         sb.AppendLine(string.Join(",", props.Select(p => p.GetValue(row))));
 
@@ -268,6 +269,37 @@ The build gives trim warnings, often with codes that start with IL2, where refle
 - Why would you use Native AOT? (faster startup and less memory, useful for Azure Functions and containers)
 
 **Avoid saying:** "Reflection works the same everywhere." AOT and trimming change that.
+
+### Q9. How do you create an object and call a method using reflection?
+
+**Say this first:** I get the `Type`, then call `Activator.CreateInstance` to make the object. I find the method with `GetMethod` and run it with `Invoke`. If the method throws, the error arrives wrapped in a `TargetInvocationException`.
+
+<details>
+<summary>Deeper answer</summary>
+
+```csharp
+Type type = Type.GetType("MyApp.Reports.SalesReport, MyApp");
+object report = Activator.CreateInstance(type);              // needs a parameterless constructor
+MethodInfo run = type.GetMethod("Run", new[] { typeof(int) }); // picks the overload that takes an int
+try
+{
+    object result = run.Invoke(report, new object[] { 2026 });
+}
+catch (TargetInvocationException ex)
+{
+    _logger.LogError(ex.InnerException, "Report failed");     // the real error is inside
+}
+```
+
+Check for null from `Type.GetType` and `GetMethod` before you use them. In real apps, an interface and DI are usually a better choice than creating by name.
+
+</details>
+
+**Follow-ups:**
+- How do you create a generic type at run time? (`typeof(List<>).MakeGenericType(typeof(int))`)
+- Why is a type name from user input dangerous?
+
+**Avoid saying:** "Reflection calls are the same as normal calls." They skip compile checks and cost more.
 
 ## Mistakes in real projects
 

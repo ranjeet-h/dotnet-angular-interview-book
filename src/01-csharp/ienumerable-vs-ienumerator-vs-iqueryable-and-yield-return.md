@@ -206,7 +206,8 @@ The catch: if you type a variable as `IEnumerable<T>`, later `Where` calls use `
 
 Rules for iterator methods:
 
-- Return type must be `IEnumerable<T>`, `IEnumerator<T>`, or `IAsyncEnumerable<T>` (C# 8) and their non-generic forms.
+- Return type must be `IEnumerable<T>` or `IEnumerator<T>`, or the non-generic `IEnumerable` or `IEnumerator`.
+- Async iterators return `IAsyncEnumerable<T>` or `IAsyncEnumerator<T>` (C# 8).
 - No `ref`, `out` or `in` parameters.
 - You cannot `yield return` inside a `try` block that has a `catch`. A `try` with only `finally` is fine.
 - You cannot `yield` inside a lambda.

@@ -108,6 +108,7 @@ public class SeatMap
 | C# 7 and 7.3 (default for .NET Framework projects) | `get =>` and `set =>` on separate accessors. An indexer can return by `ref`. | "On .NET Framework 4.x the default C# version is 7.3, so all of this works there." |
 | C# 8 (.NET Core 3.0 and later) | `Index` and `Range` types: `list[^1]` means the last item, `array[1..3]` means a slice. | "`^1` means one from the end. It works on arrays, strings, `List<T>` and spans." |
 | C# 9 to 14 (.NET 5 to .NET 10) | An indexer can have an `init` accessor. No big changes to indexers themselves. | "The idea is the same. Only small syntax additions." |
+| C# 15 (.NET 11) | **Extension indexers**: you can add an indexer to a type you do not own, inside an `extension` block. | "C# 15 can add an indexer to an existing type. Check the docs for your version." |
 
 ## Interview questions
 

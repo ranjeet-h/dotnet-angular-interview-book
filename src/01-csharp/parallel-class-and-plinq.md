@@ -281,6 +281,21 @@ Under load, a parallel loop per request can cause thread pool starvation. It is 
 
 **Say this first:** Both come from the `ParallelLoopState` object. `Stop` asks the loop to stop as soon as possible. `Break` makes sure all items before the current index still run, then stops. Use `Break` when order matters, like "find the first match".
 
+<details>
+<summary>Deeper answer</summary>
+
+```csharp
+var result = Parallel.For(0, 1000, (i, state) =>
+{
+    if (items[i].IsBad) state.Break();   // indexes below i still run
+});
+Console.WriteLine(result.LowestBreakIteration); // the lowest index that called Break
+```
+
+Running iterations are never killed. They finish, or they can check `state.ShouldExitCurrentIteration` and leave early.
+
+</details>
+
 **Follow-ups:**
 - Can you use `break` (the C# keyword) in a Parallel loop? (No, the body is a lambda. Use `loopState.Break()`.)
 

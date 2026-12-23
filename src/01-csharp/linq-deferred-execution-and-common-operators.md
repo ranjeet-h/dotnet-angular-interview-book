@@ -145,6 +145,7 @@ bool hasOverdue = invoices.Any(i => i.DueDate < today); // stops at the first ma
 | .NET 7 | `Order()` and `OrderDescending()` sort by the item itself. | "`Order()` replaces `OrderBy(x => x)`." |
 | .NET 9 | `CountBy`, `AggregateBy` and `Index`. | "`CountBy` counts items per key without a full `GroupBy`." |
 | .NET 10 | `LeftJoin` and `RightJoin` operators, so a left join no longer needs `GroupJoin` and `DefaultIfEmpty`. Check the official release notes for the full list. | "In .NET 10, LINQ has a real `LeftJoin`." |
+| .NET 11 | A `FullJoin` method, which keeps unmatched items from both sides. | "`FullJoin` is new in .NET 11. Check the docs for your version." |
 
 ## Interview questions
 
@@ -320,7 +321,7 @@ In EF, `Distinct()` becomes SQL `DISTINCT` on the selected columns. So it works 
 **Follow-ups:**
 - What is the difference between `Union` and `Concat`? (`Union` removes duplicates, `Concat` keeps all)
 
-**Avoid saying:** "Distinct compares all properties automatically." Only for records, anonymous types and value types.
+**Avoid saying:** "Distinct compares all properties automatically." It does so only for records, anonymous types and structs. A normal class needs `Equals` and `GetHashCode`.
 
 ### Q8. What is the difference between query syntax and method syntax?
 
@@ -362,6 +363,35 @@ LINQ's `OrderBy` is a **stable sort**. A stable sort keeps the original order of
 - How do you sort case-insensitively? (pass `StringComparer.OrdinalIgnoreCase` as the comparer)
 
 **Avoid saying:** "OrderBy twice sorts by both keys." It sorts by the last one.
+
+### Q10. How do you page results with Skip and Take?
+
+**Say this first:** I sort first, then skip the earlier pages and take one page. For page 3 with 20 rows, that is `Skip(40).Take(20)`. In EF this becomes `OFFSET` and `FETCH` in SQL Server.
+
+<details>
+<summary>Deeper answer</summary>
+
+```csharp
+int page = 3, size = 20;
+var rows = await db.Orders
+    .OrderBy(o => o.CreatedOn).ThenBy(o => o.Id)   // a unique order, so pages do not overlap
+    .Skip((page - 1) * size)
+    .Take(size)
+    .ToListAsync();
+```
+
+- Without `OrderBy`, SQL Server may return rows in any order, so pages can repeat or miss rows.
+- Call `Take` before `ToList`, or every row is loaded first.
+- Also limit the page size on the server, so a caller cannot ask for one million rows.
+- Very deep pages are slow, because SQL Server still reads the skipped rows. **Keyset paging** avoids this: `Where(o => o.Id > lastId).Take(size)`.
+
+</details>
+
+**Follow-ups:**
+- How do you return the total count? (run a second `CountAsync` query)
+- When would you use keyset paging instead of `Skip`?
+
+**Avoid saying:** "I load all rows and page them in Angular." That does not scale.
 
 ## Mistakes in real projects
 

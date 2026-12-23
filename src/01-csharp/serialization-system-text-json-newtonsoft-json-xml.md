@@ -110,8 +110,10 @@ public class InvoiceXml                       // needs a public parameterless co
 }
 
 var serializer = new XmlSerializer(typeof(InvoiceXml));   // cache this; creating it is costly
-using var writer = new StringWriter();
-serializer.Serialize(writer, new InvoiceXml { Number = "INV-1", Amount = 500 });
+using (var writer = new StringWriter())   // this form also works in C# 7.3
+{
+    serializer.Serialize(writer, new InvoiceXml { Number = "INV-1", Amount = 500 });
+}
 ```
 
 ## Version notes
@@ -254,14 +256,14 @@ Register the converter in `JsonSerializerOptions.Converters` for all uses, or wi
 
 ### Q7. What is the difference between XmlSerializer and DataContractSerializer?
 
-**Say this first:** `XmlSerializer` serializes all public read-write properties and lets you control the XML shape with attributes like `[XmlAttribute]`. `DataContractSerializer` is opt-in: only members marked `[DataMember]` are included, and it is the one WCF uses.
+**Say this first:** `XmlSerializer` serializes all public read-write properties and lets you control the XML shape with attributes like `[XmlAttribute]`. `DataContractSerializer` is the one WCF uses. On a `[DataContract]` class it is opt-in: only members marked `[DataMember]` are included.
 
 <details>
 <summary>Deeper answer</summary>
 
 | | XmlSerializer | DataContractSerializer |
 | --- | --- | --- |
-| What it includes | Public properties and fields, unless `[XmlIgnore]` | Only `[DataMember]` members, even private ones |
+| What it includes | Public properties and fields, unless `[XmlIgnore]` | With `[DataContract]`: only `[DataMember]` members, even private ones. Without it: public members |
 | Control of XML shape | Full: attributes vs elements, names | Little: mostly elements |
 | Needs a public parameterless constructor | Yes | No |
 | `Dictionary<K,V>` | Not supported | Supported |

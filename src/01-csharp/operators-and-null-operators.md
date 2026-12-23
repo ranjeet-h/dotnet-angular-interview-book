@@ -238,8 +238,11 @@ x = x++;       // x is still 5: the old value 5 is saved, x becomes 6, then 5 is
 The skip is called **short-circuit evaluation**. It matters when the right side depends on the left side:
 
 ```csharp
-if (user != null && user.IsActive)   // safe: IsActive is read only when user is not null
-if (user != null & user.IsActive)    // crashes when user is null: both sides run
+// safe: IsActive is read only when user is not null
+if (user != null && user.IsActive) { Show(user); }
+
+// crashes when user is null: both sides run
+if (user != null & user.IsActive) { Show(user); }
 ```
 
 The same rule applies to `||` and `|`. `||` skips the right side when the left side is `true`. Bitwise use looks like this: `5 & 3` is 1, because `101 & 011` is `001`. Bitwise operators are common with `[Flags]` enums.

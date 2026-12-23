@@ -255,7 +255,7 @@ The .NET library follows the same idea. `int` to `long` is implicit. `long` to `
 <summary>Deeper answer</summary>
 
 ```csharp
-// .NET 7+ (C# 11)
+// .NET 7+ (C# 11). Needs: using System.Numerics;
 public static T Sum<T>(IEnumerable<T> values) where T : INumber<T>
 {
     T total = T.Zero;

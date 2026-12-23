@@ -120,7 +120,8 @@ new B();
 | .NET Core 3.0 and later (C# 8) | Interfaces can have default method bodies. A class can now get code from several interfaces. | "Default interface methods give a small form of multiple inheritance of behaviour, but not of state." |
 | .NET 5 and later (C# 9) | Records can inherit from other records only. Overrides may return a more specific type (**covariant return types**). | "A record can inherit only from a record, not from a class." |
 | .NET 8 and later (C# 12) | Primary constructors for classes: `class Manager(int id, string name) : Employee(id, name)`. | "With primary constructors, I pass base values right in the class header." |
-| .NET 10 and later | The inheritance rules have not changed. | "Same rules. Sealing internal classes is now a common code-analysis suggestion." |
+| .NET 10 | The inheritance rules have not changed. | "Same rules. Sealing internal classes is now a common code-analysis suggestion." |
+| .NET 11 and later (C# 15) | `closed` classes: only types in the same assembly can derive. A `switch` over them can be complete without a default arm. | "`closed` sits between `sealed` and open. Check the docs for your version." |
 
 ## Interview questions
 

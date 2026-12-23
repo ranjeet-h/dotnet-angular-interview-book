@@ -112,7 +112,7 @@ string[] none = [];                                    // empty, without new str
 | .NET 8 (C# 12) | Primary constructors for classes and structs, collection expressions, alias any type. | "C# 12 gave classes primary constructors and added collection expressions." |
 | .NET 9 (C# 13) | `params` with spans and collections, the new `Lock` type, ref structs allowed in more places. | "C# 13 was a smaller release." |
 | .NET 10 (C# 14) | The `field` keyword in properties, extension members, null-conditional assignment like `a?.B = c`. | "C# 14 finished the `field` keyword, so I rarely need a backing field now." |
-| .NET 11 (2026) | A newer C# version ships with it. Check the official release notes for the full list. | "I check the release notes for each new version." |
+| .NET 11 (C# 15) | Union types, `closed` class hierarchies, extension indexers, labeled `break` and `continue`, collection expression arguments. | "C# 15 added union types. I check the release notes before I use them." |
 
 Each .NET version has a **default C# version**. The SDK picks it from the target framework. You can change it with `<LangVersion>` in the `.csproj` file.
 
@@ -255,7 +255,7 @@ The compiler also picks a fast way to build each type. For example, `[]` for an 
 
 ### Q6. Which C# version goes with which .NET version? Can you use C# 12 on .NET Framework 4.6.1?
 
-**Say this first:** .NET Framework defaults to C# 7.3. .NET Core 3 uses C# 8 and .NET 5 uses C# 9. After that, each .NET version adds one, up to .NET 10 with C# 14. On .NET Framework you can raise `<LangVersion>`, and syntax-only features work. But Microsoft does not support it, and runtime features like default interface methods will not work.
+**Say this first:** .NET Framework defaults to C# 7.3. .NET Core 3 uses C# 8 and .NET 5 uses C# 9. After that, each .NET version adds one: .NET 10 has C# 14 and .NET 11 has C# 15. On .NET Framework you can raise `<LangVersion>`, and syntax-only features work. But Microsoft does not support it, and runtime features like default interface methods will not work.
 
 <details>
 <summary>Deeper answer</summary>
@@ -362,7 +362,7 @@ Keep each PR either "style only" or "logic only". Reviewers can then approve the
 
 ## Remember this
 
-- .NET Framework = C# 7.3 by default. .NET 5 = C# 9, then plus one per version, up to .NET 10 = C# 14.
+- .NET Framework = C# 7.3 by default. .NET 5 = C# 9, then plus one per version: .NET 10 = C# 14, .NET 11 = C# 15.
 - Top-level statements: the compiler writes `Program` and `Main` for you.
 - Global usings are C# 10. Implicit usings are a .NET 6 SDK setting that creates them.
 - Class primary constructor parameters are not properties and not `readonly`.

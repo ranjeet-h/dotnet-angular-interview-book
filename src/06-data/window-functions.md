@@ -35,7 +35,7 @@ FUNCTION_NAME(...) OVER (
 
 ### The ranking functions, side by side
 
-IT department salaries, ordered by salary descending, with name as a tie-breaker:
+IT department salaries, ordered by salary descending. Only `ROW_NUMBER` uses name as a tie-breaker here:
 
 | Name | Salary | ROW_NUMBER | RANK | DENSE_RANK |
 | --- | --- | --- | --- | --- |

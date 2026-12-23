@@ -134,7 +134,7 @@ This works only if `Quantity` and `UnitPrice` are NOT NULL, because an indexed v
 | Version | How it works there | What to say in the interview |
 | --- | --- | --- |
 | All SQL Server versions | Normal forms are theory. They do not change with the version. | "Normalization rules are the same everywhere. Only the tools for denormalizing changed." |
-| SQL Server 2000 and later | Indexed views and persisted computed columns help you store totals safely. | "We used an indexed view so the totals could never drift." |
+| SQL Server 2000 and later | Indexed views help you store totals safely. SQL Server 2005 added persisted computed columns. | "We used an indexed view so the totals could never drift." |
 | SQL Server 2012 to 2016 | Columnstore indexes arrived in 2012 (read-only). 2014 made clustered columnstore updatable. 2016 added JSON functions like `OPENJSON` and `JSON_VALUE`. | "For reports on big tables, a columnstore index often beats a summary table." |
 | SQL Server 2025 and Azure SQL | A native `json` data type is available. Check the docs for your version and edition. | "JSON columns are fine for flexible extra fields, but core fields stay in normal columns." |
 | EF6 and EF Core | EF maps one class to one table by default. EF Core 7 and later can map an owned type to a JSON column with `ToJson()`. | "EF does not normalize for you. We design the tables, then map classes to them." |

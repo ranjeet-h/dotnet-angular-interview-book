@@ -363,6 +363,35 @@ You need an explicit transaction in two cases. One unit of work has several `Sav
 
 **Avoid saying:** "EF commits after each entity." It commits once per `SaveChanges`.
 
+### Q9. What is MERGE, and is it safe for upserts?
+
+**Say this first:** `MERGE` compares a source with a target table. In one statement it can insert, update and delete. Under load, two sessions can still both insert, so I add `HOLDLOCK`.
+
+<details>
+<summary>Deeper answer</summary>
+
+```sql
+MERGE dbo.Customers WITH (HOLDLOCK) AS t          -- locks the key range until commit
+USING (SELECT @Email AS Email, @Name AS Name) AS s
+    ON t.Email = s.Email
+WHEN MATCHED THEN
+    UPDATE SET t.Name = s.Name
+WHEN NOT MATCHED THEN
+    INSERT (Email, Name) VALUES (s.Email, s.Name);  -- MERGE must end with a semicolon
+```
+
+Two things to know:
+
+- If two source rows match one target row, `MERGE` raises an error. Remove duplicates from the source first.
+- `MERGE` has had several reported bugs over the years. Many teams write a separate `UPDATE` and `INSERT` inside a transaction instead.
+
+</details>
+
+**Follow-ups:**
+- How else can you upsert? (`UPDATE` with `UPDLOCK, SERIALIZABLE`, then `INSERT` if `@@ROWCOUNT = 0`.)
+
+**Avoid saying:** "MERGE is atomic, so it needs no locking hint." One statement still allows a race between sessions.
+
 ## Mistakes in real projects
 
 1. **No `XACT_ABORT ON`.** A timeout leaves a transaction open, and locks stay until the connection closes. Fix: `SET XACT_ABORT ON` in every procedure that writes.

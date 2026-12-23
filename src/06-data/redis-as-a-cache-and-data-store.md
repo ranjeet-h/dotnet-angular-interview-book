@@ -64,7 +64,7 @@ GET shop:product:42
 TTL shop:product:42                                      # seconds left
 INCR shop:visits:2026-12-22                              # atomic counter
 ZINCRBY shop:bestsellers 1 "product:42"                  # sorted set: add 1 to its score
-ZREVRANGE shop:bestsellers 0 9 WITHSCORES                # top 10
+ZRANGE shop:bestsellers 0 9 REV WITHSCORES               # top 10 (Redis 6.2 and later)
 ```
 
 **Redis as the distributed cache in ASP.NET Core** (package `Microsoft.Extensions.Caching.StackExchangeRedis`):
@@ -146,7 +146,7 @@ public async Task<long> CountLoginAttemptAsync(string user)
 | .NET 7 and 8 | .NET 7 added output caching middleware. .NET 8 added a Redis store for it (`AddStackExchangeRedisOutputCache`). | "Output cache can now live in Redis too, so all servers share it." |
 | .NET 9 to 10 and later | `HybridCache`: local plus distributed cache, stampede protection, tags. | "On .NET 9 and later I use HybridCache instead of hand-written cache-aside." |
 | Redis server 5 to 7 and later | 5: Streams. 6: users and ACLs, TLS, I/O threads. 7: functions. In 2024 Redis changed its licence, and the Linux Foundation started a fork called **Valkey**. Later Redis versions added an open source licence option again. Check the current terms. | "Redis and Valkey speak the same protocol, so our client code does not change." |
-| Azure | Azure Cache for Redis (Basic, Standard, Premium, Enterprise tiers). Microsoft's newer service is **Azure Managed Redis**, and it has announced retirement dates for Azure Cache for Redis. Check the Azure docs for dates and tiers. | "On Azure we use the managed Redis service and connect with TLS on port 6380, or with Entra ID." |
+| Azure | Azure Cache for Redis (Basic, Standard, Premium, Enterprise tiers). Microsoft's newer service is **Azure Managed Redis**, and it has announced retirement dates for Azure Cache for Redis. Check the Azure docs for dates and tiers. | "We connect with TLS, or with Entra ID. Azure Cache for Redis uses port 6380. Azure Managed Redis uses port 10000." |
 
 ## Interview questions
 
@@ -167,7 +167,7 @@ Redis 6 added I/O threads for network work, but commands still run one at a time
 </details>
 
 **Follow-ups:**
-- What is the default Redis port? (6379. Azure uses 6380 for TLS.)
+- What is the default Redis port? (6379. Azure Cache for Redis uses 6380 for TLS. Azure Managed Redis uses 10000.)
 - Why is `KEYS` dangerous?
 
 **Avoid saying:** "Redis is fast because it is multi-threaded." Command execution is single-threaded by design.
@@ -274,7 +274,7 @@ Ways to prevent it:
 
 Eviction policies to know:
 
-- `noeviction`: reject writes when full. The default.
+- `noeviction`: reject writes when full. The default on a plain Redis server. Azure services often default to `volatile-lru`, so check your setting.
 - `allkeys-lru`: remove the least recently used key. The usual cache choice.
 - `volatile-lru`: remove least recently used keys, but only keys that have a TTL.
 - `allkeys-lfu`: remove the least frequently used key.

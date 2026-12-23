@@ -324,6 +324,38 @@ On Azure SQL, turn on retries with `UseSqlServer(conn, o => o.EnableRetryOnFailu
 
 **Avoid saying:** "Each INSERT runs in its own transaction." One `SaveChanges` is one transaction.
 
+### Q9. What are global query filters in EF Core?
+
+**Say this first:** A global query filter is a `Where` condition that EF adds to every query for one entity. Teams use it for soft delete and for multi-tenant data. `IgnoreQueryFilters()` turns it off for one query.
+
+<details>
+<summary>Deeper answer</summary>
+
+```csharp
+// In OnModelCreating. _tenantId is a field on this DbContext.
+modelBuilder.Entity<Customer>()
+    .HasQueryFilter(c => !c.IsDeleted && c.TenantId == _tenantId);
+
+// An admin screen that must see deleted rows too
+var all = await _db.Customers.IgnoreQueryFilters().ToListAsync();
+```
+
+EF reads the field value from the current context each time. So each request filters by its own tenant.
+
+Watch two things:
+
+- A filter on a parent can hide child rows that use a required navigation to it.
+- `IgnoreQueryFilters()` also removes the tenant check. EF Core 10 adds named filters, so you can turn off only one.
+
+EF6 has no built-in query filters.
+
+</details>
+
+**Follow-ups:**
+- How do you implement soft delete? (Set `IsDeleted` in `SaveChanges`, and filter it out with a query filter.)
+
+**Avoid saying:** "A query filter is enough security." Raw SQL outside the `DbSet` and `IgnoreQueryFilters()` can skip it.
+
 ## Mistakes in real projects
 
 1. **`Update(dto)` straight from the API body.** All columns are written, so missing fields become NULL or 0. Fix: load the entity and copy the allowed fields.

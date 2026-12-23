@@ -62,11 +62,11 @@ CREATE TABLE dbo.Orders (
 );
 CREATE TABLE dbo.OrderLines (
     OrderId INT NOT NULL REFERENCES dbo.Orders(Id),
-    LineNo INT NOT NULL,
+    LineNumber INT NOT NULL,           -- LineNo is a reserved word in T-SQL
     ProductId INT NOT NULL REFERENCES dbo.Products(Id),
     Qty INT NOT NULL CHECK (Qty > 0),
     Price DECIMAL(10,2) NOT NULL,
-    PRIMARY KEY (OrderId, LineNo)
+    PRIMARY KEY (OrderId, LineNumber)
 );
 ```
 

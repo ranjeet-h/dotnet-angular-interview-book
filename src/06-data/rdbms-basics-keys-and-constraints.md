@@ -35,7 +35,7 @@ A **relational database (RDBMS)** stores data in tables of rows and columns. Tab
 | Candidate key | A smallest super key: remove any column and it stops being unique | `CustomerId`, `Email`, `PAN` |
 | Primary key | The one candidate key you choose as the main ID. Unique and never NULL | `CustomerId` |
 | Alternate key | A candidate key you did not choose as primary. Usually gets a UNIQUE constraint | `Email`, `PAN` |
-| Composite key | A key made of two or more columns | `OrderId + LineNo` in `OrderLines` |
+| Composite key | A key made of two or more columns | `OrderId + LineNumber` in `OrderLines` |
 | Foreign key | A column that points to a key in another table | `Orders.CustomerId` |
 | Natural key | A key that has meaning in the real world | `PAN`, `Email` |
 | Surrogate key | A made-up ID with no meaning, like an IDENTITY number or a GUID | `CustomerId INT IDENTITY` |
@@ -66,7 +66,7 @@ erDiagram
     }
     ORDER_LINES {
         int OrderId PK
-        int LineNo PK
+        int LineNumber PK
         int ProductId FK
     }
 ```

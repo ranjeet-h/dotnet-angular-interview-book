@@ -324,6 +324,33 @@ Checks:
 
 **Avoid saying:** "EF is slow, so we wrote everything in stored procedures." Most EF slowness comes from how the query is written.
 
+### Q9. How do you page through millions of rows?
+
+**Say this first:** `OFFSET` gets slower on later pages, because SQL Server reads and throws away the skipped rows. For large tables I use keyset paging. I ask for rows after the last row I showed, using an index.
+
+<details>
+<summary>Deeper answer</summary>
+
+```sql
+-- Next page: rows older than the last one on the current page
+SELECT TOP (20) OrderId, OrderDate, Amount
+FROM dbo.Orders
+WHERE OrderDate < @LastDate
+   OR (OrderDate = @LastDate AND OrderId < @LastId)  -- OrderId breaks ties
+ORDER BY OrderDate DESC, OrderId DESC;
+
+-- The index that makes each page equally fast
+CREATE INDEX IX_Orders_Date_Id ON dbo.Orders (OrderDate DESC, OrderId DESC) INCLUDE (Amount);
+```
+
+The trade-off: users cannot jump straight to page 500. It suits "load more" and infinite scroll. `OFFSET` is fine for small tables with page numbers.
+
+</details>
+
+**Follow-ups:**
+- Why must the sort be unique? (Ties could repeat or skip rows between pages.)
+- How do you show the total count cheaply? (Cache it, or show "more" instead of an exact number.)
+
 ## Mistakes in real projects
 
 1. **Testing with a different parameter than production.** The query is fast in SSMS, slow in the app. Fix: test with the real parameter values and look at the app's cached plan.

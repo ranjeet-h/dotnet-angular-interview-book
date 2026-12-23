@@ -449,3 +449,150 @@ Rows left: 1, 2 and 4. The result says `(3 rows affected)`.
 - You can delete through a CTE in SQL Server.
 - Old way: `DELETE ... WHERE EXISTS` a copy with a smaller ID.
 - Be safe: `SELECT` first, use a transaction, take a backup, fix foreign keys, then add a unique index.
+
+## Problem 5: Swap values with one UPDATE
+
+A `Staff` table stored `M` and `F` the wrong way round. Swap them with one statement and no temporary value.
+
+```sql
+CREATE TABLE dbo.Staff (StaffId INT PRIMARY KEY, Name NVARCHAR(50) NOT NULL, Gender CHAR(1) NULL);
+INSERT INTO dbo.Staff VALUES (1, N'Asha', 'F'), (2, N'Ravi', 'M'), (3, N'Meena', 'F'), (4, N'Kiran', NULL);
+```
+
+## What the interviewer is checking
+
+- Do you know `CASE` inside `UPDATE`?
+- Do you know why one statement is safe, and two statements are not?
+- Do you protect rows that hold `NULL` or another value?
+
+## Think before you code
+
+1. Two separate updates fail. First `M` becomes `F`, then every `F` becomes `M`, including the new ones.
+2. One `UPDATE` reads the old value of each row and writes the new one.
+3. A `CASE` decides the new value for each row.
+4. The `ELSE` keeps `NULL` and any other value as it is.
+
+## Solution
+
+```sql
+UPDATE dbo.Staff
+SET Gender = CASE Gender
+                 WHEN 'M' THEN 'F'
+                 WHEN 'F' THEN 'M'
+                 ELSE Gender          -- without ELSE, other rows would become NULL
+             END;
+```
+
+Cost: one pass over the table, O(n).
+
+## Dry run
+
+| StaffId | Old value | `CASE` result |
+| --- | --- | --- |
+| 1 | F | M |
+| 2 | M | F |
+| 3 | F | M |
+| 4 | NULL | NULL |
+
+The message says four rows were affected, because there is no `WHERE`.
+
+## Edge cases
+
+- **Missing `ELSE`.** Every value that is not `M` or `F` becomes `NULL`.
+- **Only real changes.** Add `WHERE Gender IN ('M', 'F')` to skip other rows.
+- **Big tables.** One update holds many locks. Run it in a quiet window, or in batches by key range.
+
+## Follow-up versions
+
+- **Swap two columns.** `UPDATE t SET A = B, B = A` works in SQL Server, because the right side uses old values.
+- **Same in MySQL.** MySQL applies assignments from left to right, so the column swap gives a different result.
+
+## Remember this
+
+- `UPDATE` with `CASE` swaps values in one step.
+- Keep an `ELSE`, or other values turn into `NULL`.
+- The right side of `SET` sees the old row values in SQL Server.
+
+## Problem 6: Turn rows into columns (pivot)
+
+Show one row per region, with one column of sales for each month.
+
+```sql
+CREATE TABLE dbo.Sales (Region VARCHAR(10) NOT NULL, SaleMonth CHAR(3) NOT NULL, Amount DECIMAL(10,2) NOT NULL);
+INSERT INTO dbo.Sales VALUES
+('North','Jan',100), ('North','Feb',150), ('North','Jan',20),
+('South','Jan',200), ('South','Feb',50),  ('South','Mar',70);
+```
+
+## What the interviewer is checking
+
+- Can you do it with `SUM` and `CASE`, which works in every database?
+- Do you know the `PIVOT` operator and its trap?
+- What do you do when the month list is not known in advance?
+
+## Think before you code
+
+1. The result has one row per region, so group by `Region`.
+2. Each month column sums only the rows of that month.
+3. A `CASE` inside `SUM` picks those rows.
+
+## Solution
+
+Conditional aggregation, the most portable way:
+
+```sql
+SELECT Region,
+       SUM(CASE WHEN SaleMonth = 'Jan' THEN Amount ELSE 0 END) AS Jan,
+       SUM(CASE WHEN SaleMonth = 'Feb' THEN Amount ELSE 0 END) AS Feb,
+       SUM(CASE WHEN SaleMonth = 'Mar' THEN Amount ELSE 0 END) AS Mar
+FROM dbo.Sales
+GROUP BY Region;
+```
+
+With the `PIVOT` operator (SQL Server 2005 and later):
+
+```sql
+SELECT Region, [Jan], [Feb], [Mar]
+FROM (SELECT Region, SaleMonth, Amount FROM dbo.Sales) AS src   -- only these three columns
+PIVOT (SUM(Amount) FOR SaleMonth IN ([Jan], [Feb], [Mar])) AS p;
+```
+
+Cost: one scan and one group, about O(n).
+
+## Dry run
+
+| Region | Jan | Feb | Mar |
+| --- | --- | --- | --- |
+| North | 120 | 150 | 0 |
+| South | 200 | 50 | 70 |
+
+With `PIVOT`, North shows `NULL` for March instead of 0. Wrap the column in `ISNULL` to show 0.
+
+## Edge cases
+
+- **Extra columns in the source.** `PIVOT` groups by every column you do not name. A stray `Id` column gives one row per sale.
+- **A month with no rows.** It still appears as a column, with `NULL` or 0.
+- **Unknown month list.** Column names must be fixed text, so you need dynamic SQL.
+
+## Follow-up versions
+
+- **Dynamic columns (SQL Server 2017 and later).** Build the column list with `STRING_AGG` and `QUOTENAME`, then run it with `sp_executesql`:
+
+```sql
+DECLARE @cols NVARCHAR(MAX) =
+    (SELECT STRING_AGG(CAST(QUOTENAME(SaleMonth) AS NVARCHAR(MAX)), ',')
+     FROM (SELECT DISTINCT SaleMonth FROM dbo.Sales) AS m);
+
+DECLARE @sql NVARCHAR(MAX) = N'SELECT Region, ' + @cols + N'
+    FROM (SELECT Region, SaleMonth, Amount FROM dbo.Sales) AS src
+    PIVOT (SUM(Amount) FOR SaleMonth IN (' + @cols + N')) AS p;';
+EXEC sys.sp_executesql @sql;
+```
+
+- **The other direction.** `UNPIVOT`, or `CROSS APPLY (VALUES ...)`, turns columns back into rows.
+
+## Remember this
+
+- `SUM(CASE WHEN ... THEN Amount END)` with `GROUP BY` is the safe pivot.
+- `PIVOT` groups by every column you do not mention.
+- Unknown column lists need dynamic SQL with `QUOTENAME`.

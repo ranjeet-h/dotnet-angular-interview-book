@@ -84,7 +84,7 @@ WHERE CustomerId = @CustomerId          -- seek on the first key column
 ORDER BY OrderDate DESC;                -- already sorted in the index, so no Sort step
 ```
 
-The same index in EF Core code-first (EF Core 5 and later for `IncludeProperties`, a SQL Server-only option):
+The same index in EF Core code-first (`IncludeProperties` is a SQL Server-only option):
 
 ```csharp
 modelBuilder.Entity<Order>()
@@ -115,7 +115,7 @@ ALTER INDEX IX_Orders_CustomerId_OrderDate ON dbo.Orders REBUILD WITH (ONLINE = 
 | SQL Server 2012 and 2014 | 2012 added non-clustered columnstore indexes, read-only at first. 2014 added updatable clustered columnstore and inline `INDEX` syntax in `CREATE TABLE`. | "Columnstore is for reports, not for OLTP lookups." |
 | SQL Server 2016 and 2017 | Non-clustered index key size up to 1,700 bytes (clustered stays 900). Updatable non-clustered columnstore on row tables. 2017 added resumable online index rebuild. | "On big tables we rebuild online, and on 2017+ we can pause and resume a rebuild." |
 | SQL Server 2019 and later, Azure SQL Database | `OPTIMIZE_FOR_SEQUENTIAL_KEY` helps when many sessions insert at the end of an identity index. Resumable online index create. | "For heavy inserts on an identity key, 2019 has OPTIMIZE_FOR_SEQUENTIAL_KEY." |
-| EF6 on .NET Framework | `[Index]` attribute (EF 6.1 and later) or `HasIndex` through `IndexAnnotation`. No `INCLUDE` support. | "In EF6 we wrote covering indexes in migration SQL by hand." |
+| EF6 on .NET Framework | `[Index]` attribute or `IndexAnnotation` (EF 6.1), and `HasIndex` (EF 6.2 and later). No `INCLUDE` support. | "In EF6 we wrote covering indexes in migration SQL by hand." |
 | EF Core 5 to 10 | `HasIndex`, `IsUnique`, `HasFilter`, `IncludeProperties`. EF Core 5 added the `[Index]` attribute on the class. | "In EF Core I define indexes in the model, so migrations create them." |
 
 ## Interview questions

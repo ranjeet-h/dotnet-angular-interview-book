@@ -120,6 +120,7 @@ options.UseSqlServer(cs);
 options.UseNpgsql(cs);
 
 // MySQL: package Pomelo.EntityFrameworkCore.MySql (community, widely used)
+// Oracle also ships MySql.EntityFrameworkCore. Check which one supports your EF Core version.
 options.UseMySql(cs, ServerVersion.AutoDetect(cs));
 ```
 

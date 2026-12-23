@@ -385,7 +385,7 @@ Cost: `ROW_NUMBER` needs the rows in order. With the primary key on `EmployeeId`
 
 Odd rows: Sunita, Priya, Kavya, Sneha. Even rows: Rahul, Arjun, Vikram.
 
-Why the ID trick fails. Delete Priya (ID 3). The IDs left are 1, 2, 4, 5, 6, 7.
+Why the ID trick fails. Suppose ID 3 is missing, for example after a delete. The IDs left are 1, 2, 4, 5, 6, 7.
 
 - `ROW_NUMBER` gives 1 to 6. Odd rows are IDs 1, 4 and 6.
 - `EmployeeId % 2 = 1` gives IDs 1, 5 and 7. That is wrong.

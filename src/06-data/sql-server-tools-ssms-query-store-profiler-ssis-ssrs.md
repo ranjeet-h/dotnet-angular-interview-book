@@ -105,7 +105,7 @@ ALTER EVENT SESSION SlowQueries ON SERVER STATE = START;
 | SQL Server 2016 | **Query Store** arrives. It is off by default. | "From 2016, I turn Query Store on for every important database." |
 | SQL Server 2017 | Query Store also saves wait stats per query. | "Query Store shows what a query waited on, like locks or I/O." |
 | SQL Server 2022 | Query Store is on by default for new databases. **Query Store hints** let you add hints without changing code. | "With hints, we fix a plan without a code release." |
-| SQL Server 2025 and later | Microsoft is moving on-premises reporting toward Power BI Report Server. Check the docs for SSRS in your version. | "For new reports, I check Power BI and Power BI Report Server first." |
+| SQL Server 2025 and later | SQL Server 2025 does not ship a new SSRS. Power BI Report Server is the on-premises replacement. SSRS 2022 keeps running old reports. | "For new reports, I check Power BI and Power BI Report Server first." |
 | Azure SQL Database | Query Store is on by default. No Profiler; use Extended Events. No SQL Server Agent; use Elastic Jobs, Azure Automation or Azure Data Factory. | "In Azure SQL Database, there is no Agent. We scheduled jobs in Azure Data Factory." |
 | Azure SQL Managed Instance | Close to full SQL Server. It has SQL Server Agent. | "Managed Instance is easier for lift-and-shift, because Agent jobs and cross-database queries still work." |
 | Other tools | Microsoft has retired Azure Data Studio. It suggests VS Code with the MSSQL extension instead. SSMS is still the main tool on Windows. | "I use SSMS daily. On a Mac, I use VS Code with the MSSQL extension." |
@@ -232,7 +232,7 @@ Main parts:
 - **Report server and web portal:** where reports live and run.
 - **Subscriptions:** scheduled delivery by email or to a file share.
 
-SSRS reports are **paginated reports**. They are built for printing, like invoices and statements. **Power BI** is built for interactive dashboards. Power BI can also host paginated reports. Microsoft is moving on-premises reporting toward Power BI Report Server, so check the docs for your version.
+SSRS reports are **paginated reports**. They are built for printing, like invoices and statements. **Power BI** is built for interactive dashboards. Power BI can also host paginated reports. SQL Server 2025 does not ship a new SSRS. Power BI Report Server takes its place on-premises.
 
 </details>
 

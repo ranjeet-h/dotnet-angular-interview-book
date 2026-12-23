@@ -63,7 +63,7 @@ WHERE Rn <= 2
 ORDER BY Dept, Rn;
 ```
 
-How the three ranking functions treat the tie:
+How the three ranking functions treat the tie. For `RANK` and `DENSE_RANK`, order by salary only:
 
 | Function | IT department numbers | Rows with number 2 or less |
 | --- | --- | --- |
@@ -489,3 +489,85 @@ Cost: one ordered pass, O(n), because the primary key is on `SalesMonth`.
 - `NULLIF(divisor, 0)` stops divide-by-zero errors.
 - Use `100.0`, not `100`, for percents.
 - `LAG(x, 12)` compares with the same month last year.
+
+## Problem 6: Longest run of consecutive login days
+
+For each user, find the longest run of days with a login, with no day missed. This is called **gaps and islands**.
+
+```sql
+CREATE TABLE dbo.Logins (UserId INT NOT NULL, LoginDate DATE NOT NULL);
+INSERT INTO dbo.Logins VALUES
+(1,'2026-01-01'), (1,'2026-01-02'), (1,'2026-01-02'), (1,'2026-01-03'),
+(1,'2026-01-05'), (1,'2026-01-06'), (2,'2026-01-10');
+```
+
+## What the interviewer is checking
+
+- Can you group rows that are next to each other in time?
+- Do you remove two logins on the same day first?
+- Do you know the "date minus row number" idea?
+
+## Think before you code
+
+1. Keep one row per user per day.
+2. Number each user's days in date order.
+3. Subtract the row number, as days, from the date.
+4. Days in one run get the same result, because both grow by one. A gap changes the result.
+5. Group by that value and count.
+
+## Solution
+
+```sql
+WITH LoginDays AS (
+    SELECT DISTINCT UserId, LoginDate FROM dbo.Logins        -- two logins in one day count once
+),
+Grouped AS (
+    SELECT UserId, LoginDate,
+           DATEADD(DAY,
+                   -CAST(ROW_NUMBER() OVER (PARTITION BY UserId ORDER BY LoginDate) AS INT),
+                   LoginDate) AS IslandKey                   -- same value inside one run
+    FROM LoginDays
+),
+Streaks AS (
+    SELECT UserId, MIN(LoginDate) AS StartDate, MAX(LoginDate) AS EndDate, COUNT(*) AS DayCount
+    FROM Grouped
+    GROUP BY UserId, IslandKey
+)
+SELECT TOP (1) WITH TIES UserId, StartDate, EndDate, DayCount
+FROM Streaks
+ORDER BY ROW_NUMBER() OVER (PARTITION BY UserId ORDER BY DayCount DESC, StartDate);
+```
+
+`TOP (1) WITH TIES` keeps every row that ties on the order value. Here that is row number 1 for each user. `DATEADD` needs an `INT`, so the `BIGINT` row number is cast.
+
+Cost: one sort per user, O(n log n).
+
+## Dry run
+
+| UserId | Day | Row number | Day minus row number |
+| --- | --- | --- | --- |
+| 1 | 01 Jan | 1 | 31 Dec |
+| 1 | 02 Jan | 2 | 31 Dec |
+| 1 | 03 Jan | 3 | 31 Dec |
+| 1 | 05 Jan | 4 | 01 Jan |
+| 1 | 06 Jan | 5 | 01 Jan |
+| 2 | 10 Jan | 1 | 09 Jan |
+
+User 1 has runs of 3 days and 2 days. The answer is 01 to 03 January with 3 days. User 2 has 1 day.
+
+## Edge cases
+
+- **Two logins on one day.** Without `DISTINCT`, the row numbers drift and the runs break.
+- **Two runs of equal length.** The extra `StartDate` sort picks the earlier one.
+- **Date and time column.** Cast to `DATE` first, or each time looks like a new day.
+
+## Follow-up versions
+
+- **Users with at least 3 days in a row.** Filter `Streaks` with `WHERE DayCount >= 3`.
+- **Find missing IDs or dates.** Use `LEAD` and keep rows where the next value is more than one step away.
+
+## Remember this
+
+- Date minus row number stays the same inside a run.
+- Remove duplicate days first.
+- `LEAD` finds gaps. Row number grouping finds islands.

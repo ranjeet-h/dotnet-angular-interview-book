@@ -202,6 +202,104 @@ COMMIT;
 | Concurrency | Not mentioned | Conditional update for stock, unique key for payments |
 | Scale | "Use NoSQL" | One Azure SQL database first. Then Redis for reads, a read replica for reports, then archiving. |
 
+## Interview questions
+
+### Q1. How do you model a many-to-many relationship?
+
+**Say this first:** I add a third table, called a junction table, with a foreign key to each side. In this design, `OrderItems` links orders and products. Facts about the link, like quantity and price, live in that table.
+
+<details>
+<summary>Deeper answer</summary>
+
+The primary key is often the two foreign keys together. If the same pair can repeat, I use its own `IDENTITY` key instead.
+
+In EF Core 5 and later, a plain many-to-many needs no join class. When the link has its own data, make the join table a real entity.
+
+</details>
+
+**Follow-ups:**
+- Which index would you add to a junction table? (The key covers the first column. Add one that starts with the second.)
+
+**Avoid saying:** "I put a comma-separated list of IDs in one column." You lose foreign keys and fast search.
+
+### Q2. How do you keep the history of price or status changes?
+
+**Say this first:** For values that the business asks about, I add a history table with the old value, the time and the user. For full row history, SQL Server temporal tables do it for me.
+
+<details>
+<summary>Deeper answer</summary>
+
+`OrderStatusHistory` gets one row for each status change. The `Orders` row keeps only the current status, so reads stay simple.
+
+A temporal table (SQL Server 2016 and later) keeps old row versions by itself. It does not record who made the change, so add a `ModifiedBy` column.
+
+</details>
+
+**Follow-ups:**
+- How do you see the data as it was last month? (`FOR SYSTEM_TIME AS OF` on a temporal table.)
+
+### Q3. How would the design change for many sellers or tenants?
+
+**Say this first:** I add a `TenantId` or `SellerId` column to every table that belongs to one of them. I put it first in the main indexes. The app or row-level security filters every query by it.
+
+<details>
+<summary>Deeper answer</summary>
+
+Three common choices:
+
+- **Shared tables with a `TenantId`.** Cheapest to run. A missing filter leaks data.
+- **One schema per tenant.** More separation, more scripts to run.
+- **One database per tenant.** Best separation and easy restore. It costs more, so Azure elastic pools help.
+
+In EF Core, a global query filter on `TenantId` stops most missing filters.
+
+</details>
+
+**Follow-ups:**
+- What can still leak data with a query filter? (Raw SQL, or code that calls `IgnoreQueryFilters()`.)
+
+**Avoid saying:** "Each developer remembers to add `WHERE TenantId`." One miss shows another company's data.
+
+### Q4. How do you change the schema of a live system without downtime?
+
+**Say this first:** I use the expand and contract method. First I add the new column or table. Then I move the data and switch the code. I remove the old part only in a later release.
+
+<details>
+<summary>Deeper answer</summary>
+
+Example: splitting `FullName` into two columns.
+
+1. Add `FirstName` and `LastName` as nullable columns.
+2. Release code that writes both old and new columns.
+3. Fill old rows in small batches.
+4. Release code that reads only the new columns.
+5. In a later release, drop `FullName`.
+
+Each step works with the version of the app before it. So a rollback stays safe.
+
+</details>
+
+**Follow-ups:**
+- Why fill old rows in batches? (To keep locks short and the log small.)
+
+**Avoid saying:** "We rename the column and deploy the code at the same time." Old app instances fail during the release.
+
+### Q5. How do you stop two people from booking the same seat?
+
+**Say this first:** I let the database enforce it, with a unique key on show and seat. The second insert fails, and the app shows "seat taken". A check in C# alone is not enough.
+
+<details>
+<summary>Deeper answer</summary>
+
+A read-then-insert has a gap between the two steps. Two requests can both see the seat as free. A `UNIQUE (ShowId, SeatId)` constraint closes the gap.
+
+For a short hold, store an expiry time on the booking row. A background job frees holds that were not paid.
+
+</details>
+
+**Follow-ups:**
+- What error number does SQL Server return for a duplicate key? (2627 for a unique constraint, 2601 for a unique index.)
+
 ## Remember this
 
 - Ask first: actions, users, scale, history, deletes, money and time.

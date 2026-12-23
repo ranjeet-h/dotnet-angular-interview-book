@@ -99,6 +99,69 @@ public static List<(int From, int To, long Paise)> Settle(Dictionary<int, long> 
 
 This needs at most one payment less than the number of people. It is good, but not always the smallest possible number.
 
+### More split types
+
+```csharp
+public static IReadOnlyList<Share> ExactSplit(long total, IReadOnlyList<Share> shares)
+{
+    if (shares.Sum(s => s.Paise) != total)
+        throw new ArgumentException("Shares must add up to the total");
+    return shares;
+}
+
+// Percent in basis points: 2500 means 25%. They must add to 10000.
+public static IReadOnlyList<Share> PercentSplit(long total,
+    IReadOnlyList<(int UserId, int Points)> parts)
+{
+    if (parts.Sum(p => p.Points) != 10_000)
+        throw new ArgumentException("Percentages must add up to 100");
+
+    var shares = parts.Select(p => new Share(p.UserId, total * p.Points / 10_000)).ToList();
+    var left = total - shares.Sum(s => s.Paise);          // rounding leftover
+    for (var i = 0; i < left; i++)
+        shares[i] = shares[i] with { Paise = shares[i].Paise + 1 };
+    return shares;
+}
+```
+
+Whole numbers avoid rounding surprises.
+
+### A worked example
+
+Asha pays ₹900 for Asha, Ben and Chen. Then Ben pays ₹300 for all three.
+
+| Person | Paid | Share | Net |
+|---|---|---|---|
+| Asha | 900 | 400 | +500 |
+| Ben | 300 | 400 | -100 |
+| Chen | 0 | 400 | -400 |
+
+The nets add to zero. Settling: Chen pays Asha 400, then Ben pays Asha 100. Two payments.
+
+### Tables
+
+```sql
+CREATE TABLE Expenses (
+    Id        bigint IDENTITY PRIMARY KEY,
+    GroupId   int NOT NULL,
+    PaidBy    int NOT NULL,
+    Paise     bigint NOT NULL CHECK (Paise > 0),
+    RequestId uniqueidentifier NOT NULL UNIQUE
+);
+CREATE TABLE ExpenseShares (
+    ExpenseId bigint NOT NULL REFERENCES Expenses(Id),
+    UserId    int NOT NULL,
+    Paise     bigint NOT NULL,
+    CONSTRAINT PK_ExpenseShares PRIMARY KEY (ExpenseId, UserId)
+);
+```
+
+Save an expense and its shares in one transaction. A settlement is a row too, a payment from one user to another.
+
+### Cost of the settle method
+
+With `n` people, each loop scans all balances, so the worst case is about `n²` steps. Groups are small, so this is fine. Two heaps make it faster for very large sets. Finding the true minimum number of payments is a much harder problem.
+
 ## What can fail
 
 - **Shares do not add up:** reject the expense.
@@ -115,6 +178,101 @@ This needs at most one payment less than the number of people. It is good, but n
 | Loses the leftover paisa | Shares it out |
 | `if` per split type | A split interface |
 | Claims the fewest payments | States the limit of the greedy method |
+
+## Interview questions
+
+### Q1. How do you store money?
+
+**Say this first:** `decimal`, or whole paise in a `long`. Never `float` or `double`.
+
+<details>
+<summary>Deeper answer</summary>
+
+Binary floating types cannot hold 0.1 exactly. Small errors add up and totals stop matching.
+
+</details>
+
+**Follow-ups:**
+- What SQL type would you use?
+
+### Q2. How do you split 100 rupees among 3?
+
+**Say this first:** Give 3,334 paise to one and 3,333 to the other two.
+
+<details>
+<summary>Deeper answer</summary>
+
+Decide who gets the extra paisa by a fixed rule. The shares must add up to the total.
+
+</details>
+
+**Follow-ups:**
+- Is it fair over many expenses?
+
+### Q3. How are balances worked out?
+
+**Say this first:** For each person, total paid minus total share.
+
+<details>
+<summary>Deeper answer</summary>
+
+The sum of all balances is always zero. That is a useful test.
+
+</details>
+
+**Follow-ups:**
+- How do settlements change it?
+
+### Q4. How do you reduce the number of payments?
+
+**Say this first:** Repeatedly match the biggest debtor with the biggest creditor.
+
+<details>
+<summary>Deeper answer</summary>
+
+It gives at most `n - 1` payments. It is a greedy method, so not always the minimum.
+
+</details>
+
+**Follow-ups:**
+- What is a greedy method?
+
+**Avoid saying:** "This always gives the fewest payments."
+
+### Q5. Someone edits an old expense. What happens?
+
+**Say this first:** Balances are recalculated. Keep a history of who changed what.
+
+<details>
+<summary>Deeper answer</summary>
+
+Adding a reversal and a new entry keeps a clear audit trail. Use a version number to catch two edits at once.
+
+</details>
+
+**Follow-ups:**
+- What if it was already settled?
+
+### Q6. How do you add a new split type?
+
+**Say this first:** A new class for the split interface. The rest of the code does not change.
+
+<details>
+<summary>Deeper answer</summary>
+
+Each type may need different input, such as weights. Let a small request object carry it.
+
+</details>
+
+**Follow-ups:**
+- Which principle does this follow?
+
+## Common mistakes
+
+- Storing only balances, so nobody can explain them.
+- Losing paise to rounding.
+- Mixing currencies in one total.
+- No check that the payer and users belong to the group.
 
 ## Remember this
 

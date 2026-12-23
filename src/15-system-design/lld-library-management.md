@@ -131,6 +131,76 @@ public class LibraryService
 
 A next step is lending an `OnHold` copy to the first member in the queue. Then remove them from the queue.
 
+### A policy class
+
+```csharp
+public class StandardPolicy : ILoanPolicy
+{
+    public int MaxBooks(Member m) => 3;
+    public int Days(Member m) => 14;
+    public decimal Fine(int daysLate) => daysLate * 5m;   // example rate
+}
+```
+
+Faculty members could get another policy. The service does not change.
+
+### Lending a held copy
+
+Store who the copy is held for. Only that member may borrow it.
+
+```csharp
+public void HandOver(BookCopy copy, Member member)
+{
+    lock (_gate)
+    {
+        var queue = _waiting.GetValueOrDefault(copy.Book.Isbn);   // .NET Core 2.0 and later
+        if (copy.Status != CopyStatus.OnHold || queue is null || queue.Count == 0
+            || queue.Peek() != member)
+            throw new InvalidOperationException("This copy is not held for you");
+
+        queue.Dequeue();
+        copy.Status = CopyStatus.Available;   // Lend can now run for this member
+    }
+}
+```
+
+`lock` is re-entrant for the same thread. So a method that holds it may call `Lend`.
+
+### The same design with a database
+
+```sql
+CREATE TABLE Loans (
+    Id         int IDENTITY PRIMARY KEY,
+    CopyId     int NOT NULL,
+    MemberId   int NOT NULL,
+    DueOn      date NOT NULL,
+    ReturnedOn date NULL
+);
+
+-- One open loan per copy, even with many servers.
+CREATE UNIQUE INDEX UX_Loans_OpenCopy ON Loans (CopyId) WHERE ReturnedOn IS NULL;
+```
+
+The filtered unique index is the real guard. The C# check only gives a friendly message.
+
+### Searching
+
+A catalogue search by title or author is a query over `Books`. Return a page of results with the count of free copies.
+
+```csharp
+var page = await db.Books
+    .Where(b => b.Title.StartsWith(term))
+    .OrderBy(b => b.Title)
+    .Select(b => new { b.Title, b.Author,
+                       Free = b.Copies.Count(c => c.Status == CopyStatus.Available) })
+    .Take(20)
+    .ToListAsync();
+```
+
+### A test to mention
+
+Lend up to the limit, then expect the next call to fail. Return late and check the fine. Pass `today` in, so tests do not depend on the real date.
+
 ## What can fail
 
 - **Same copy lent twice:** the lock stops it in one process. A database needs a unique active loan.
@@ -146,6 +216,101 @@ A next step is lending an `OnHold` copy to the first member in the queue. Then r
 | Fine logic inside `Return` with numbers | Fine rule in a policy |
 | Uses text for status | Uses an enum |
 | No history | Keeps loan records |
+
+## Interview questions
+
+### Q1. What are the main classes?
+
+**Say this first:** Book, copy, member, loan, a loan policy and a service that applies rules.
+
+<details>
+<summary>Deeper answer</summary>
+
+A loan joins a copy and a member for a period. Reservation is about the book, not one copy.
+
+</details>
+
+**Follow-ups:**
+- Why is `Loan` its own class?
+
+### Q2. Why separate `Book` and `BookCopy`?
+
+**Say this first:** Title details are shared. Status and barcode belong to each physical copy.
+
+<details>
+<summary>Deeper answer</summary>
+
+Without it you repeat title data and cannot say which copy is out.
+
+</details>
+
+**Follow-ups:**
+- Where does an e-book fit?
+
+### Q3. Where do borrowing rules live?
+
+**Say this first:** In a policy behind an interface, chosen by member type.
+
+<details>
+<summary>Deeper answer</summary>
+
+It keeps `if member is student` checks out of the service. A new member type adds a class.
+
+</details>
+
+**Follow-ups:**
+- Would you use inheritance for members?
+
+### Q4. Two librarians lend the same copy at once. What happens?
+
+**Say this first:** In one process a lock stops it. With many servers, the database index does.
+
+<details>
+<summary>Deeper answer</summary>
+
+Catch the unique violation and show "already lent". Do not rely on reading the status first.
+
+</details>
+
+**Follow-ups:**
+- Which SQL error numbers mean a duplicate key?
+
+**Avoid saying:** "It cannot happen."
+
+### Q5. How do you calculate a fine?
+
+**Say this first:** Days late from the due date, passed to the policy.
+
+<details>
+<summary>Deeper answer</summary>
+
+Use `decimal` for money. Ask about holidays, a maximum fine and grace days.
+
+</details>
+
+**Follow-ups:**
+- When is the fine recorded?
+
+### Q6. How would you add notifications?
+
+**Say this first:** Raise an event when a reserved book returns, and let a notifier handle it.
+
+<details>
+<summary>Deeper answer</summary>
+
+The library service should not know about email. This is the Observer idea, or a domain event.
+
+</details>
+
+**Follow-ups:**
+- What if sending fails?
+
+## Common mistakes
+
+- One `Book` class with an `IsAvailable` flag.
+- Throwing `Exception` with no clear message.
+- Reading `DateTime.Now` inside rule code.
+- Making every class a singleton.
 
 ## Remember this
 

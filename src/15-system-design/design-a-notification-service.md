@@ -93,6 +93,68 @@ A crash between send and save can still cause a second message. Pass the request
 
 Retries: wait longer after each failure, for example 1, 5 and 30 minutes. After the last try, move the message to the dead-letter queue. Raise an alert.
 
+### Rough numbers
+
+Example numbers: 2 million notifications a day is about 23 a second. A sale can send 500,000 in ten minutes, about 830 a second. The queue absorbs that. The provider's rate limit then sets the send speed.
+
+### Publishing to Azure Service Bus
+
+```csharp
+// Azure.Messaging.ServiceBus
+var message = new ServiceBusMessage(JsonSerializer.Serialize(payload))
+{
+    MessageId = $"{requestId}:{channel}"   // used by duplicate detection, if enabled
+};
+await _sender.SendMessageAsync(message, ct);
+```
+
+Duplicate detection only covers a time window. Keep the database unique key too.
+
+### Consuming safely
+
+```csharp
+_processor.ProcessMessageAsync += async args =>
+{
+    var n = args.Message.Body.ToObjectFromJson<NotificationMessage>();
+    await _handler.HandleAsync(n, args.CancellationToken);
+    await args.CompleteMessageAsync(args.Message);   // only after success
+};
+_processor.ProcessErrorAsync += args =>
+{
+    _logger.LogError(args.Exception, "Service Bus error");
+    return Task.CompletedTask;
+};
+await _processor.StartProcessingAsync(ct);
+```
+
+If the handler throws, the message is delivered again. After the maximum delivery count, it goes to the **dead-letter queue**. To wait between tries, schedule a new copy for later.
+
+### The outbox, so nothing is lost
+
+The order service saves the order and an outbox row in one transaction. A worker reads unsent rows, publishes them and marks them sent. It may publish twice after a crash, so consumers must accept repeats.
+
+### Preferences and quiet hours
+
+```sql
+CREATE TABLE Preferences (
+    UserId   int NOT NULL,
+    Category varchar(30) NOT NULL,   -- Security, Orders, Marketing
+    Channel  varchar(10) NOT NULL,
+    Enabled  bit NOT NULL,
+    CONSTRAINT PK_Preferences PRIMARY KEY (UserId, Category, Channel)
+);
+```
+
+Security messages ignore the opt-out. Marketing must respect it. For quiet hours, delay non-urgent messages to the morning.
+
+### Templates
+
+Store templates with a name, language, channel and version. Fill them in the worker. Encode user values in HTML email, so nobody can inject markup.
+
+### Knowing what happened
+
+Providers can report delivery later through a webhook. Update the status to Delivered or Bounced. Verify that the call really comes from the provider. Watch queue length, age of the oldest message and failure rate.
+
 ## What can fail
 
 - **Provider is down:** retry with delays, or switch to a second provider.
@@ -110,6 +172,101 @@ Retries: wait longer after each failure, for example 1, 5 and 30 minutes. After 
 | One flow for all | Separates urgent and bulk |
 | No preferences | Respects opt-out |
 | "Retry until it works" | Limited retries and dead letters |
+
+## Interview questions
+
+### Q1. Why use a queue?
+
+**Say this first:** The caller returns fast, spikes are absorbed and failed sends can retry.
+
+<details>
+<summary>Deeper answer</summary>
+
+Without it, a slow provider holds web requests open. The queue also lets me add workers separately.
+
+</details>
+
+**Follow-ups:**
+- Which Azure queue would you use and why?
+
+### Q2. Can you guarantee a message is sent exactly once?
+
+**Say this first:** Not fully. I aim for at-least-once delivery and make repeats harmless.
+
+<details>
+<summary>Deeper answer</summary>
+
+A worker can crash after the provider accepts but before I record it. A provider-side request ID, when offered, closes most of that gap.
+
+</details>
+
+**Follow-ups:**
+- Which message types must never repeat?
+
+**Avoid saying:** "The queue guarantees exactly once."
+
+### Q3. How do you stop a marketing blast from delaying OTPs?
+
+**Say this first:** Separate queues and separate workers for urgent messages.
+
+<details>
+<summary>Deeper answer</summary>
+
+Also keep separate provider limits if possible. An OTP should expire, so drop it if it waits too long.
+
+</details>
+
+**Follow-ups:**
+- How would you set the message time to live?
+
+### Q4. The email provider is down for an hour. What happens?
+
+**Say this first:** Messages wait and retry with growing delays. A circuit breaker stops useless calls.
+
+<details>
+<summary>Deeper answer</summary>
+
+A second provider behind the same interface can take over. Old failures sit in the dead-letter queue until someone replays them.
+
+</details>
+
+**Follow-ups:**
+- Who replays them, and how?
+
+### Q5. How do you add a new channel, such as WhatsApp?
+
+**Say this first:** Add a sender that implements the interface, its queue and its templates.
+
+<details>
+<summary>Deeper answer</summary>
+
+Register senders by channel name. Callers do not change. Check the provider's approval rules for templates first.
+
+</details>
+
+**Follow-ups:**
+- Which design pattern is this?
+
+### Q6. How do you handle a million recipients for one message?
+
+**Say this first:** Store one campaign, then create work in batches in the background.
+
+<details>
+<summary>Deeper answer</summary>
+
+Read users in pages by ID, publish a batch, and save the progress. A restart continues from the last page.
+
+</details>
+
+**Follow-ups:**
+- How do you pause a campaign?
+
+## Common mistakes
+
+- Sending email inside the order request.
+- Logging message bodies that hold codes.
+- Retrying a permanently bad address for days.
+- No alert on the dead-letter queue.
 
 ## Remember this
 

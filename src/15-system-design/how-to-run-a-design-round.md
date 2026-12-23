@@ -93,6 +93,59 @@ Body:   { "items": [ { "productId": 12, "quantity": 2 } ] }
 Reply:  201 Created, { "orderId": 981, "status": "Pending" }
 ```
 
+### A worked opening
+
+The interviewer says, "Design a system for booking meeting rooms." You might answer like this.
+
+1. "Who books, and how many people? Let me assume 2,000 staff and 100 rooms."
+2. "Must have: search free rooms, book, cancel. I leave catering out."
+3. "Traffic is small, perhaps a few requests a second. Correctness matters most: no double booking."
+4. "I will use Angular, one ASP.NET Core API and SQL Server."
+
+That takes two minutes. It shows scope, numbers and the key risk.
+
+### Turning the risk into a deep dive
+
+```sql
+-- Reject a booking that overlaps an existing one for the same room.
+BEGIN TRAN;
+IF NOT EXISTS (
+    SELECT 1 FROM Bookings WITH (UPDLOCK, HOLDLOCK)
+    WHERE RoomId = @roomId AND StartAt < @endAt AND EndAt > @startAt)
+BEGIN
+    INSERT INTO Bookings (RoomId, UserId, StartAt, EndAt)
+    VALUES (@roomId, @userId, @startAt, @endAt);
+END
+COMMIT;
+```
+
+Then say that an index on `(RoomId, StartAt)` keeps the locked range small.
+
+### More numbers to know by heart
+
+| Quantity | Rough value |
+|---|---|
+| 1 request a second | about 86,000 a day |
+| 1,000 rows of 1 KB | about 1 MB |
+| 1 million rows of 1 KB | about 1 GB |
+| 99.9% uptime | about 43 minutes down a month |
+| 99.99% uptime | about 4 minutes down a month |
+
+### Words that keep the conversation going
+
+- "Let me state an assumption; correct me if it is wrong."
+- "The simple version is this. It breaks when..."
+- "I have two options. I prefer this one because..."
+- "I have not run this in production. I would test it this way."
+
+### When you get stuck
+
+Go back to one user action and trace it step by step. Name what is stored, who reads it and what can fail. Saying your thinking aloud is better than a long silence.
+
+### On a whiteboard or a shared screen
+
+Draw left to right: user, API, data. Label every arrow with what travels on it. Keep a corner for assumptions and numbers. Do not erase the first simple design; extend it.
+
 ## What can fail
 
 Ask yourself these for every box in your diagram.
@@ -116,6 +169,102 @@ Also say how you will know. Name logs, metrics and alerts, for example Applicati
 | Waits to be asked | Checks in: "Shall I go deeper here?" |
 
 If you do not know something, say so. Then say how you would find out. Guessing with confidence is worse.
+
+## Interview questions
+
+### Q1. How do you start a design question?
+
+**Say this first:** I ask about users, main actions, scale and what is out of scope. Then I confirm in one line.
+
+<details>
+<summary>Deeper answer</summary>
+
+Two or three minutes of questions is enough. Too many questions look like delay, so make assumptions and say them.
+
+</details>
+
+**Follow-ups:**
+- What if the interviewer says "you decide"?
+
+### Q2. How do you estimate traffic?
+
+**Say this first:** Users times actions per day, divided by 100,000, then times a peak factor.
+
+<details>
+<summary>Deeper answer</summary>
+
+Example: 100,000 users times 20 actions is 2 million a day. That is about 20 a second, and perhaps 100 at peak.
+
+</details>
+
+**Follow-ups:**
+- What do you do with that number?
+
+### Q3. Why did you choose SQL Server?
+
+**Say this first:** The data is related and needs transactions, and I know how to run it well.
+
+<details>
+<summary>Deeper answer</summary>
+
+Also say when you would choose something else: huge key-value traffic, free-form documents or full-text search.
+
+</details>
+
+**Follow-ups:**
+- When would you add a search engine?
+
+### Q4. Your design has a single point of failure. Where?
+
+**Say this first:** Walk the diagram and name each box that stops everything if it dies.
+
+<details>
+<summary>Deeper answer</summary>
+
+Run at least two app instances. Use a database with failover. Say what the cache or queue outage does to users.
+
+</details>
+
+**Follow-ups:**
+- What is failover?
+
+### Q5. How would you scale this 10 times?
+
+**Say this first:** Find the first limit by numbers, usually the database, then fix that part.
+
+<details>
+<summary>Deeper answer</summary>
+
+Order of steps: indexes and queries, cache, read replicas, queues, then partitioning. Each adds complexity.
+
+</details>
+
+**Follow-ups:**
+- What would you measure first?
+
+### Q6. You do not know a technology they mention. What do you say?
+
+**Say this first:** "I have not used it. I understand it solves this problem. I have solved it with that."
+
+<details>
+<summary>Deeper answer</summary>
+
+Honesty plus a related example is safer than guessing. Ask what it does in their system.
+
+</details>
+
+**Follow-ups:**
+- How do you learn a new tool?
+
+**Avoid saying:** "Yes, I know it", followed by vague words.
+
+## Common mistakes
+
+- Drawing microservices and Kubernetes for 2,000 users.
+- Saying product names with no reason for them.
+- Never talking about data or failure.
+- Not listening to the interviewer's hints.
+- Running out of time without a summary.
 
 ## Remember this
 

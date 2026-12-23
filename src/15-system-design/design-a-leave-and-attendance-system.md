@@ -90,6 +90,82 @@ An index on `(EmployeeId, LeaveType)` keeps the locked range small. A rejected r
 
 Also reject dates that overlap another active request. Skip holidays and weekly offs when counting days.
 
+### Scope and rough numbers
+
+Example numbers: 5,000 employees, two punches a day each. That is 10,000 punches a day, about 3.6 million a year. One SQL Server handles this easily. So spend your time on correct rules, not on scale.
+
+### The request states
+
+```mermaid
+stateDiagram-v2
+    [*] --> Pending
+    Pending --> Approved
+    Pending --> Rejected
+    Pending --> Cancelled
+    Approved --> Cancelled
+```
+
+Rejected and cancelled requests add a reversing ledger entry. Nothing is deleted.
+
+### Counting leave days
+
+```csharp
+// .NET 6 and later. Weekly offs and holidays come from the company's own tables.
+public static int WorkingDays(DateOnly from, DateOnly to,
+    ISet<DayOfWeek> weeklyOff, ISet<DateOnly> holidays)
+{
+    var count = 0;
+    for (var day = from; day <= to; day = day.AddDays(1))
+    {
+        if (!weeklyOff.Contains(day.DayOfWeek) && !holidays.Contains(day))
+            count++;
+    }
+    return count;
+}
+```
+
+Ask about half days and "sandwich" rules. Some companies count a weekend between two leave days.
+
+### Overlap check
+
+```sql
+-- Two ranges overlap when each starts before the other ends.
+SELECT 1 FROM LeaveRequests
+WHERE EmployeeId = @emp
+  AND Status IN ('Pending', 'Approved')
+  AND FromDate <= @to AND ToDate >= @from;
+```
+
+Run it in the same transaction as the insert, with a lock as above. Otherwise two requests can both pass.
+
+### Monthly accrual that is safe to repeat
+
+```sql
+CREATE UNIQUE INDEX UX_Accrual
+ON LeaveLedger (EmployeeId, LeaveType, AccrualMonth)
+WHERE AccrualMonth IS NOT NULL;   -- AccrualMonth: an extra date column for credits
+```
+
+A job in Azure Functions with a timer trigger can add credits. Running it twice changes nothing.
+
+### Approval levels
+
+Store the steps as rows: request, level, approver, decision, time. Then one-level and three-level approval use the same code. When an approver is away, a delegate rule or an escalation after some days helps.
+
+### Sending data to payroll
+
+Payroll needs a fixed result for a month. After the cut-off, **lock** the month. Later corrections go into the next month as adjustments. Export a file or call an API, and record what was sent.
+
+### Who can see what
+
+| Role | Can see |
+|---|---|
+| Employee | Own records |
+| Manager | Their team |
+| HR | Their company |
+
+Check this in the API, not only by hiding buttons in Angular. Filter every query by company ID.
+
 ## What can fail
 
 - **Two requests at once:** the lock stops double spending.
@@ -107,6 +183,101 @@ Also reject dates that overlap another active request. Skip holidays and weekly 
 | Ignores overlaps | Blocks overlapping leave |
 | Hard-codes rules | Stores rules per company |
 | No audit | Records who approved and when |
+
+## Interview questions
+
+### Q1. Why a ledger and not a balance column?
+
+**Say this first:** A ledger shows how the balance was reached. I can audit it and correct it with a new row.
+
+<details>
+<summary>Deeper answer</summary>
+
+A single column is overwritten and hides history. If summing gets slow, keep a stored total updated in the same transaction.
+
+</details>
+
+**Follow-ups:**
+- How do you handle year-end carry forward?
+
+### Q2. Two requests arrive at the same moment. What happens?
+
+**Say this first:** The balance check locks the rows, so the second waits and sees the new balance.
+
+<details>
+<summary>Deeper answer</summary>
+
+`UPDLOCK` with `HOLDLOCK` keeps the range locked until commit. An index keeps that range narrow. A database lock works across many servers, unlike a C# `lock`.
+
+</details>
+
+**Follow-ups:**
+- Would optimistic concurrency also work?
+
+**Avoid saying:** "I check the balance in the Angular form."
+
+### Q3. How do you handle rules that differ by company?
+
+**Say this first:** Put limits, accrual rates and approval levels in tables with effective dates.
+
+<details>
+<summary>Deeper answer</summary>
+
+An effective date keeps old requests under old rules. For very different logic, use a policy interface with a few implementations.
+
+</details>
+
+**Follow-ups:**
+- Would you build a rule engine?
+
+### Q4. A biometric device was offline for a day. What happens?
+
+**Say this first:** It uploads later. A unique key makes repeated uploads harmless.
+
+<details>
+<summary>Deeper answer</summary>
+
+Attendance for that day is recalculated when late data arrives. Show the day as incomplete until then.
+
+</details>
+
+**Follow-ups:**
+- What if the device clock is wrong?
+
+### Q5. How do you handle night shifts and time zones?
+
+**Say this first:** Store UTC, keep the site's time zone, and assign punches to a shift.
+
+<details>
+<summary>Deeper answer</summary>
+
+A shift from 22:00 to 06:00 belongs to the day it starts, by a common rule. Confirm the company rule.
+
+</details>
+
+**Follow-ups:**
+- What about daylight saving for foreign sites?
+
+### Q6. A monthly job ran twice. How do you protect the data?
+
+**Say this first:** Each credit has a unique key by employee, type and month, so the second insert fails.
+
+<details>
+<summary>Deeper answer</summary>
+
+Make the job skip existing rows and log the count. Jobs should be safe to run again after a crash.
+
+</details>
+
+**Follow-ups:**
+- How would you rerun for one employee?
+
+## Common mistakes
+
+- Using `float` for days, so half days add up wrongly.
+- Counting calendar days instead of working days.
+- Letting a manager approve their own request.
+- Changing closed payroll months.
 
 ## Remember this
 

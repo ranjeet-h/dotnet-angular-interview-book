@@ -86,6 +86,100 @@ The server also adds each new connection to its groups, because groups are lost 
 
 For read receipts, store the last read number per user per conversation. Do not store a flag per message.
 
+### Scope and rough numbers
+
+State your assumptions first. These are example numbers.
+
+- 100,000 daily users, 20,000 online at once.
+- Each user sends 40 messages a day. That is 4 million messages a day.
+- 4,000,000 / 86,400 is about 46 messages a second on average. Plan for 5 times that at peak.
+- At 500 bytes each, storage is about 2 GB a day, before indexes.
+
+The writes are modest. The hard part is keeping 20,000 open connections and delivering in order.
+
+### API and events
+
+| Call | Purpose |
+|---|---|
+| `GET /api/conversations` | List with last message and unread count |
+| `GET /api/conversations/{id}/messages?after=120` | Missed messages |
+| `GET /api/conversations/{id}/messages?before=50` | Older history |
+| Hub `Send` | Send one message |
+| Hub event `message` | A new message arrives |
+| Hub `MarkRead(id, seq)` | Update the read position |
+
+### Giving out sequence numbers safely
+
+```sql
+-- Conversations keeps the last number used. One statement, so no two senders get the same.
+DECLARE @out TABLE (Seq bigint);
+
+BEGIN TRAN;
+UPDATE Conversations
+SET LastSeq = LastSeq + 1
+OUTPUT inserted.LastSeq INTO @out
+WHERE Id = @conversationId;
+
+INSERT INTO Messages (ConversationId, Seq, SenderId, ClientId, Body)
+SELECT @conversationId, Seq, @senderId, @clientId, @body FROM @out;
+COMMIT;
+```
+
+The row lock makes senders in one conversation queue up briefly. Different conversations do not wait for each other.
+
+### Unread counts
+
+Keep `LastReadSeq` per member. The unread count is `LastSeq - LastReadSeq`, with no counting of rows. Deleted messages make it slightly high, so say that.
+
+### Scaling out connections
+
+```csharp
+// Azure SignalR Service holds the client connections for you.
+builder.Services.AddSignalR().AddAzureSignalR();
+
+// Or, self-hosted servers share messages through Redis.
+builder.Services.AddSignalR().AddStackExchangeRedis(redisConnection);
+```
+
+With your own servers, you usually need sticky sessions. That means one client keeps reaching the same server.
+
+### Signing in over WebSockets
+
+Browsers cannot add headers to a WebSocket. The SignalR client sends the token in the `access_token` query value.
+
+```csharp
+builder.Services.Configure<JwtBearerOptions>(JwtBearerDefaults.AuthenticationScheme, o =>
+{
+    o.Events = new JwtBearerEvents
+    {
+        OnMessageReceived = context =>
+        {
+            var token = context.Request.Query["access_token"];
+            if (!string.IsNullOrEmpty(token) &&
+                context.HttpContext.Request.Path.StartsWithSegments("/hubs/chat"))
+                context.Token = token;
+            return Task.CompletedTask;
+        }
+    };
+});
+```
+
+Check that your logs do not store query strings with tokens.
+
+### The Angular side
+
+```typescript
+this.connection = new signalR.HubConnectionBuilder()
+  .withUrl('/hubs/chat', { accessTokenFactory: () => this.auth.token() })
+  .withAutomaticReconnect()
+  .build();
+
+this.connection.on('message', (m: Message) => this.addOnce(m));  // skip repeats by seq
+await this.connection.start();
+```
+
+Show a message at once as "sending". Mark it sent when the server returns its number.
+
 ## What can fail
 
 - **Connection drops:** reconnect, then fetch missed messages.
@@ -103,6 +197,115 @@ For read receipts, store the last read number per user per conversation. Do not 
 | Sorts by client time | Server sequence numbers |
 | One server in mind | Explains scale-out |
 | No offline case | Fetches history and sends push |
+
+## Interview questions
+
+### Q1. How does a message reach the other person?
+
+**Say this first:** The sender calls the server. The server saves it, gives it a number and pushes it to members who are online.
+
+<details>
+<summary>Deeper answer</summary>
+
+Offline members load it later with "messages after my last number". For mobile, a push notification tells them to open the app.
+
+</details>
+
+**Follow-ups:**
+- What if the push fails?
+
+### Q2. Why WebSockets and not polling?
+
+**Say this first:** Polling asks again and again, mostly for nothing. A WebSocket stays open and the server pushes.
+
+<details>
+<summary>Deeper answer</summary>
+
+Long polling and server-sent events are fallbacks. Server-sent events go only from server to client. SignalR chooses the transport for you.
+
+</details>
+
+**Follow-ups:**
+- What happens behind a strict proxy?
+
+### Q3. How do you keep messages in order?
+
+**Say this first:** The server assigns a sequence number per conversation. Clients sort by it.
+
+<details>
+<summary>Deeper answer</summary>
+
+Device clocks differ, so client time is only for display. A gap in numbers tells the client to fetch the missing ones.
+
+</details>
+
+**Follow-ups:**
+- Is global order needed?
+
+**Avoid saying:** "I sort by the time on the phone."
+
+### Q4. How do you avoid duplicate messages?
+
+**Say this first:** The client makes a unique ID per message. A unique constraint rejects the second insert.
+
+<details>
+<summary>Deeper answer</summary>
+
+On a duplicate, return the number already saved. Then a retry looks the same as success.
+
+</details>
+
+**Follow-ups:**
+- Is this called idempotency?
+
+### Q5. How would you handle a group of 5,000 members?
+
+**Say this first:** Save one message, then fan out in batches through a queue. Do not write one row per member.
+
+<details>
+<summary>Deeper answer</summary>
+
+Store read position per member, not per message. Turn off typing and read receipts for very large groups.
+
+</details>
+
+**Follow-ups:**
+- What does fan-out mean?
+
+### Q6. How do you show who is online?
+
+**Say this first:** Count connections per user with an expiry, refreshed by heartbeats.
+
+<details>
+<summary>Deeper answer</summary>
+
+Keep it in Redis, not in SQL. A user with two devices stays online until both are gone. Small delays are fine here.
+
+</details>
+
+**Follow-ups:**
+- What if a server crashes without a disconnect event?
+
+### Q7. When would you leave SQL Server?
+
+**Say this first:** Only when measured write or storage load demands it. I would first partition and archive old messages.
+
+<details>
+<summary>Deeper answer</summary>
+
+The access pattern is simple: by conversation and number. A key-value or wide-column store, such as Azure Cosmos DB, can suit very large scale. `ConversationId` is the natural partition key.
+
+</details>
+
+**Follow-ups:**
+- What would you lose?
+
+## Common mistakes
+
+- Pushing before saving, so a crash loses the message.
+- Keeping online users in a static dictionary with several servers.
+- Trusting the sender ID or conversation ID without a membership check.
+- Loading the whole history when a chat opens.
 
 ## Remember this
 

@@ -13,7 +13,7 @@ Name two or three features you have used, say what problem each one solves, and 
 | .NET | Every November | LTS 3 years, STS 2 years |
 | C# | With each .NET release | Follows the .NET you target |
 | .NET Framework 4.8.x | No new features planned | Follows the Windows version it runs on |
-| Angular | About two major versions a year, with a move to yearly releases | Check the Angular release page |
+| Angular | About once a year from version 22; twice a year before that | 12 months active, then 12 months long term |
 
 **LTS** means long term support. **STS** means standard term support. Even .NET numbers (6, 8, 10) are LTS. Odd numbers (7, 9, 11) are STS.
 

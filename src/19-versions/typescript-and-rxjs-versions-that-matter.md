@@ -50,6 +50,33 @@ const names$ = users$.pipe(map(u => u.name));
 
 **RxJS 7** lets you import operators straight from `'rxjs'` (7.2 and later). It deprecated `toPromise()`. Newer major versions of RxJS are still pre-releases. Check npm before you plan around them.
 
+### Features in code
+
+```typescript
+// 3.7: safe access and fallback
+const city = order?.customer?.city ?? 'Unknown';
+
+// 4.9: check a value against a type and keep the narrow type
+const routes = { home: '/', orders: '/orders' } satisfies Record<string, string>;
+
+// 5.2: dispose at the end of the block
+{
+  using handle = openResource();   // object with [Symbol.dispose]
+}
+```
+
+```typescript
+// RxJS 7: import from one place (7.2 and later)
+import { debounceTime, filter, switchMap, firstValueFrom } from 'rxjs';
+```
+
+### Upgrading safely
+
+- Let `ng update` move TypeScript with Angular.
+- Pin versions in `package.json` and commit the lock file.
+- For TypeScript 6, fix deprecation warnings before any later move to 7.
+- TypeScript 7 is a new native compiler. Its release notes describe using 6.0 beside it for tools that need the old API.
+
 ## What interviewers ask
 
 ### Q1. What replaced `toPromise()`?
@@ -103,6 +130,84 @@ Use `unknown` for data from outside, such as a caught error or parsed JSON. See 
 - Where do you find the table? On angular.dev, under version compatibility.
 
 **Avoid saying:** "Newer is always fine."
+
+### Q4. What does `satisfies` do?
+
+**Say this first:** It checks that a value matches a type, without widening it. You keep the exact property names.
+
+<details>
+<summary>Deeper answer</summary>
+
+With a type annotation, `routes.hom` would be allowed for a string index type. With `satisfies`, the compiler knows the real keys.
+
+</details>
+
+**Follow-ups:**
+- When would you use `as const`?
+
+### Q5. What do TypeScript types not do?
+
+**Say this first:** They do not exist at run time. Bad data from an API still gets in.
+
+<details>
+<summary>Deeper answer</summary>
+
+Check outside data at the boundary, by hand or with a validation library. A generic on `http.get<User>` is only a promise.
+
+</details>
+
+**Follow-ups:**
+- How would you validate an API response?
+
+### Q6. What changed in TypeScript 6.0 that could break a build?
+
+**Say this first:** `strict` is on by default, `types` is empty unless listed, and some old options are deprecated.
+
+<details>
+<summary>Deeper answer</summary>
+
+Projects without explicit settings see new errors. Set the values you want in `tsconfig.json`.
+
+</details>
+
+**Follow-ups:**
+- What is included in `strict`?
+
+### Q7. Which RxJS mistake do you see most?
+
+**Say this first:** Nested `subscribe` calls. I use a flattening operator such as `switchMap` instead.
+
+<details>
+<summary>Deeper answer</summary>
+
+Pick by behaviour: `switchMap` cancels, `concatMap` queues, `mergeMap` runs together, `exhaustMap` ignores. See [flattening operators](../07-angular/rxjs-flattening-operators.md).
+
+</details>
+
+**Follow-ups:**
+- Which one for a save button?
+
+### Q8. Do signals replace RxJS in your app?
+
+**Say this first:** No. I use signals for screen state and RxJS for streams of events over time.
+
+<details>
+<summary>Deeper answer</summary>
+
+`toSignal` and `toObservable` join the two. See [signals vs RxJS](../07-angular/signals-vs-rxjs.md).
+
+</details>
+
+**Follow-ups:**
+- Where would you keep a debounce?
+
+## Common mistakes
+
+- Installing TypeScript 7 in an Angular project that expects 6.0.
+- Saying types protect you from bad server data.
+- Using `any` to silence new strict errors.
+- Calling `toPromise()` in new code.
+- Quoting RxJS 8 as released. Check npm first.
 
 ## Remember this
 

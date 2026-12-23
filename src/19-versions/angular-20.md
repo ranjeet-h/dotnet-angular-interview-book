@@ -30,6 +30,35 @@ Angular 20 made more signal tools stable and moved zoneless close to ready.
 users = toSignal(this.http.get<User[]>('/api/users'), { initialValue: [] });
 ```
 
+### More code
+
+```typescript
+// stable effect: side work only
+effect(() => localStorage.setItem('theme', this.theme()));
+```
+
+```typescript
+// 20.2: zoneless is stable
+bootstrapApplication(App, {
+  providers: [provideZonelessChangeDetection()],
+});
+```
+
+```bash
+# move old structural directives to the new blocks
+ng generate @angular/core:control-flow
+```
+
+Version 20.2 also added native CSS enter and leave animations with `animate.enter` and `animate.leave`. The old animations package was deprecated in that release.
+
+### Upgrade points
+
+- Node 18 is no longer supported.
+- TypeScript 5.8 or later is needed.
+- `TestBed.get` was removed, so use `TestBed.inject`.
+- Old file names keep working. Only new files use the shorter style.
+- Support for version 20 has ended, so move to 21 or 22.
+
 ## What interviewers ask
 
 ### Q1. Are `*ngIf` and `*ngFor` still usable?
@@ -79,6 +108,84 @@ Look for code that changes plain fields in timers or callbacks. See [moving to z
 - How do you test a zoneless component?
 
 **Avoid saying:** "Just delete zone.js from `package.json`." Some screens may stop updating.
+
+### Q4. When should you use `effect`?
+
+**Say this first:** For side work outside Angular state, such as logging, storage or a chart library.
+
+<details>
+<summary>Deeper answer</summary>
+
+Do not use it to build one signal from another. Use `computed` or `linkedSignal`. An effect runs later, not at the line that changed the value.
+
+</details>
+
+**Follow-ups:**
+- How do you clean up inside an effect?
+
+### Q5. Why are `*ngIf` and `*ngFor` deprecated?
+
+**Say this first:** The built-in blocks do the same work with less code and better type checking.
+
+<details>
+<summary>Deeper answer</summary>
+
+`@if` narrows types inside the block. `@for` forces a `track` expression. Structural directives you write yourself still work.
+
+</details>
+
+**Follow-ups:**
+- When would you write a structural directive?
+
+### Q6. What changed about file names?
+
+**Say this first:** New projects use `user-profile.ts` instead of `user-profile.component.ts`.
+
+<details>
+<summary>Deeper answer</summary>
+
+It is a naming style from the CLI, not a compiler rule. Keep one style in a project and set it in the CLI settings.
+
+</details>
+
+**Follow-ups:**
+- Would you rename old files?
+
+### Q7. What replaces `@angular/animations` for simple effects?
+
+**Say this first:** Plain CSS with `animate.enter` and `animate.leave`, from 20.2.
+
+<details>
+<summary>Deeper answer</summary>
+
+You write a CSS class with the animation, and Angular adds or removes it at the right time. Old animation code still runs while it is only deprecated.
+
+</details>
+
+**Follow-ups:**
+- What does deprecated allow you to do?
+
+### Q8. How would you move a team from Angular 20 to 22?
+
+**Say this first:** One major at a time with `ng update`, with tests after each step. Then zoneless and Signal Forms as separate work.
+
+<details>
+<summary>Deeper answer</summary>
+
+Check Node and TypeScript first, since 22 needs TypeScript 6. Check third-party libraries before you start.
+
+</details>
+
+**Follow-ups:**
+- What blocks upgrades most often?
+
+## Common mistakes
+
+- Saying zoneless was stable in 20.0. It was stable from 20.2.
+- Using `effect` to set other signals.
+- Saying deprecated means removed.
+- Renaming every file during the upgrade, which hides real changes.
+- Staying on 20 and calling it supported.
 
 ## Remember this
 

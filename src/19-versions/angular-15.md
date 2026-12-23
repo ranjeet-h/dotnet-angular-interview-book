@@ -32,6 +32,50 @@ export const authGuard: CanActivateFn = () => {
 };
 ```
 
+### Before and after
+
+```typescript
+// Before: a module just to start the app
+@NgModule({
+  declarations: [AppComponent],
+  imports: [BrowserModule, HttpClientModule, RouterModule.forRoot(routes)],
+  bootstrap: [AppComponent],
+})
+export class AppModule {}
+```
+
+```typescript
+// Angular 15 and later
+bootstrapApplication(AppComponent, {
+  providers: [provideRouter(routes), provideHttpClient()],
+});
+```
+
+```typescript
+// a standalone component lists what its template uses
+@Component({
+  selector: 'app-user-list',
+  standalone: true,           // needed up to version 18
+  imports: [NgFor, AsyncPipe, RouterLink],
+  templateUrl: './user-list.component.html',
+})
+export class UserListComponent {}
+```
+
+```typescript
+// a functional interceptor adds a token
+export const authInterceptor: HttpInterceptorFn = (req, next) => {
+  const token = inject(AuthService).token();
+  return next(token ? req.clone({ setHeaders: { Authorization: `Bearer ${token}` } }) : req);
+};
+```
+
+### Upgrade points
+
+- Angular Material's new styling can change how screens look. Check custom CSS.
+- Old Material components were kept for a while under `legacy` imports.
+- Node 14.20 or later was needed.
+
 ## What interviewers ask
 
 ### Q1. What was the main change in Angular 15?
@@ -81,6 +125,73 @@ A button can reuse a tooltip directive and a disabled-state directive. You can e
 - How is it different from inheritance?
 
 **Avoid saying:** "It copies the directive's code into the component." It applies real directive instances to the host.
+
+### Q4. How do you lazy load a standalone component?
+
+**Say this first:** I use `loadComponent` in the route. For a group of routes, I use `loadChildren` with a routes file.
+
+<details>
+<summary>Deeper answer</summary>
+
+```typescript
+{ path: 'reports', loadComponent: () =>
+    import('./reports.component').then(m => m.ReportsComponent) }
+```
+
+</details>
+
+**Follow-ups:**
+- Where do you put providers for one feature?
+
+### Q5. How is a functional interceptor registered?
+
+**Say this first:** With `provideHttpClient(withInterceptors([...]))`. The order in the list is the order they run.
+
+<details>
+<summary>Deeper answer</summary>
+
+Responses travel back in the reverse order. Keep one job per interceptor: auth, logging, or errors. See [interceptors](../07-angular/httpclient-and-interceptors.md).
+
+</details>
+
+**Follow-ups:**
+- How do you refresh an expired token?
+
+### Q6. What did `NgOptimizedImage` add?
+
+**Say this first:** You use `ngSrc` instead of `src`. It lazy loads by default and warns about common image mistakes.
+
+<details>
+<summary>Deeper answer</summary>
+
+Mark the main image with `priority`. Give `width` and `height`, so the page does not jump while loading.
+
+</details>
+
+**Follow-ups:**
+- What is Largest Contentful Paint?
+
+### Q7. Do you still need `NgModule` anywhere after 15?
+
+**Say this first:** Not for new code. Old apps and some libraries still use modules, and both styles work together.
+
+<details>
+<summary>Deeper answer</summary>
+
+A standalone component can import a whole module. Migrate in small steps with tests.
+
+</details>
+
+**Follow-ups:**
+- What is `importProvidersFrom`?
+
+## Common mistakes
+
+- Saying standalone was the default in 15. It became the default in 19.
+- Forgetting an import in a standalone component and blaming the router.
+- Putting business rules in an interceptor.
+- Using a class guard and a function guard style randomly in one code base.
+- Treating a route guard as security.
 
 ## Remember this
 

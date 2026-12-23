@@ -32,6 +32,43 @@ export class UserCardComponent {
 }
 ```
 
+### More code
+
+```typescript
+// a selection that resets when the list changes
+options = input.required<string[]>();
+selected = linkedSignal(() => this.options()[0]);
+
+choose(value: string) {
+  this.selected.set(value);       // allowed, unlike computed
+}
+```
+
+```typescript
+// two-way binding with model()
+quantity = model(1);
+// parent: <app-stepper [(quantity)]="count" />
+```
+
+```typescript
+// experimental in 19: load data from a signal
+userId = input.required<number>();
+user = resource({
+  params: () => this.userId(),                    // older releases used request
+  loader: ({ params, abortSignal }) =>
+    fetch(`/api/users/${params}`, { signal: abortSignal }).then(r => r.json()),
+});
+```
+
+The option names of `resource` changed between releases, so check your version's docs.
+
+### Upgrade points
+
+- `ng update` adds `standalone: false` where needed. Review that diff.
+- TypeScript 5.5 or later is needed.
+- Experimental APIs can change in a minor release, so do not build core screens on them.
+- Signal migration schematics convert inputs and queries. Read the result, because some cases need manual work.
+
 ## What interviewers ask
 
 ### Q1. What does "standalone by default" mean for an old project?
@@ -81,6 +118,84 @@ It replaces much of the work done in `ngOnChanges`. A migration command converts
 - How do you write back to a parent? Use `model()` or `output()`.
 
 **Avoid saying:** "You can set an input signal inside the child." It is read-only there.
+
+### Q4. What is `model()`?
+
+**Say this first:** A writable signal input for two-way binding. The child can set it and the parent hears about it.
+
+<details>
+<summary>Deeper answer</summary>
+
+Angular creates a matching `valueChange` style output, so `[( )]` works. Use a plain `input` when the child should only read.
+
+</details>
+
+**Follow-ups:**
+- When is two-way binding a bad idea?
+
+### Q5. What is incremental hydration?
+
+**Say this first:** The server renders the whole page. Parts stay inactive until a trigger, then they become interactive.
+
+<details>
+<summary>Deeper answer</summary>
+
+It uses `@defer` with `hydrate on` triggers. It was an early feature in 19 and became stable in 20.
+
+</details>
+
+**Follow-ups:**
+- How does it differ from plain `@defer`?
+
+### Q6. What is render mode per route?
+
+**Say this first:** Each route can be rendered on the server, in the browser, or at build time.
+
+<details>
+<summary>Deeper answer</summary>
+
+A product page suits server rendering. A signed-in dashboard can be client only. A help page can be built ahead.
+
+</details>
+
+**Follow-ups:**
+- What can you not use on the server?
+
+### Q7. Would you use `resource` for saving data?
+
+**Say this first:** No. It is for reading. A change should go through a service method with `HttpClient`.
+
+<details>
+<summary>Deeper answer</summary>
+
+A resource may reload and cancel requests when inputs change. That is wrong for an update that must happen once.
+
+</details>
+
+**Follow-ups:**
+- How would you refresh after saving?
+
+### Q8. What is a safe migration path to signal inputs?
+
+**Say this first:** Run the schematic on one folder, read the diff, run tests, then move to the next.
+
+<details>
+<summary>Deeper answer</summary>
+
+Code that writes to an input inside the child will not compile. Move that value to a `linkedSignal` or a local signal.
+
+</details>
+
+**Follow-ups:**
+- What happens to `ngOnChanges`?
+
+## Common mistakes
+
+- Saying `resource` was stable in 19.
+- Writing to an `input` signal inside the child.
+- Treating `linkedSignal` as `computed`.
+- Migrating every file at once and reviewing nothing.
+- Confusing server rendering with build-time rendering.
 
 ## Remember this
 

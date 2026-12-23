@@ -35,6 +35,41 @@ export class OrderListComponent {
 }
 ```
 
+### Signals in a few lines
+
+```typescript
+// Angular 16 preview, stable later
+quantity = signal(1);
+price = signal(250);
+total = computed(() => this.quantity() * this.price());
+
+add() {
+  this.quantity.update(q => q + 1);   // total recalculates when read
+}
+```
+
+```typescript
+// required input and route parameter as input
+@Input({ required: true }) orderId!: string;
+```
+
+```typescript
+bootstrapApplication(AppComponent, {
+  providers: [provideRouter(routes, withComponentInputBinding())],
+});
+```
+
+```typescript
+// Angular 16: keep the server HTML
+providers: [provideClientHydration()]
+```
+
+### Upgrade points
+
+- TypeScript 4.9.3 or later is needed.
+- The `ngcc` compatibility compiler was removed, so very old libraries stop working.
+- `ng update` handles most changes. Check libraries first.
+
 ## What interviewers ask
 
 ### Q1. What are signals, and why did Angular add them?
@@ -84,6 +119,84 @@ Without a `DestroyRef` argument, `takeUntilDestroyed()` must run in a constructo
 - Do HTTP calls need unsubscribing?
 
 **Avoid saying:** "Angular unsubscribes everything for you." It only does so for the `async` pipe and a few cases.
+
+### Q4. What is `computed`, and when does it run?
+
+**Say this first:** It derives a value from other signals. It runs when someone reads it and a source has changed.
+
+<details>
+<summary>Deeper answer</summary>
+
+It is cached between reads. Keep it pure: no HTTP calls and no writing to other signals.
+
+</details>
+
+**Follow-ups:**
+- How is it different from a method in a template?
+
+### Q5. What does `withComponentInputBinding` save you?
+
+**Say this first:** Route parameters arrive as component inputs. I no longer subscribe to `ActivatedRoute` for simple cases.
+
+<details>
+<summary>Deeper answer</summary>
+
+Query parameters and route data can bind too. The input name must match the parameter name.
+
+</details>
+
+**Follow-ups:**
+- What if the parameter changes while the component stays?
+
+### Q6. Why did the removal of `ngcc` matter?
+
+**Say this first:** Libraries built only for the old View Engine no longer work. You must update or replace them.
+
+<details>
+<summary>Deeper answer</summary>
+
+This is often what blocks an upgrade. Check each third-party package before you start.
+
+</details>
+
+**Follow-ups:**
+- What would you do with an abandoned library?
+
+### Q7. What can break SSR when you turn hydration on?
+
+**Say this first:** Code that changes the DOM by hand, or invalid HTML that the browser rewrites.
+
+<details>
+<summary>Deeper answer</summary>
+
+Then the server and browser trees differ. `ngSkipHydration` can skip one component while you fix it.
+
+</details>
+
+**Follow-ups:**
+- Where would you not use `window` in SSR code?
+
+### Q8. Should a team on 16 move now?
+
+**Say this first:** Yes. Version 16 gets no support. I would plan a step by step upgrade.
+
+<details>
+<summary>Deeper answer</summary>
+
+Go one major at a time: 17, 18 and onwards. Change the control flow and signals later, as separate tasks.
+
+</details>
+
+**Follow-ups:**
+- How long would you estimate?
+
+## Common mistakes
+
+- Calling signals stable in 16. They were a preview.
+- Using `effect` to copy one signal into another.
+- Calling `takeUntilDestroyed()` in `ngOnInit` without a `DestroyRef`.
+- Changing the DOM with `document` calls in a server-rendered app.
+- Saying hydration makes the server render. SSR does that.
 
 ## Remember this
 

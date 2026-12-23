@@ -38,6 +38,37 @@ The Angular team rebuilt AngularJS as Angular 2 to get components, TypeScript, b
 | JavaScript | TypeScript |
 | `$http` with promises | `HttpClient` with Observables |
 
+### The same screen, both ways
+
+```javascript
+// AngularJS 1.x
+angular.module('shop').controller('CartCtrl', function ($scope, CartService) {
+  $scope.items = [];
+  CartService.load().then(function (items) { $scope.items = items; });
+});
+```
+
+```typescript
+// Angular 2 style: a component owns its data and template
+@Component({
+  selector: 'app-cart',
+  template: '<li *ngFor="let item of items">{{ item.name }}</li>',
+})
+export class CartComponent implements OnInit {
+  items: Item[] = [];
+  constructor(private cart: CartService) {}
+  ngOnInit() { this.cart.load().subscribe(items => (this.items = items)); }
+}
+```
+
+The second one has types, so a wrong property name fails at build time.
+
+### Why it matters to you
+
+- Many service companies still keep one or two AngularJS apps.
+- Migration work is common, and interviewers like real stories about it.
+- "Why the rewrite?" tests if you understand design, not only syntax.
+
 ## What interviewers ask
 
 ### Q1. Why did Angular not stay compatible with AngularJS?
@@ -88,6 +119,84 @@ Steps: add tests around key flows. Remove `$scope` use where you can. Bootstrap 
 - When is a full rewrite better?
 
 **Avoid saying:** "We will rewrite everything in one go." That is risky for a large live app.
+
+### Q4. What is the digest cycle, and why is it slow on big pages?
+
+**Say this first:** AngularJS checks watched values again and again until nothing changes. With thousands of watchers, each event costs a lot.
+
+<details>
+<summary>Deeper answer</summary>
+
+Each `{{ }}` and `ng-model` adds a watcher. One change can trigger several passes. Teams used one-time binding `::` to cut the number.
+
+</details>
+
+**Follow-ups:**
+- What does `$scope.$apply` do?
+
+### Q5. What is a component in AngularJS 1.5, and why did it help migration?
+
+**Say this first:** `.component()` gives a self-contained piece with inputs and a controller. It is close to how Angular works.
+
+<details>
+<summary>Deeper answer</summary>
+
+Rewrite directives and controllers into this style first. Use one-way `<` bindings. The later move to Angular is then much smaller.
+
+</details>
+
+**Follow-ups:**
+- What is `bindings` with `<`?
+
+### Q6. What does `ngUpgrade` let you do?
+
+**Say this first:** It runs both frameworks in one app. An Angular component can sit inside AngularJS, and the other way round.
+
+<details>
+<summary>Deeper answer</summary>
+
+"Downgrade" makes an Angular piece usable in AngularJS. "Upgrade" does the reverse. The bundle is bigger while both are loaded.
+
+</details>
+
+**Follow-ups:**
+- What is the cost of running both?
+
+### Q7. Why did Angular choose TypeScript?
+
+**Say this first:** Large apps need types, refactoring support and good editor help. Decorators also give a clear way to describe classes.
+
+<details>
+<summary>Deeper answer</summary>
+
+TypeScript compiles to JavaScript. Types exist only at build time, so data from a server still needs checking.
+
+</details>
+
+**Follow-ups:**
+- What is a decorator?
+
+### Q8. Your client wants to keep AngularJS for two more years. What do you say?
+
+**Say this first:** I explain the risk: no official security fixes and fewer developers. Then I offer a staged plan.
+
+<details>
+<summary>Deeper answer</summary>
+
+Reduce risk now: scan dependencies, set a content security policy, and stop adding new screens in AngularJS. Paid support from a third party is one option to check.
+
+</details>
+
+**Follow-ups:**
+- Which screen would you move first?
+
+## Common mistakes
+
+- Saying Angular and AngularJS are versions of one codebase.
+- Saying there was an Angular 3.
+- Starting a migration with no tests on the main user journeys.
+- Moving screens first while shared services still live only in AngularJS.
+- Promising a date before you have counted the screens and custom directives.
 
 ## Remember this
 

@@ -35,6 +35,43 @@ Angular 17 added the new template control flow, `@defer` blocks and a faster bui
 }
 ```
 
+### More examples
+
+```html
+@if (user(); as u) {
+  <h2>{{ u.name }}</h2>
+} @else {
+  <p>Please sign in.</p>
+}
+
+@switch (order.status) {
+  @case ('Paid') { <span>Paid</span> }
+  @case ('New') { <span>Waiting</span> }
+  @default { <span>Unknown</span> }
+}
+
+@defer (on viewport) {
+  <app-sales-chart />
+} @placeholder {
+  <div class="chart-box">Chart</div>
+} @loading (minimum 300ms) {
+  <p>Loading...</p>
+} @error {
+  <p>Could not load the chart.</p>
+}
+```
+
+```bash
+# converts old templates to the new control flow
+ng generate @angular/core:control-flow
+```
+
+### Upgrade points
+
+- Node 16 support ended, so update build agents to 18.13 or later.
+- Moving to the new builder can break custom webpack settings.
+- Output folder layout changes with the application builder. Check deployment scripts, for example in Azure DevOps.
+
 ## What interviewers ask
 
 ### Q1. Why is the new control flow better than `*ngFor`?
@@ -84,6 +121,70 @@ Old apps used a webpack-based builder. `ng update` offers a move, but custom web
 - What are build budgets?
 
 **Avoid saying:** "We now write Vite config by hand." The Angular CLI manages it.
+
+### Q4. What should you track in `@for`?
+
+**Say this first:** A stable unique value, such as `order.id`. Then Angular moves rows instead of rebuilding them.
+
+<details>
+<summary>Deeper answer</summary>
+
+`track $index` is fine only for a list that never reorders or removes items. Duplicate keys cause errors and odd updates.
+
+</details>
+
+**Follow-ups:**
+- What does `$index` give you?
+
+### Q5. When would `@defer` not help?
+
+**Say this first:** When the content is needed at first paint, or the same code is already imported elsewhere.
+
+<details>
+<summary>Deeper answer</summary>
+
+Deferred parts must be standalone, and not referenced outside the block. Otherwise they stay in the main bundle.
+
+</details>
+
+**Follow-ups:**
+- How would you confirm the split?
+
+### Q6. What changed for the deployment pipeline?
+
+**Say this first:** The new builder writes the browser files into a `browser` folder under the output path.
+
+<details>
+<summary>Deeper answer</summary>
+
+A release that copies the old folder publishes an empty site. Update the artifact path and test it in staging.
+
+</details>
+
+**Follow-ups:**
+- How do you set up an environment-specific build?
+
+### Q7. Can old and new control flow live together?
+
+**Say this first:** Yes, in one app and even one template. I still convert file by file to keep it tidy.
+
+<details>
+<summary>Deeper answer</summary>
+
+Run the migration, review the diff and run tests. Check places with custom `*` directives, which do not change.
+
+</details>
+
+**Follow-ups:**
+- Which directives stay as they are?
+
+## Common mistakes
+
+- Saying the new control flow was stable in 17. It became stable in 18.
+- Leaving `track $index` on a list the user can sort.
+- Deferring the main heading or image, which hurts first paint.
+- Forgetting to update the release folder after the builder change.
+- Using `@defer` to hide data the user must not see.
 
 ## Remember this
 

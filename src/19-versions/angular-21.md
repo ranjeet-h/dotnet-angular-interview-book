@@ -25,6 +25,44 @@ Angular 21 made new apps zoneless by default and previewed Signal Forms.
 
 Check the official release notes for the full list.
 
+### Code for the main changes
+
+```typescript
+// Signal Forms, experimental in 21
+import { form, required, FormField } from '@angular/forms/signals';
+
+model = signal({ email: '' });
+login = form(this.model, p => {
+  required(p.email, { message: 'Email is required' });
+});
+// template: <input type="email" [formField]="login.email" />
+```
+
+Early 21 releases named the directive `Field`, bound with `[field]`. Check your minor version.
+
+```typescript
+// HttpClient is available without setup in 21.
+// You still call provideHttpClient to add features.
+providers: [provideHttpClient(withInterceptors([authInterceptor]))]
+```
+
+```typescript
+// Vitest style test
+it('adds tax', () => {
+  expect(addTax(100)).toBe(118);
+});
+```
+
+### Upgrade points
+
+- TypeScript 5.9 is required.
+- An app that relies on Zone.js must list `provideZoneChangeDetection()`. Check that `ng update` added it.
+- `HttpClient` is now provided by default, so call `provideHttpClient` only to add features.
+- `SimpleChanges` in `ngOnChanges` can now be typed with your component.
+- Keep Zone.js for now if your app depends on it.
+- Test runner changes are for new projects. Move old tests in a separate task.
+- Long-term support for 21 ends in June 2027.
+
 ## What interviewers ask
 
 ### Q1. What changes for an existing app when you upgrade to 21?
@@ -74,6 +112,88 @@ Tests that use `fakeAsync` need care, because `fakeAsync` depends on Zone.js. Se
 - How would you move from Jasmine?
 
 **Avoid saying:** "Jasmine tests run in Vitest with no changes." Some helpers and mocks differ.
+
+### Q4. What is Angular Aria?
+
+**Say this first:** It gives behaviour and accessibility for common widgets, without styling. You add your own design.
+
+<details>
+<summary>Deeper answer</summary>
+
+It handles keyboard support and ARIA attributes, for things such as menus and tabs. It was a preview in 21 and stable in 22.
+
+</details>
+
+**Follow-ups:**
+- How is it different from Angular Material?
+
+### Q5. How would you check that a zoneless app updates the screen?
+
+**Say this first:** I look for plain fields changed in timers, sockets or third-party callbacks. I turn those into signals.
+
+<details>
+<summary>Deeper answer</summary>
+
+Test the screens that use real-time data, because they fail first. `markForCheck()` is a short-term fix.
+
+</details>
+
+**Follow-ups:**
+- What about SignalR callbacks?
+
+### Q6. What happens to tests that use `fakeAsync`?
+
+**Say this first:** `fakeAsync` needs Zone.js. With Vitest I use its fake timers, or a supported patch.
+
+<details>
+<summary>Deeper answer</summary>
+
+```typescript
+vi.useFakeTimers();
+component.startSearch();
+await vi.advanceTimersByTimeAsync(300);
+```
+
+</details>
+
+**Follow-ups:**
+- How do you test a debounce?
+
+### Q7. Why keep reactive forms for now?
+
+**Say this first:** They are stable and well known. A new API that was experimental needs care.
+
+<details>
+<summary>Deeper answer</summary>
+
+On 22, Signal Forms are stable, so the choice changes. Move new screens first and leave working forms alone.
+
+</details>
+
+**Follow-ups:**
+- Can the two styles sit in one app?
+
+### Q8. What should you say about AI tooling in the CLI?
+
+**Say this first:** The CLI offers an MCP server that AI assistants can call. It gives them Angular docs and project help.
+
+<details>
+<summary>Deeper answer</summary>
+
+Review generated code like any other code. Never paste secrets or client data into a tool.
+
+</details>
+
+**Follow-ups:**
+- How do you check AI-written Angular code?
+
+## Common mistakes
+
+- Saying 21 made Signal Forms stable.
+- Saying old apps become zoneless on upgrade.
+- Mixing `[field]` examples with `[formField]` code.
+- Moving to Vitest and Angular 21 in the same pull request.
+- Forgetting that third-party libraries may still expect Zone.js.
 
 ## Remember this
 

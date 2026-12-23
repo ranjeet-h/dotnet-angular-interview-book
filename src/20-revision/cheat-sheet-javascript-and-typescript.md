@@ -57,4 +57,74 @@ Utility types: `Partial`, `Required`, `Readonly`, `Pick`, `Omit`, `Record`, `Ret
 
 Types vanish when the code is built. Validate API data at run time.
 
+## Objects and arrays
+
+```js
+const next = { ...claim, status: 'Paid' };          // shallow copy
+const open = claims.filter(c => c.status === 'Open');
+const total = claims.reduce((sum, c) => sum + c.amount, 0);
+```
+
+| Method | Changes the original |
+| --- | --- |
+| `map`, `filter`, `slice`, `concat` | No |
+| `push`, `splice`, `sort`, `reverse` | Yes |
+
+## `this` in four cases
+
+| Call | `this` is |
+| --- | --- |
+| `obj.run()` | `obj` |
+| `run()` in strict mode | `undefined` |
+| `new Run()` | The new object |
+| `run.call(x)` or `bind(x)` | `x` |
+
+## Common output traps
+
+- `typeof null` is `"object"`.
+- `0.1 + 0.2 === 0.3` is `false`.
+- `[1, 10, 2].sort()` gives `[1, 10, 2]`, because it sorts as text.
+- A `var` in a loop is shared by all callbacks. `let` gives one per turn.
+- `async` functions always return a promise.
+
+## Timing helpers
+
+| Tool | Meaning |
+| --- | --- |
+| Debounce | Run after the calls stop for a while |
+| Throttle | Run at most once per time window |
+
+## TypeScript extras
+
+```ts
+type Result<T> = { ok: true; value: T } | { ok: false; error: string };
+
+function show<T>(r: Result<T>) {
+  return r.ok ? String(r.value) : r.error; // narrowed by the tag
+}
+
+const config = { port: 4200 } satisfies Record<string, number>; // TS 4.9+
+```
+
+- `readonly` stops writes at compile time only.
+- A generic keeps the type: `function first<T>(a: T[]): T | undefined`.
+- Turn on `strict` in `tsconfig.json`.
+- `keyof T` is the union of property names.
+- Prefer a union of strings to an `enum` for simple cases.
+
+## Ten-second answers
+
+| Question | Answer |
+| --- | --- |
+| What is hoisting? | Declarations are set up before the code runs. |
+| Prototype? | An object that another object inherits from. |
+| `call`, `apply`, `bind`? | Call now with a list or an array, or make a bound function. |
+| `async` error handling? | `try` and `catch` around `await`. |
+| Shallow or deep copy? | Shallow copies the top level only. |
+| Module or script? | Modules have their own scope and use `import`. |
+| What is a type guard? | A check that narrows a type. |
+| `interface` merging? | Two interfaces with one name merge. |
+| `strictNullChecks`? | `null` must be in the type to be allowed. |
+| Tuple? | A fixed-length array with a type per position. |
+
 See [the event loop](../08-web-basics/javascript-event-loop-promises-async-and-await.md).

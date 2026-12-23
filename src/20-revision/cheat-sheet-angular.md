@@ -72,4 +72,85 @@ Use the `async` pipe or `takeUntilDestroyed()`. Clear timers in `ngOnDestroy`.
 
 Lazy load routes, use `OnPush`, add `track` in lists, and avoid method calls in templates.
 
+## Standalone app
+
+```ts
+bootstrapApplication(AppComponent, {
+  providers: [
+    provideRouter(routes),
+    provideHttpClient(withInterceptors([authInterceptor])),
+  ],
+});
+```
+
+## Functional guard and interceptor
+
+```ts
+export const authGuard: CanActivateFn = () =>
+  inject(AuthService).isLoggedIn() || inject(Router).parseUrl('/login');
+
+export const authInterceptor: HttpInterceptorFn = (req, next) => {
+  const token = inject(AuthService).token();
+  return next(req.clone({ setHeaders: { Authorization: `Bearer ${token}` } }));
+};
+```
+
+## Where to provide a service
+
+| Place | Copies |
+| --- | --- |
+| `providedIn: 'root'` | One for the app, and tree shakable |
+| Route `providers` | One for that lazy area |
+| Component `providers` | One per component instance |
+
+## Directives and pipes
+
+| Kind | Example |
+| --- | --- |
+| Component | A directive with a template |
+| Attribute directive | Change the look or behaviour of an element |
+| Structural directive | Add or remove elements |
+| Pure pipe | Runs only when the input reference changes |
+| Impure pipe | Runs on every check, so use with care |
+
+## Versions worth knowing
+
+| Version | Change |
+| --- | --- |
+| 14 | Standalone components (preview), typed forms |
+| 16 | Signals (preview), `takeUntilDestroyed` |
+| 17 | New control flow, `@defer` |
+| 19 | Standalone is the default |
+
+Check the [version pages](../19-versions/angular-22.md) for the newest releases.
+
+## Testing
+
+- `TestBed` sets up the component and its fakes.
+- Use `HttpTestingController` to fake HTTP calls.
+- Call `detectChanges()` when the screen must update.
+- Test what the user sees, not private methods.
+
+## Traps
+
+- Mutating an input array in an `OnPush` child shows nothing new.
+- Subscribing inside a subscribe. Use a flattening operator.
+- Calling a method in the template runs it on every check.
+- A guard hides a page but does not secure the API.
+
+## Ten-second answers
+
+| Question | Answer |
+| --- | --- |
+| `ngOnInit` or constructor? | Constructor for DI, `ngOnInit` for setup that needs inputs. |
+| `ViewChild` is ready when? | In `ngAfterViewInit`, or earlier if static. |
+| What does `async` pipe do? | Subscribes, shows the value and unsubscribes. |
+| `ng-content`? | Places the parent's markup inside the child. |
+| `ng-template`? | Markup that renders only when asked. |
+| `trackBy` or `track`? | Keeps DOM rows when the list data changes. |
+| AOT? | Compiles templates at build time, so errors show early. |
+| Lazy loading? | Downloads a route's code when the user first goes there. |
+| `providedIn: 'root'`? | One shared instance, removed if unused. |
+| `HttpClient` errors? | Handle with `catchError` or an interceptor. |
+
 See [change detection](../07-angular/change-detection-zone-js-zoneless-onpush.md) and [signals](../07-angular/signals.md).

@@ -54,3 +54,66 @@ this.term.valueChanges.pipe(
 - An error ends the stream unless you catch it.
 - Use `firstValueFrom` instead of the old `toPromise`.
 - Cold observables start on subscribe. Hot ones run without you.
+
+## Errors and retries
+
+```ts
+this.api.getClaims().pipe(
+  retry({ count: 2, delay: 1000 }),   // RxJS 7: only safe for reads
+  catchError(() => of([] as Claim[])),
+  finalize(() => this.loading = false)
+).subscribe(claims => this.claims = claims);
+```
+
+- Put `catchError` after `retry`.
+- `catchError` must return an observable, or throw with `throwError(() => err)`.
+- `finalize` runs on success, error and unsubscribe.
+
+## Filtering and timing
+
+| Operator | Does |
+| --- | --- |
+| `debounceTime` | Waits for a quiet gap |
+| `throttleTime` | Lets one through per window |
+| `distinctUntilChanged` | Drops repeats in a row |
+| `takeUntilDestroyed` | Ends with the component or service |
+| `first` | One value, errors if the stream ends empty |
+| `take(1)` | One value, no error if none |
+
+## State helpers
+
+```ts
+const total$ = clicks$.pipe(scan(sum => sum + 1, 0), startWith(0));
+```
+
+`scan` is like `reduce`, but it emits after every value. `startWith` gives a first value.
+
+## Signals bridge
+
+| Function | Turns |
+| --- | --- |
+| `toSignal` | Observable into a signal, and unsubscribes for you |
+| `toObservable` | Signal into an observable |
+
+## Traps
+
+- `forkJoin` never emits if one source never completes.
+- `combineLatest` waits for every source to emit once.
+- `shareReplay` without `refCount` can keep a source alive for good.
+- A `Subject` has no memory. Late subscribers miss earlier values.
+- Every `subscribe` to a cold HTTP call sends a new request.
+
+## Ten-second answers
+
+| Question | Answer |
+| --- | --- |
+| Observable or promise? | Observable can give many values and be cancelled. |
+| Hot or cold? | Cold starts per subscriber. Hot shares a running source. |
+| How to cancel a request? | Unsubscribe, or use `switchMap`. |
+| What is `pipe`? | It chains operators without changing the source. |
+| `of` or `from`? | `of` emits its arguments. `from` emits items of a list or promise. |
+| `tap` use? | Logging and side work only. |
+| `BehaviorSubject` needs? | A starting value. |
+| `share`? | One source subscription for several subscribers. |
+| Error then more values? | No. The stream has ended. |
+| `interval` leak? | It runs until you unsubscribe. |

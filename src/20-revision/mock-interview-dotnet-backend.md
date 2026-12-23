@@ -90,8 +90,133 @@ Ask about limits and scale first. Compare fixed window and token bucket. Say whe
 
 Ask about the team, the code base and how releases work. Read: [Questions to ask](../17-behavioural/questions-to-ask-the-interviewer.md).
 
+## Likely follow-ups for rounds 1 to 5
+
+| Q | Follow-up | A short good reply |
+| --- | --- | --- |
+| 3 | Where does a struct field of a class live? | Inside the object, on the heap. |
+| 4 | How do you fix a deadlock in old code? | Await all the way up, or avoid capturing the context. |
+| 5 | What does `AsEnumerable` change? | Later steps run in memory. |
+| 6 | Why not `lock(this)`? | Outside code could lock the same object. |
+| 7 | What is a memory leak in managed code? | Objects kept alive by a reference you forgot. |
+| 8 | What if a singleton needs a `DbContext`? | Create a scope with `IServiceScopeFactory`. |
+| 11 | How do you log a user out with JWT? | Short expiry, plus revoking refresh tokens. |
+| 13 | What makes a covering index? | All needed columns are in the index. |
+| 14 | How would you find an N+1? | Watch the SQL log for repeated queries. |
+| 17 | What if Redis is down? | Decide ahead: fail open or closed. |
+
+## Extra set: second sitting (about 40 minutes)
+
+### 19. What is the difference between `abstract class` and `interface`?
+
+A class can inherit one base class and many interfaces. An abstract class can hold state and shared code. An interface defines a contract.
+
+**Follow-up:** Can an interface have a method body?
+
+### 20. Explain `async` and `await`.
+
+`await` pauses the method and frees the thread while input or output is pending. It does not create a new thread by itself.
+
+**Follow-up:** When do you use `Task.Run`?
+
+### 21. What does `yield return` do?
+
+It produces items one by one, only as the caller asks. The method runs in pieces.
+
+**Follow-up:** When does an exception inside it surface?
+
+### 22. How do you handle errors in an API?
+
+One global handler logs the error and returns a `ProblemDetails` body without secrets. Known business errors get a clear status code.
+
+**Follow-up:** What goes in the log, and what does the caller see?
+
+### 23. `PUT` or `PATCH`, `POST` or `PUT`?
+
+`POST` creates, `PUT` replaces at a known address, `PATCH` changes part. `PUT` should be safe to repeat.
+
+**Follow-up:** How do you make a payment `POST` safe to retry?
+
+### 24. How do you call another service reliably?
+
+Use `IHttpClientFactory`, a timeout, limited retries with a growing delay and a circuit breaker. Retry only safe calls.
+
+**Follow-up:** Why can retries make an outage worse?
+
+### 25. What are the isolation levels in SQL Server?
+
+Read uncommitted, read committed, repeatable read, serializable and snapshot. The default is read committed.
+
+**Follow-up:** What does read committed snapshot change?
+
+### 26. How do you prevent two users overwriting each other?
+
+Use a `rowversion` column and report a conflict. Do not hold a lock while a user thinks.
+
+**Follow-up:** What does the API return on conflict?
+
+### 27. What is a transaction across two databases, and how do you avoid it?
+
+A distributed transaction is heavy and often not available in the cloud. Use an outbox and make the consumer safe to repeat.
+
+**Follow-up:** What if the message is delivered twice?
+
+### 28. How do you write a testable service?
+
+Depend on interfaces, keep logic out of controllers and pass time and IDs in. Use xUnit and a fake or a real test database.
+
+**Follow-up:** When is a mock the wrong choice?
+
+### 29. Your API memory keeps growing. What do you check?
+
+Caches without limits, static collections, events not removed and objects not disposed. Take two dumps and compare.
+
+**Follow-up:** Which tool would you use?
+
+### 30. What did you improve in your last year?
+
+Name one change, the number before and after, and your part. Choose something you can explain in detail.
+
+**Follow-up:** What did it cost?
+
+## Coding check (15 minutes)
+
+**Task A:** return the total claim amount for each status.
+
+```csharp
+var totals = claims
+    .GroupBy(c => c.Status)
+    .Select(g => new { Status = g.Key, Total = g.Sum(c => c.Amount) })
+    .OrderByDescending(x => x.Total)
+    .ToList();
+```
+
+**Check:** can the candidate say what SQL it would become in EF? What if the list is empty?
+
+**Task B:** what is wrong here?
+
+```csharp
+foreach (var id in ids)
+{
+    var claim = await db.Claims.FirstAsync(c => c.Id == id);   // one query per id
+}
+```
+
+Load them in one query with `Where(c => ids.Contains(c.Id))`. Also decide what happens when an id is missing.
+
+**Task C:** in SQL, list departments where the average salary is above 50,000. Use `GROUP BY` and `HAVING`.
+
+## What a strong candidate does
+
+- Names the trade-off, not only the rule.
+- Draws or writes while explaining.
+- Uses real numbers from their own system.
+- Says "I don't know" plainly, then reasons.
+
 ## Score yourself
 
-- 30 to 36: ready. Book interviews.
-- 20 to 29: close. Revise the pages for every answer marked 0 or 1.
-- Below 20: take one round a day for a week, then try again.
+There are 60 marks in total over both sittings. Give 0, 1 or 2 per question.
+
+- 48 to 60: ready. Book interviews.
+- 34 to 47: close. Revise the pages for every answer marked 0 or 1.
+- Below 34: take one round a day for a week, then try again.

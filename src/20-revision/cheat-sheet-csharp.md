@@ -84,4 +84,79 @@ See [value and reference types](../01-csharp/value-types-vs-reference-types-boxi
 | C# 11 | `required` members, raw string literals |
 | C# 12 | Primary constructors for classes, collection expressions |
 
+## Equality and strings
+
+| Point | Remember |
+| --- | --- |
+| `==` on classes | Compares references, unless overloaded |
+| `==` on `string` | Compares the characters |
+| `Equals` and `GetHashCode` | Override both together |
+| Records | Compare by value |
+| Culture | Use `StringComparison.Ordinal` for keys and codes |
+
+```csharp
+var same = string.Equals(a, b, StringComparison.OrdinalIgnoreCase);
+```
+
+## Delegates and events
+
+| Type | Shape |
+| --- | --- |
+| `Action<T>` | Takes values, returns nothing |
+| `Func<T,TResult>` | Returns a value |
+| `Predicate<T>` | Returns `bool` |
+| `event` | Outsiders can only `+=` and `-=` |
+
+An event that is never removed can keep the subscriber alive. That is a memory leak.
+
+## Generics
+
+```csharp
+public T Create<T>() where T : class, IEntity, new() => new T();
+```
+
+- `out T` (covariance): you only get values out.
+- `in T` (contravariance): you only pass values in.
+- `IEnumerable<string>` can be used as `IEnumerable<object>`.
+
+## Exceptions and cleanup
+
+```csharp
+try { Save(); }
+catch (SqlException ex) when (ex.Number == 1205)   // deadlock victim
+{ Retry(); }
+finally { connection.Close(); }
+```
+
+- Catch the specific type first.
+- Do not swallow errors in an empty `catch`.
+- A finalizer runs late. Use `Dispose` and `using` for files and connections.
+
+## Traps asked again and again
+
+- A `struct` in a `List<T>` is returned as a copy.
+- A lambda captures the variable, not its value at that moment.
+- `foreach` over a `List<T>` fails if you add to it inside the loop.
+- `await` inside `List.ForEach` does not wait, because it takes an `Action`.
+- `decimal` is for money. `double` is for measurements.
+
+## Recent versions
+
+C# 13 added `params` collections. C# 14, with .NET 10, added the `field` keyword and extension members.
+
+## Ten-second answers
+
+| Question | Answer |
+| --- | --- |
+| Can an interface have code? | Yes, default methods from C# 8, not on .NET Framework. |
+| `sealed`? | No class can derive from it. |
+| `static` class? | No instances, only static members. |
+| Extension method? | A static method called like an instance method. |
+| `yield return`? | Gives items one at a time, when asked. |
+| `partial`? | One type split across files. |
+| `is` or `as`? | `is` tests, `as` returns `null` if it fails. |
+| Lazy value? | `Lazy<T>` creates it on first use. |
+| Thread-safe singleton? | Use `Lazy<T>` or the DI container. |
+| Nullable reference types? | Compiler warnings, not run-time checks. |
+
 C# 7.3 is the default for .NET Framework projects. See [C# versions](../19-versions/csharp-versions-timeline.md).

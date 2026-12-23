@@ -78,3 +78,87 @@ Use middleware for every request. Use a filter when you need action details.
 - A JWT is signed, not hidden. Anyone can read it.
 - Check issuer, audience, expiry and signature.
 - Keep access tokens short-lived. Use a refresh token to get a new one.
+
+## Program.cs shape
+
+```csharp
+var builder = WebApplication.CreateBuilder(args);
+builder.Services.AddControllers();
+builder.Services.AddScoped<IClaimService, ClaimService>();
+
+var app = builder.Build();
+app.UseExceptionHandler("/error");
+app.UseHttpsRedirection();
+app.UseAuthentication();
+app.UseAuthorization();
+app.MapControllers();
+app.Run();
+```
+
+## Model binding sources
+
+| Attribute | Reads from |
+| --- | --- |
+| `[FromRoute]` | URL path |
+| `[FromQuery]` | Query string |
+| `[FromBody]` | Request body, usually JSON |
+| `[FromHeader]` | Header |
+| `[FromServices]` | DI container |
+
+## Routing and REST
+
+- Use nouns: `GET /api/claims/{id}`.
+- `POST` creates, `PUT` replaces, `PATCH` changes part, `DELETE` removes.
+- `GET`, `PUT` and `DELETE` should be safe to repeat. `POST` is not.
+- Route constraint example: `{id:int}`.
+
+## Authorization
+
+```csharp
+builder.Services.AddAuthorization(o =>
+    o.AddPolicy("Approver", p => p.RequireClaim("role", "approver")));
+
+[Authorize(Policy = "Approver")]
+public IActionResult Approve(int id) => Ok();
+```
+
+A policy is easier to change than role names spread over many actions. Check ownership of the record too.
+
+## Background work
+
+| Need | Tool |
+| --- | --- |
+| Small in-process loop | `BackgroundService` |
+| Retries, schedule and history | Hangfire |
+| Scale apart from the API | Queue and a worker or Azure Function |
+
+Work kept only in memory is lost when the app restarts.
+
+## Logging and health
+
+- Use `ILogger<T>` with message templates: `"Claim {ClaimId} failed"`.
+- Do not log passwords, tokens or personal data.
+- `AddHealthChecks` and `MapHealthChecks` give a probe URL.
+- Application Insights collects requests, dependencies and errors in Azure.
+
+## Things interviewers probe
+
+- Why does a singleton with a scoped dependency fail?
+- Why is `new HttpClient()` per call bad?
+- What is the difference between a filter and middleware?
+- Where does CORS apply? The browser enforces it, not other servers.
+
+## Ten-second answers
+
+| Question | Answer |
+| --- | --- |
+| What is Kestrel? | The cross-platform web server built into ASP.NET Core. |
+| `Use`, `Run`, `Map`? | `Use` can call next, `Run` ends, `Map` branches by path. |
+| Minimal API or controller? | Same pipeline. Pick by size and shared rules. |
+| What is `IHostedService`? | Code that starts and stops with the app. |
+| How do you set the environment? | `ASPNETCORE_ENVIRONMENT`. |
+| Which config wins? | Later sources override earlier ones, such as environment variables over `appsettings.json`. |
+| How do you version an API? | In the URL, a header or a query value. |
+| What is idempotent? | Repeating the call has the same effect. |
+| Where is session state? | Off by default. Add the middleware and a store. |
+| How do you stop slow calls? | Timeouts, cancellation tokens and a resilience handler. |

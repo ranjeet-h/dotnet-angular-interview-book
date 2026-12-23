@@ -41,7 +41,7 @@ Cursors have options that change their cost:
 ```mermaid
 flowchart LR
     D[DECLARE] --> O[OPEN] --> F[FETCH NEXT]
-    F --> C{@@FETCH_STATUS = 0?}
+    F --> C{"@@FETCH_STATUS = 0?"}
     C -->|Yes| W[Work on one row] --> F
     C -->|No| CL[CLOSE] --> DE[DEALLOCATE]
 ```

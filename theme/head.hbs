@@ -1,23 +1,35 @@
 <style>
-/* Loading screen while the print page is built. An attribute, not a class: mermaid-init.js redraws on class changes. */
-html[data-book-printing]::before {
-  content: "Preparing the book for printing.\A This can take a few minutes.\A If the browser says the page is not responding, choose Wait.";
-  white-space: pre-line;
-  position: fixed; top: 0; right: 0; bottom: 0; left: 0;
-  display: flex; align-items: center; justify-content: center;
-  box-sizing: border-box; padding: 6em 1.5em 0; text-align: center;
-  background: rgba(15, 17, 23, 0.94); color: #fff; cursor: wait;
-  font: 1.6rem/1.6 sans-serif;
-  z-index: 2147483646;
+/* Loading screen while the print page is built. */
+#book-print-overlay {
+  position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 2147483647;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  box-sizing: border-box; padding: 1.5em; text-align: center;
+  background: rgba(15, 17, 23, 0.96); color: #fff; font: 18px/1.5 sans-serif;
 }
-html[data-book-printing]::after {
-  content: "";
-  position: fixed; top: calc(50% - 72px); left: calc(50% - 28px);
-  width: 46px; height: 46px; border-radius: 50%;
+#book-print-overlay[hidden] { display: none; }
+#book-print-overlay p { margin: 0 0 0.8em; max-width: 26em; }
+#book-print-overlay .spin {
+  width: 46px; height: 46px; margin-bottom: 1.2em; border-radius: 50%;
   border: 5px solid rgba(255, 255, 255, 0.3); border-top-color: #fff;
   animation: book-print-spin 1s linear infinite; will-change: transform;
-  z-index: 2147483647;
 }
+#book-print-overlay button {
+  margin-top: 0.6em; padding: 0.7em 2.2em; font: inherit; cursor: pointer;
+  background: #fff; color: #111; border: 0; border-radius: 6px; touch-action: manipulation;
+}
+@keyframes book-print-spin { to { transform: rotate(360deg); } }
+/* The book stays hidden while diagrams are drawn: the browser then skips laying out 400 pages. */
+html[data-book-preparing] .content main { display: none !important; }
+/* On print.html: a way back to the book, without blocking the page. */
+#book-print-bar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 1000;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.6em 1.2em;
+  padding: 0.7em 1em; background: #1d2230; color: #fff; font: 16px/1.4 sans-serif;
+}
+#book-print-bar a { color: #9cc7ff; text-decoration: underline; }
+#book-print-bar button { padding: 0.4em 1.4em; font: inherit; cursor: pointer; background: #fff; color: #111; border: 0; border-radius: 6px; }
+@media print { #book-print-overlay, #book-print-bar { display: none !important; } }
+
 /* Copy page button: look like the print and GitHub icons beside it. */
 .menu-bar #copy-page-button { color: var(--icons); margin: 0 7px; display: inline-flex; align-items: center; height: var(--menu-bar-height); vertical-align: top; }
 .menu-bar #copy-page-button:hover { color: var(--icons-hover); }
@@ -30,72 +42,121 @@ html[data-book-printing]::after {
 </style>
 
 <script>
-// Print: show a loading screen until the big print page is ready and the print dialog has opened.
+// Print. The loading screen appears only after someone taps a Print button.
+// Opening, refreshing or sharing print.html shows a readable page with a way back.
 (function () {
-  var root = document.documentElement;
+  var KEY = "book-print-requested";
   var onPrintPage = /\/print(\.html)?$/.test(window.location.pathname);
   var realPrint = window.print;
-  var failsafe = null;
-  var started = false;
+  var overlay = null;
+  var progress = null;
+  var cameFromTap = false;
 
+  function remember(value) {
+    try {
+      if (value) window.sessionStorage.setItem(KEY, String(value));
+      else window.sessionStorage.removeItem(KEY);
+    } catch (error) { /* storage can be blocked; print.html then shows its own Print button */ }
+  }
+  // True once, and only just after a tap on Print in this tab.
+  function takeRequest() {
+    var at = 0;
+    try { at = Number(window.sessionStorage.getItem(KEY)) || 0; } catch (error) { return false; }
+    remember(null);
+    return Date.now() - at < 120000;
+  }
+
+  function build() {
+    overlay = document.createElement("div");
+    overlay.id = "book-print-overlay";
+    overlay.setAttribute("role", "dialog");
+    overlay.setAttribute("aria-modal", "true");
+    overlay.setAttribute("aria-label", "Preparing the book for printing");
+    overlay.innerHTML =
+      '<div class="spin"></div>' +
+      "<p><strong>Preparing the whole book for printing.</strong></p>" +
+      "<p>It is very large. This can take several minutes, and a phone may not manage it. A computer works better.</p>" +
+      '<p class="progress" aria-live="polite"></p>' +
+      '<button type="button">Close</button>';
+    progress = overlay.querySelector(".progress");
+    overlay.querySelector("button").addEventListener("click", close);
+    document.documentElement.appendChild(overlay);
+  }
   function show() {
-    root.setAttribute("data-book-printing", "");
-    window.clearTimeout(failsafe);
-    // Never leave the reader locked out if something goes wrong.
-    // The print page can be busy for minutes, and a late timer must not clear the screen early.
-    failsafe = window.setTimeout(hide, onPrintPage ? 1200000 : 240000);
+    window.bookPrintCancelled = false;
+    if (!overlay) build();
+    progress.textContent = "";
+    overlay.hidden = false;
   }
   function hide() {
-    window.clearTimeout(failsafe);
-    root.removeAttribute("data-book-printing");
+    if (overlay) overlay.hidden = true;
+    document.documentElement.removeAttribute("data-book-preparing");
+  }
+  function visible() {
+    return overlay !== null && !overlay.hidden;
   }
 
+  // Stop the print attempt. Go back if the reader came here by tapping Print.
+  function close() {
+    window.bookPrintCancelled = true;
+    hide();
+    if (!onPrintPage) {
+      remember(null);
+      window.stop();
+      return;
+    }
+    if (!cameFromTap) return;
+    cameFromTap = false;
+    if (document.referrer.indexOf(window.location.origin) === 0 && window.history.length > 1) window.history.back();
+    else window.location.replace("index.html");
+  }
+
+  // While the screen is up, taps and keys reach it only, never the page under it.
   ["keydown", "keypress", "keyup", "wheel", "touchstart", "touchmove", "mousedown", "click", "contextmenu"].forEach(function (type) {
     window.addEventListener(type, function (event) {
-      if (!root.hasAttribute("data-book-printing")) return;
+      if (!visible()) return;
+      if (type === "keydown" && event.key === "Escape") close();
+      else if (overlay.contains(event.target)) return;
       event.preventDefault();
       event.stopImmediatePropagation();
     }, { capture: true, passive: false });
   });
 
-  // Show it on the current page as soon as the print button is clicked.
-  document.addEventListener("click", function (event) {
-    var link = event.target.closest && event.target.closest('a[href$="print.html"]');
-    if (!link || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    show();
-  }, true);
-
   // Coming back with the Back button must not show an old loading screen.
   window.addEventListener("pageshow", function (event) { if (event.persisted) hide(); });
   window.addEventListener("afterprint", hide);
 
-  if (!onPrintPage) return;
-  show();
+  if (!onPrintPage) {
+    // Show the screen on the current page as soon as the print button is tapped.
+    document.addEventListener("click", function (event) {
+      var link = event.target.closest && event.target.closest('a[href$="print.html"]');
+      if (!link || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      remember(Date.now());
+      show();
+    }, true);
+    return;
+  }
 
-  function drawn() {
-    return document.querySelectorAll(".mermaid-diagram svg").length;
-  }
-  function pending() {
-    return document.querySelectorAll("pre > code.language-mermaid").length +
-      document.querySelectorAll(".mermaid-diagram").length - drawn();
-  }
-  // Wait for the diagrams. Stop waiting if no new one appears for 15 seconds.
-  function whenReady(done) {
-    var last = -1, stillFor = 0;
-    (function check() {
-      var now = drawn();
-      stillFor = now === last ? stillFor + 1 : 0;
-      last = now;
-      if (pending() <= 0 || stillFor >= 30) return done();
-      window.setTimeout(check, 500);
-    })();
-  }
-  function openDialog() {
-    whenReady(function () {
+  // mdBook calls window.print() on every visit to print.html. Printing is started here instead.
+  window.print = function () {};
+  window.bookPrintProgress = function (done, total) {
+    if (progress) progress.textContent = "Drawing diagrams: " + done + " of " + total;
+  };
+
+  function startPrint() {
+    show();
+    document.documentElement.setAttribute("data-book-preparing", "");
+    // mermaid-init.js draws the diagrams one by one, so the Close button keeps working.
+    var draw = window.bookDrawAllDiagrams ? window.bookDrawAllDiagrams() : Promise.resolve();
+    draw.catch(function () {}).then(function () {
+      if (window.bookPrintCancelled) return;
+      document.documentElement.removeAttribute("data-book-preparing");
+      progress.textContent = "Opening the print dialog";
       // Two frames, so the screen is painted before the browser gets busy again.
       window.requestAnimationFrame(function () {
         window.requestAnimationFrame(function () {
           window.setTimeout(function () {
+            if (window.bookPrintCancelled) return;
             try { realPrint.call(window); }
             finally { window.setTimeout(hide, 1000); }
           }, 50);
@@ -104,15 +165,30 @@ html[data-book-printing]::after {
     });
   }
 
-  // mdBook calls window.print() right after the page loads; hold it until the page is ready.
-  window.print = function () {
-    if (started) return realPrint.call(window);
-    started = true;
-    openDialog();
-  };
-  // If nothing asks to print, open the dialog anyway.
+  function addBar() {
+    var bar = document.createElement("div");
+    bar.id = "book-print-bar";
+    bar.innerHTML =
+      "<span>The whole book on one page.</span>" +
+      '<a href="index.html">Back to the book</a>' +
+      '<button type="button">Print</button>';
+    bar.querySelector("button").addEventListener("click", startPrint);
+    document.body.appendChild(bar);
+  }
+
+  // The print icon in the top bar of this page starts printing too.
+  document.addEventListener("click", function (event) {
+    var link = event.target.closest && event.target.closest('a[href$="print.html"]');
+    if (!link || event.button !== 0) return;
+    event.preventDefault();
+    startPrint();
+  }, true);
+
+  cameFromTap = takeRequest();
+  if (cameFromTap) show();
   window.addEventListener("load", function () {
-    window.setTimeout(function () { if (!started) window.print(); }, 3000);
+    addBar();
+    if (cameFromTap && !window.bookPrintCancelled) startPrint();
   });
 })();
 </script>

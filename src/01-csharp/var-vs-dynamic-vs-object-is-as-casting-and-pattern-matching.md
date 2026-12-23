@@ -111,6 +111,7 @@ var anon = new { Id = 1, Name = "Asha" }; // anonymous type: only var can hold i
 | C# 10 (.NET 6) | Extended property patterns: `{ Address.City: "Pune" }`. | "I can match nested properties without nested braces." |
 | C# 11 (.NET 7) | List patterns: `[first, .., last]`, `[1, 2, ..]`. | "List patterns match arrays and lists by shape." |
 | C# 12 to 14 (.NET 8 to .NET 10) | No big changes to these features. | "Same features, used more widely." |
+| C# 15 (.NET 11) | Union types and `closed` classes let a `switch` cover every case without a default arm. | "C# 15 makes some switches complete. I check the docs for my version." |
 
 ## Interview questions
 
@@ -291,7 +292,8 @@ In most code both give the same answer. The difference shows with types that ove
 
 Limits of `dynamic`:
 
-- Extension methods do not work on a `dynamic` receiver. LINQ methods like `d.Where(...)` fail at run time.
+- Extension methods do not work on a `dynamic` receiver. A call like `d.Count()` fails at run time.
+- A LINQ call with a lambda on a `dynamic`, like `d.Where(x => x)`, does not compile.
 - You cannot pass a lambda directly to a dynamic call without a cast.
 - On .NET Framework, the project needs a reference to `Microsoft.CSharp`.
 

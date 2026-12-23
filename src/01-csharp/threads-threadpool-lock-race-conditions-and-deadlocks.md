@@ -294,6 +294,13 @@ SQL Server also has deadlocks between transactions. SQL Server detects them, pic
 
 **Say this first:** A lock belongs to one thread. After `await`, the rest of the method can run on a different thread. That thread does not own the lock, so it could not release it. The compiler blocks this with error CS1996. Use `SemaphoreSlim` with `WaitAsync` instead.
 
+<details>
+<summary>Deeper answer</summary>
+
+`SemaphoreSlim` is not tied to a thread. Any thread can call `Release`. It is also not **re-entrant**. A method that holds the gate and calls `WaitAsync` again will wait forever. A `lock` is re-entrant: the same thread can take it twice.
+
+</details>
+
 **Follow-ups:**
 - Why must `Release` be in a `finally`?
 - Can `SemaphoreSlim` be used across processes? (No.)

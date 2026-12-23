@@ -144,6 +144,129 @@ Watch for `System.Web`, WCF server code and WebForms. These often need rework, n
 
 **Avoid saying:** "It is a simple retarget, about a week."
 
+### Q7. How do you estimate with many unknowns?
+
+**Say this first:** I do not give one number yet. I split the work into known and unknown parts. I ask for a short spike, then give a range.
+
+<details>
+<summary>Deeper answer</summary>
+
+Say what you can promise today. For example: "In three days I will give you a range."
+
+A spike answers a question, such as "Can we read the old export format?" It does not deliver the feature.
+
+</details>
+
+**Follow-ups:**
+- How long should a spike be?
+
+**Avoid saying:** "I cannot estimate anything until all requirements are final."
+
+### Q8. How do you handle work that depends on another team?
+
+**Say this first:** I list the dependency with an owner and a date. I agree the API contract early and build against a fake. I flag the risk before it becomes a delay.
+
+<details>
+<summary>Deeper answer</summary>
+
+Put the dependency on the plan as its own item. Check it in a weekly sync. Have a fallback, such as releasing behind a feature flag without that part.
+
+</details>
+
+**Follow-ups:**
+- What if their date slips twice?
+
+**Avoid saying:** "That is their problem, not ours."
+
+### Q9. What is the difference between a Sprint goal and a list of tickets?
+
+**Say this first:** The goal is the one result the sprint should give. The tickets are how we plan to reach it. If something changes, we can swap tickets and keep the goal.
+
+<details>
+<summary>Deeper answer</summary>
+
+"Users can export claims" is a goal. "Close 14 tickets" is not. A goal helps the team decide what to drop when work grows.
+
+</details>
+
+**Follow-ups:**
+- Who can change the goal?
+
+**Avoid saying:** "The goal is to finish all the points."
+
+## A worked estimate
+
+The request is "Let users upload claim documents." Break it down before giving a number.
+
+| Task | Best | Likely | Worst | Expected (days) |
+|---|---|---|---|---|
+| Angular upload screen with progress | 1 | 2 | 4 | 2.2 |
+| API and checks for type and size | 1 | 2 | 3 | 2.0 |
+| Store files in Blob Storage | 1 | 2 | 5 | 2.3 |
+| Virus scan (never done before) | 2 | 3 | 10 | 4.0 |
+| Tests, review and fixes | 2 | 3 | 5 | 3.2 |
+| Pipeline, settings and release | 0.5 | 1 | 3 | 1.3 |
+
+The expected total is about 15 days. The virus scan carries most of the doubt, so spike it first.
+
+Say it like this:
+
+> "About 15 working days of effort, likely 3 to 4 weeks on the calendar. The virus scan is the big unknown. I will confirm after a two-day spike. This assumes no changes to the login."
+
+Effort and calendar time differ. Meetings, support and leave take part of each day.
+
+## Planning a release in phases
+
+1. Phase 1: upload and list files, for one pilot team, behind a feature flag.
+2. Phase 2: virus scan and size limits, then more users.
+3. Phase 3: preview, delete rules and reports.
+
+Each phase can be released and used. Feedback arrives early, and a late item does not block everything.
+
+## Forecasting with velocity
+
+Suppose the last four sprints finished 28, 34, 25 and 31 points. The average is about 30. The backlog has 150 points.
+
+| Case | Points per sprint | Sprints needed |
+|---|---|---|
+| Slow | 25 | 6 |
+| Usual | 30 | 5 |
+| Fast | 34 | 5 |
+
+Say "five to six sprints". Then add that new scope moves the date. A burn-up chart shows both finished work and added work.
+
+### Q10. How much buffer do you keep?
+
+**Say this first:** I plan below full capacity, because support and bugs always come. The share comes from our own history, not a fixed rule.
+
+<details>
+<summary>Deeper answer</summary>
+
+Look at the last few sprints. Count the unplanned work. If it was about a quarter, leave about a quarter free. Say this openly, so the buffer is not treated as spare time.
+
+</details>
+
+**Follow-ups:**
+- What if the manager removes the buffer?
+
+**Avoid saying:** "We never add buffer. It is waste."
+
+### Q11. How do you estimate a bug?
+
+**Say this first:** I time box the search first, because the cause is unknown. Once I know the cause, I estimate the fix, tests and release.
+
+<details>
+<summary>Deeper answer</summary>
+
+Say: "I will spend four hours to find it, then tell you what I see." A bug you cannot reproduce needs logging first. That is a task of its own.
+
+</details>
+
+**Follow-ups:**
+- What if it is a blocker for users?
+
+**Avoid saying:** "All bugs take one day."
+
 ## Mistakes in real projects
 
 - **Estimating only coding time.** Fix: add tests, review and release work.

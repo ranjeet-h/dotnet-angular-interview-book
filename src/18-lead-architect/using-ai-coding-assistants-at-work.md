@@ -131,6 +131,79 @@ Share good prompts and known failures. Make sure newer developers still learn th
 
 **Avoid saying:** "Everyone must produce twice as much code."
 
+### Q6. How do you write a good request to the tool?
+
+**Say this first:** I give the goal, the versions, the rules and an example. I ask for a small part and its tests.
+
+<details>
+<summary>Deeper answer</summary>
+
+For example: "ASP.NET Web API 2 on .NET Framework 4.6.1. Add validation to this action. Do not add packages. Show an xUnit test for a missing amount." Clear limits reduce wrong answers.
+
+</details>
+
+**Follow-ups:**
+- What do you do when the answer is wrong twice?
+
+**Avoid saying:** "I type one line and accept the result."
+
+### Q7. What changes with tools that edit many files or run commands?
+
+**Say this first:** The risk is higher, because they act. I work on a branch, limit what they can run and review the full diff.
+
+<details>
+<summary>Deeper answer</summary>
+
+Do not give them production access or real secrets. Text in a web page or a file can try to steer the tool. This is called **prompt injection**. Approve risky commands one by one.
+
+</details>
+
+**Follow-ups:**
+- How do you review a 40-file change?
+
+**Avoid saying:** "It runs on my machine, so it can do anything."
+
+### Q8. Where have these tools not helped you?
+
+**Say this first:** Unclear business rules, hard production bugs and old internal frameworks. The tool does not know facts that exist only in our team.
+
+<details>
+<summary>Deeper answer</summary>
+
+It can suggest ideas for a bug, but the proof comes from logs and tests. Say one real case, with what you did instead.
+
+</details>
+
+**Follow-ups:**
+- How do you give it context safely?
+
+**Avoid saying:** "It helps with everything."
+
+## Using it on an old .NET Framework code base
+
+This is a good use when you stay in control:
+
+1. Ask it to explain one method, then check against the code.
+2. Ask for characterization tests. These record what the code does now.
+3. Run them, and fix any wrong guesses.
+4. Refactor in small steps, with tests green each time.
+
+Watch for suggestions that need newer C#. Records and `await foreach` will not fit every old project.
+
+## Review checklist for generated code
+
+| Check | Example problem |
+|---|---|
+| Does it compile on our version? | New syntax on an old framework |
+| Are inputs validated? | Missing null or range checks |
+| Is data access safe and fast? | String-built SQL, or a query in a loop |
+| Are errors handled? | Empty `catch` that hides failures |
+| Are resources released? | No `using` on a stream or connection |
+| Is auth still applied? | A new endpoint with no `[Authorize]` |
+| Do tests check behaviour? | Tests that only repeat the code |
+
+In Angular, also look for subscriptions that never end. Look for `any` types that hide errors.
+
 ## Mistakes in real projects
 
 - **Merging unread code.** Fix: read and test every line.

@@ -155,6 +155,117 @@ A sample pull request teaches more than a long mail. A linter or a template can 
 
 **Avoid saying:** "I tell them it is an order."
 
+### Q7. How do you compare two options fairly?
+
+**Say this first:** I agree the points and their weights before we score. Then we score each option with evidence. The table shows our reasons, not a magic answer.
+
+<details>
+<summary>Deeper answer</summary>
+
+Fix the weights first. Otherwise people change them to make a favourite win. Include "do nothing" as one option. Test any score that everyone is guessing. See [choosing technology](choosing-technology.md) for a worked table.
+
+</details>
+
+**Follow-ups:**
+- What if two options score almost the same?
+
+**Avoid saying:** "I choose the one I know best."
+
+### Q8. What makes an ADR useful after two years?
+
+**Say this first:** It states the facts and limits of that time. It shows the rejected options and the accepted costs. It also says what would make us look again.
+
+<details>
+<summary>Deeper answer</summary>
+
+Add a line such as "Review if exports pass 100,000 rows." A reader can then tell if the old reason still holds. Link the ticket, the trial results and the pull request.
+
+</details>
+
+**Follow-ups:**
+- How do you find old ADRs?
+
+**Avoid saying:** "The code explains the decision." Code shows what, not why.
+
+### Q9. How do you handle a decision made above you that you think is wrong?
+
+**Say this first:** I state the risk once, clearly, with facts and another option. If the decision stands, I support it and watch the risk. I record both sides.
+
+<details>
+<summary>Deeper answer</summary>
+
+Speak privately first. Give a number where you can, such as extra weeks or monthly cost. Never work against the decision quietly. If it breaks a law or a security rule, escalate through the proper channel.
+
+</details>
+
+**Follow-ups:**
+- What did you do when you were wrong?
+
+**Avoid saying:** "I implement it badly to prove my point."
+
+## A full ADR example
+
+```markdown
+# 7. Use an outbox table to publish claim events
+
+Status: Accepted (2026-05-04)
+
+## Context
+The API saves a claim, then sends a message to Azure Service Bus.
+Twice the save worked and the send failed, so billing missed claims.
+
+## Options
+1. Keep as is and fix by hand. Cheap, but data gets lost.
+2. One distributed transaction. Service Bus cannot join a SQL transaction.
+3. Outbox: save claim and event in one SQL transaction. A worker sends later.
+
+## Decision
+Option 3.
+
+## Consequences
+- No lost events, but delivery may repeat.
+- Consumers must ignore a message they already handled.
+- One more table and one worker to monitor.
+
+## Review when
+The worker cannot keep up with the event volume.
+```
+
+## An options table for the ADR
+
+A small table makes a review faster. Example for the outbox decision:
+
+| Option | Lost events | Extra parts | Effort |
+|---|---|---|---|
+| Fix by hand | Yes | None | Low now, high later |
+| Distributed transaction | Not possible here | Coordinator | High |
+| Outbox | No, but repeats | One table, one worker | Medium |
+
+## Starting ADRs in a team that has none
+
+1. Write one ADR for a decision made this month.
+2. Add a short template to the repo.
+3. Ask for an ADR in pull requests that add a new tool or data store.
+4. Read the list with each new joiner.
+
+Do not write fifty records about the past. Write old ones only when someone asks the question again.
+
+### Q10. Who approves an ADR?
+
+**Say this first:** The people who must live with the result comment on it. One named owner accepts it, usually a lead or architect. The status shows that it is agreed.
+
+<details>
+<summary>Deeper answer</summary>
+
+Keep the review time short, for example three working days. Silence should not block it. For choices that touch security or many teams, add those owners as reviewers.
+
+</details>
+
+**Follow-ups:**
+- What if nobody comments?
+
+**Avoid saying:** "Only the architect decides, and nobody else reads it."
+
 ## Mistakes in real projects
 
 - **Writing it months later.** Fix: write it while deciding.

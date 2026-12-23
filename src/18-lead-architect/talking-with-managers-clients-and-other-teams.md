@@ -47,6 +47,118 @@ For any hard message, use four parts:
 >
 > **Result:** "Their change came late by two days. Our release still went out, because we had planned for it."
 
+## Worked example: a weekly status mail
+
+```text
+Subject: Claims export: at risk for 12 June
+
+Status: Amber
+Done: search and view, tested.
+Next: export of large files.
+Risk: the old report service is slow. Export may need one more week.
+Decision needed: ship without export on 12 June, or move the date.
+Please reply by Wednesday.
+```
+
+Keep it short. The reader should know the status from the subject line.
+
+| Colour | Meaning |
+|---|---|
+| Green | On plan |
+| Amber | At risk, we have a plan |
+| Red | Will miss without a decision |
+
+## Change the words for the listener
+
+| Listener | Talk about | Skip |
+|---|---|---|
+| Client | What users can do, dates, risk | Class names |
+| Manager | Scope, people, date, cost | Code detail |
+| Another developer | Contract, errors, examples | Business history |
+| Tester | What changed and how to check | Design debates |
+
+## Interview questions
+
+### Q1. The client wants a change late in the sprint. What do you do?
+
+**Say this first:** I ask what problem it solves and how urgent it is. Then I show what it replaces. The product owner decides the swap.
+
+<details>
+<summary>Deeper answer</summary>
+
+Small and safe changes can go in. Larger ones go to the backlog. Make the trade visible: "If we add this, export moves to next sprint."
+
+</details>
+
+**Follow-ups:**
+- What if they want both?
+
+**Avoid saying:** "No changes after planning, ever."
+
+### Q2. How do you explain technical debt to a manager?
+
+**Say this first:** I link it to cost or risk they care about. For example, each change takes three days instead of one.
+
+<details>
+<summary>Deeper answer</summary>
+
+Bring a number: time lost, bugs or outages. Offer to pay it in small parts inside normal work. Report the gain afterwards.
+
+</details>
+
+**Follow-ups:**
+- What if they still say no?
+
+**Avoid saying:** "The code is ugly and we must rewrite it."
+
+### Q3. You made a mistake that the client noticed. What do you say?
+
+**Say this first:** I say what happened, the effect and what we did. I say what will change. I do not hide it or blame others.
+
+<details>
+<summary>Deeper answer</summary>
+
+Speak with your manager first if your company expects that. Give facts and a date for the fix. Follow up when it is done.
+
+</details>
+
+**Follow-ups:**
+- Who informs the client?
+
+**Avoid saying:** "It was not really our fault."
+
+### Q4. Two stakeholders want opposite things. What do you do?
+
+**Say this first:** I do not choose for them. I put both needs and their costs on one page. I ask the person who owns priority to decide.
+
+<details>
+<summary>Deeper answer</summary>
+
+Often both want the same goal by different routes. Ask each what happens if they do not get it. Record the decision.
+
+</details>
+
+**Follow-ups:**
+- Who owns priority in your team?
+
+**Avoid saying:** "I build whatever the louder one asks."
+
+### Q5. How do you work with a team in another time zone?
+
+**Say this first:** I write clear messages that need no live talk. I agree one overlap hour. Decisions go in writing.
+
+<details>
+<summary>Deeper answer</summary>
+
+A good message has context, the question, what you tried and by when you need it. Record meetings or write a short note for those who were asleep.
+
+</details>
+
+**Follow-ups:**
+- How do you avoid waiting a full day?
+
+**Avoid saying:** "I wait for their reply."
+
 ## Your story (fill in)
 
 - The person was a ______ (manager, client, team).
@@ -62,6 +174,28 @@ For any hard message, use four parts:
 - **"Your manager promised a date without asking you."** Check the scope, show what fits, and discuss it privately.
 - **"The other team does not reply."** Follow up once, then ask your manager to help.
 - **"How do you handle a meeting with no result?"** End by naming the owner, the action and the date.
+
+## Meeting notes that prevent arguments
+
+Send them the same day.
+
+```text
+Decided: export ships on 19 June, not 12 June.
+Why: large files need a background job.
+Actions: Priya - confirm the new date with the client by Thursday.
+         Team - demo of search and view on 12 June.
+Open: who pays for extra storage.
+```
+
+## More sample answers
+
+**"How do you report bad news?"**
+
+> "Early and in person or on a call, then in writing. I start with the fact. I say what it affects and what I have done already. I end with the choice I need from them."
+
+**"A manager asks for daily detailed reports. What do you do?"**
+
+> "I ask what worry is behind it. Often one risk needs watching. I offer a short daily line on that risk and a full weekly note."
 
 ## Answers to avoid
 

@@ -140,7 +140,7 @@ stages:
   - job: Playwright
     pool: { vmImage: ubuntu-latest }
     steps:
-    - script: npx playwright install --with-deps && npx playwright test
+    - script: npm ci && npx playwright install --with-deps && npx playwright test
 ```
 
 ## Version notes
@@ -151,7 +151,7 @@ stages:
 | ASP.NET Core 2.1 and later | `WebApplicationFactory` runs the whole app in memory. The integration layer becomes cheap and fast. | "Since Core, integration tests are cheap, so we test the real HTTP pipeline, not only classes." |
 | Modern .NET with Docker (Testcontainers) | Integration tests run against a real SQL Server in a throwaway container. | "We test against real SQL Server in Docker, not the EF in-memory provider." |
 | AngularJS | Jasmine with Karma for unit tests. Protractor for E2E. | "Old AngularJS code used Karma and Protractor." |
-| Angular 2 and later | Jasmine and Karma by default for many years. Protractor is deprecated and no longer maintained. Karma is deprecated too. Newer Angular CLI versions support Vitest, and Playwright or Cypress replace Protractor. | "For new Angular projects I would use Vitest for unit tests and Playwright for E2E. Check the Angular docs for the default in your version." |
+| Angular 2 and later | Jasmine and Karma by default for many years. Protractor is deprecated and no longer maintained. Karma is deprecated too. From Angular 21, new projects use Vitest by default. Playwright or Cypress replace Protractor. | "For new Angular projects I would use Vitest for unit tests and Playwright for E2E. Older projects may still run Karma." |
 
 ## Interview questions
 

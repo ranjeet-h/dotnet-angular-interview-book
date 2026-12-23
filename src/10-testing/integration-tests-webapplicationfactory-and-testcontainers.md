@@ -61,9 +61,8 @@ public partial class Program { }   // lets WebApplicationFactory<Program> find t
 ```csharp
 public class ApiFactory : WebApplicationFactory<Program>, IAsyncLifetime
 {
-    private readonly MsSqlContainer _sql = new MsSqlBuilder()
-        .WithImage("mcr.microsoft.com/mssql/server:2022-latest")
-        .Build();
+    private readonly MsSqlContainer _sql = new MsSqlBuilder("mcr.microsoft.com/mssql/server:2022-latest")
+        .Build();                                    // newer versions want the image here
 
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
@@ -165,7 +164,7 @@ services.AddAuthentication(defaultScheme: "Test")
 | ASP.NET Core 2.1 to 5 | `WebApplicationFactory<Startup>` from `Microsoft.AspNetCore.Mvc.Testing`. | "We used WebApplicationFactory with our Startup class." |
 | ASP.NET Core 6 to 9 | Minimal hosting. Use `WebApplicationFactory<Program>` and add `public partial class Program { }`. | "With minimal hosting we expose Program with a partial class." |
 | ASP.NET Core 10 | A source generator makes `Program` public, so the partial class line is no longer needed. Keeping it does no harm. Check the release notes for details. | "In .NET 10 the extra Program line is optional." |
-| Testcontainers for .NET | Version 3 and later use module packages like `Testcontainers.MsSql` and `new MsSqlBuilder()`. Older 2.x code used a different builder API. | "We use the MsSql module. It handles the EULA, password and wait-until-ready." |
+| Testcontainers for .NET | Version 3 and later use module packages like `Testcontainers.MsSql` and `MsSqlBuilder`. Version 4 releases from late 2025 want the image in the constructor. The empty constructor is obsolete. | "We use the MsSql module. It handles the EULA, password and wait-until-ready." |
 | .NET Aspire | The `Aspire.Hosting.Testing` package can start the whole app model, with all services and containers, in a test. | "For an Aspire solution, we can test several services together." |
 
 ## Interview questions

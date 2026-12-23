@@ -40,7 +40,7 @@ The **test adapter** package is the bridge that lets Visual Studio and `dotnet t
 | --- | --- | --- | --- |
 | Mark the class | nothing needed | `[TestFixture]` (optional) | `[TestClass]` (required) |
 | One test | `[Fact]` | `[Test]` | `[TestMethod]` |
-| Same test, many inputs | `[Theory]` + `[InlineData]` | `[TestCase]` | `[DataTestMethod]` + `[DataRow]` |
+| Same test, many inputs | `[Theory]` + `[InlineData]` | `[TestCase]` | `[TestMethod]` + `[DataRow]` |
 | Inputs from a method | `[MemberData]` | `[TestCaseSource]` | `[DynamicData]` |
 | Run before each test | constructor | `[SetUp]` | `[TestInitialize]` |
 | Run after each test | `Dispose()` | `[TearDown]` | `[TestCleanup]` |
@@ -140,7 +140,7 @@ public class InvoiceCalculatorTests
 [TestClass]
 public class InvoiceCalculatorTests
 {
-    [DataTestMethod]                          // newer MSTest also accepts [TestMethod] here
+    [TestMethod]                              // very old code uses [DataTestMethod] here
     [DataRow(1000.0, 0.0, 1180.0)]            // attribute arguments cannot be decimal, so use double
     [DataRow(1000.0, 10.0, 1062.0)]
     public void Total_AddsGstAfterDiscount(double amount, double discount, double expected)
@@ -205,7 +205,8 @@ public class TaxTests : IClassFixture<TaxRatesFixture>
 | .NET Framework 4.6.1 with newer packages | Newer versions of test frameworks and adapters often drop old .NET Framework targets. You may need to pin an older version. | "Before upgrading test packages, I check the supported frameworks on NuGet." |
 | .NET Core 1.0 and later | `dotnet new xunit`, `nunit` and `mstest` templates. `dotnet test` runs tests from the command line. xUnit is used in the ASP.NET Core repos and is very common in new projects. | "In .NET Core projects we used xUnit and ran `dotnet test` in the pipeline." |
 | NUnit 4 (2023) | Classic asserts like `Assert.AreEqual` moved to `ClassicAssert` in the `NUnit.Framework.Legacy` namespace. `Assert.That` is the main style. Support for old .NET Framework versions was dropped. | "In NUnit 4 we use `Assert.That`. Old `Assert.AreEqual` code needs `ClassicAssert`." |
-| MSTest v3 and later | `[TestMethod]` with `[DataRow]` works without `[DataTestMethod]`. New Roslyn analyzers warn about common mistakes. | "MSTest is modern again. It is a fair choice, not only for old projects." |
+| MSTest v3 and later | `[TestMethod]` with `[DataRow]` is enough. New Roslyn analyzers warn about common mistakes. | "MSTest is modern again. It is a fair choice, not only for old projects." |
+| MSTest 4 | `Assert.ThrowsException` and `[ExpectedException]` were removed. `[DataTestMethod]` is obsolete. | "In MSTest 4 we use `Assert.ThrowsExactly` and `[TestMethod]`." |
 | xUnit v3 | New major version, package `xunit.v3`. Test projects build as executables. `IAsyncLifetime` returns `ValueTask`. It has `TestContext.Current`, for example to get a cancellation token. | "xUnit v3 is the newer version. The ideas are the same. Some setup and async types changed." |
 | Assertion libraries | FluentAssertions 8 and later needs a paid licence for commercial use. Many teams stay on version 7 or move to Shouldly. | "We use built-in asserts, or Shouldly. I check the licence before adding FluentAssertions 8." |
 
@@ -316,7 +317,7 @@ Each row shows as its own test in Test Explorer. So you see exactly which input 
 
 ### Q5. How do you test that a method throws an exception?
 
-**Say this first:** Use the framework's throws assert. In xUnit and NUnit it is `Assert.Throws<T>`. For async code in xUnit, use `await Assert.ThrowsAsync<T>`. MSTest v2 and v3 use `Assert.ThrowsException<T>`. Old code may use the `[ExpectedException]` attribute.
+**Say this first:** Use the framework's throws assert. In xUnit and NUnit it is `Assert.Throws<T>`. For async code in xUnit, use `await Assert.ThrowsAsync<T>`. In MSTest 3.8 and later it is `Assert.ThrowsExactly<T>`. Older MSTest code uses `Assert.ThrowsException<T>` or the `[ExpectedException]` attribute.
 
 <details>
 <summary>Deeper answer</summary>
@@ -330,7 +331,7 @@ Assert.Equal("amount", ex.ParamName);
 
 `Assert.Throws<T>` needs the **exact** type. In xUnit, `Assert.ThrowsAny<T>` also accepts derived types. In NUnit, `Assert.Catch<T>` does the same.
 
-Avoid `[ExpectedException]`. It passes if **any** line in the test throws, even the Arrange part. Newer MSTest versions add `Assert.ThrowsExactly<T>`; check the docs for your version.
+Avoid `[ExpectedException]`. It passes if **any** line in the test throws, even the Arrange part. MSTest 4 removed it, together with `Assert.ThrowsException<T>`. Use `Assert.ThrowsExactly<T>` for the exact type and `Assert.Throws<T>` to also accept derived types.
 
 </details>
 

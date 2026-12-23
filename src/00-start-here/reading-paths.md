@@ -59,6 +59,18 @@ The job description talks about leading a team, design, code reviews or mentorin
 6. Part 18: tech lead and architect rounds.
 7. Part 17: behavioural, with lead-level stories.
 
+## Fresher or 0 to 3 years
+
+Interviews at this level check the basics and simple coding. Learn these well before anything else.
+
+1. Part 1: C# language. Types, OOP, collections, strings, exceptions and LINQ. Do the output question pages.
+2. Part 6: SQL basics, joins, keys and the SQL coding pages.
+3. Part 5: ASP.NET Core. Program.cs, controllers, middleware and dependency injection.
+4. Part 8: HTML, CSS and JavaScript. Do the output question pages.
+5. Part 7: Angular components, templates, services, routing and forms.
+6. Part 16: the coding round. Start with arrays, strings and hashing.
+7. Part 17: tell me about yourself, strengths and weaknesses, and HR basics.
+
 ## For any path
 
 - Part 16, the coding round, if the company has an online test or a DSA round.

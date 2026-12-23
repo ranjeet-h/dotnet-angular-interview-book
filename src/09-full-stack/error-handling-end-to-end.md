@@ -107,7 +107,7 @@ builder.Services.AddExceptionHandler<AppExceptionHandler>();
 app.UseExceptionHandler();                            // early in the pipeline, before other middleware
 ```
 
-The exception handler middleware can also log the exception by itself. Check your logs once, so the same error does not appear twice.
+On .NET 8 and 9, the middleware also logs the exception itself, so you may see it twice. From .NET 10, it stays quiet by default when your handler returns `true`. Check your logs for your version.
 
 With `[ApiController]`, a model that fails validation already returns a 400 with `ValidationProblemDetails`. Its `errors` property maps each field name to a list of messages.
 

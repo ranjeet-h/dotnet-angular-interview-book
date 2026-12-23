@@ -28,7 +28,7 @@ Think of a courier office counter.
 1. **Pick the file.** The user picks a file with `<input type="file">`. Angular reads it from `event.target.files`.
 2. **Quick checks in Angular.** Check size and type for fast feedback. The API checks again, because browser checks are easy to skip.
 3. **Build the form.** Put the file in a `FormData` object. The browser sends it as **multipart/form-data**, a body format that holds files and fields in separate parts. Do not set `Content-Type` yourself. The browser adds a **boundary**, a marker string that separates the parts.
-4. **Send with progress.** `HttpClient.post` with `reportProgress: true` and `observe: 'events'` gives upload progress events.
+4. **Send with progress.** `HttpClient.post` with `reportProgress: true` and `observe: 'events'` gives upload progress events. Angular 22 needs `withXhr()` for this, as the Version notes show.
 5. **Size limits.** IIS, Kestrel and ASP.NET Core form options each have a size limit. A request over any limit fails before your code runs.
 6. **Bind and check.** The action takes an `IFormFile`. It checks the length, the extension against an allowed list, and the first bytes of the file.
 7. **Store.** The API makes a new random name and uploads the stream to Azure Blob Storage. It never uses the user's file name as a path.
@@ -56,7 +56,7 @@ sequenceDiagram
     NG->>API: GET /api/documents/42 (Bearer token, responseType blob)
     API->>DB: find row 42, check OwnerId
     API->>BLOB: open read stream
-    API-->>NG: 200 + Content-Disposition: attachment; filename=report.pdf
+    API-->>NG: 200 + Content-Disposition attachment, filename report.pdf
     NG->>NG: object URL + hidden link click = file saved
 ```
 
@@ -104,12 +104,12 @@ private static readonly Dictionary<string, FileRule> Rules = new()
 };
 
 [HttpPost]
-[RequestSizeLimit(10 * 1024 * 1024)]                   // 10 MB for this endpoint
+[RequestSizeLimit(11 * 1024 * 1024)]                   // a little over 10 MB: the multipart wrapper counts too
 public async Task<ActionResult<DocumentDto>> Upload(IFormFile file, CancellationToken ct)
 {
     var ext = Path.GetExtension(file.FileName).ToLowerInvariant();
-    if (file.Length == 0 || !Rules.TryGetValue(ext, out var rule))
-        return BadRequest("Only PDF, PNG and JPG files are allowed.");
+    if (file.Length == 0 || file.Length > 10 * 1024 * 1024 || !Rules.TryGetValue(ext, out var rule))
+        return BadRequest("Only PDF, PNG and JPG files up to 10 MB are allowed.");
 
     await using var stream = file.OpenReadStream();
     var header = new byte[rule.Signature.Length];
@@ -168,7 +168,7 @@ public async Task<IActionResult> Download(int id, CancellationToken ct)
 </system.web>
 ```
 
-**Angular upload with progress** (Angular 17 and later):
+**Angular upload with progress** (Angular 17 to 21):
 
 ```typescript
 @Component({
@@ -238,7 +238,7 @@ function fileNameFrom(header: string | null): string | null {
 | --- | --- | --- |
 | AngularJS (1.x) | No built-in file binding. Teams used the `ng-file-upload` library, or `FormData` with `$http`, `transformRequest: angular.identity` and `headers: { 'Content-Type': undefined }`. | "In AngularJS we had to stop `$http` from turning FormData into JSON." |
 | Angular 4.3 and later | `HttpClient` sends `FormData`. `reportProgress` with `observe: 'events'` gives `UploadProgress` events. `responseType: 'blob'` for downloads. | "HttpClient gives upload progress events and blob downloads." |
-| Angular with `withFetch()` | The fetch API in browsers does not report upload progress the same way. Check the Angular docs for your version before relying on upload progress with `withFetch()`. | "If upload progress matters, we keep the default XHR backend for those calls." |
+| Angular 22 and later | `fetch` is the default backend, and it does not report upload progress. Add `provideHttpClient(withXhr())`. Use `reportUploadProgress: true`, because `reportProgress` is deprecated. `withFetch()` is no longer needed. | "In Angular 22 we add `withXhr()` for upload progress." |
 | .NET Framework 4.x: MVC 5 | `HttpPostedFileBase` or `Request.Files`. `File(stream, contentType, fileDownloadName)` returns a `FileResult`. Raise both `maxRequestLength` (KB) and `maxAllowedContentLength` (bytes). | "In MVC 5 the action took `HttpPostedFileBase`, and we raised two limits in web.config." |
 | .NET Framework 4.x: Web API 2 | No `IFormFile`. Check `Request.Content.IsMimeMultipartContent()`, then read parts with `ReadAsMultipartAsync` and a `MultipartMemoryStreamProvider` or `MultipartFormDataStreamProvider`. Download with `HttpResponseMessage` and `StreamContent`. | "In Web API 2 we read the multipart body by hand with a stream provider." |
 | ASP.NET Core 2 and later | `IFormFile` binds the file. Kestrel's default body limit is 30,000,000 bytes. `FormOptions.MultipartBodyLengthLimit` defaults to 128 MB. `[RequestSizeLimit]` and `[RequestFormLimits]` change them per endpoint. Very large files can be streamed with `MultipartReader`. | "Kestrel has its own body limit, and IIS has another, so both must allow the size." |
@@ -271,7 +271,7 @@ Key points to mention:
 
 ### Q2. How do you show upload progress?
 
-**Say this first:** I post with `reportProgress: true` and `observe: 'events'`. Angular then emits `HttpEventType.UploadProgress` events with `loaded` and `total` bytes. I turn that into a percentage in a signal and show a progress bar.
+**Say this first:** I post with `reportProgress: true` and `observe: 'events'`. Angular then emits `HttpEventType.UploadProgress` events with `loaded` and `total` bytes. I turn that into a percentage in a signal and show a progress bar. In Angular 22, I add `withXhr()` and use `reportUploadProgress`.
 
 <details>
 <summary>Deeper answer</summary>
@@ -480,7 +480,7 @@ For bigger files, `MultipartFormDataStreamProvider` writes parts to a temp folde
 
 ## Remember this
 
-- Angular: `FormData`, no manual `Content-Type`, `reportProgress` with `observe: 'events'`.
+- Angular: `FormData`, no manual `Content-Type`, progress with `observe: 'events'`. Angular 22 needs `withXhr()`.
 - API: `IFormFile`, size limit, allowed extensions, file signature, GUID name.
 - Store files in Azure Blob Storage, metadata in SQL Server. Never in `wwwroot`.
 - Download with `responseType: 'blob'`, read `Content-Disposition`, and expose it in CORS.

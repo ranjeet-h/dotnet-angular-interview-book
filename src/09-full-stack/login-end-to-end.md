@@ -215,6 +215,15 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
 };
 ```
 
+**Restore the session on page load** (Angular 19 and later). The refresh cookie is still there, so ask for a new access token before the first page:
+
+```typescript
+// app.config.ts
+provideHttpClient(withInterceptors([authInterceptor])),
+provideAppInitializer(() =>
+  inject(AuthService).refresh().pipe(catchError(() => of(null)))),  // no cookie: start signed out
+```
+
 **The route guard.** It improves the user experience; the API still enforces security:
 
 ```typescript
@@ -416,6 +425,29 @@ MFA, password reset and account lockout come from Entra ID. Company apps in Indi
 - What is the difference between an ID token and an access token?
 
 **Avoid saying:** "Entra ID only works for .NET Core." Web API 2 on .NET Framework can validate Entra tokens through OWIN middleware.
+
+### Q9. How do you protect the login from password guessing?
+
+**Say this first:** I slow the attacker down and watch for attacks. I rate limit the login endpoint and lock an account for a short time after several failures. I also add MFA for important accounts, and I return the same error for a wrong email or password.
+
+<details>
+<summary>Deeper answer</summary>
+
+- **Rate limiting** by IP address and by account. ASP.NET Core 7 and later has `AddRateLimiter` built in.
+- **Lockout.** ASP.NET Core Identity counts failed sign-ins and locks the account for a few minutes. Keep the lock short, or an attacker can lock out real users on purpose.
+- **Slow hashing.** Password hashing algorithms are slow on purpose, so a stolen table is hard to crack.
+- **MFA** (a second proof, such as a code from a phone app) stops most stolen passwords.
+- **Logging.** Record failed logins, without the password, and alert on a spike.
+
+**Credential stuffing** means trying passwords leaked from other sites. Rate limits, MFA and a breached-password check help.
+
+</details>
+
+**Follow-ups:**
+- Why not lock the account forever after 5 failures?
+- Why must the error message be the same for both cases? (It does not tell the attacker which emails exist.)
+
+**Avoid saying:** "HTTPS protects us from password guessing." HTTPS only protects the data while it travels.
 
 ## Mistakes in real projects
 

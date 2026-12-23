@@ -185,7 +185,8 @@ export class OrderListComponent {
   })));
   query = toSignal(this.query$, { requireSync: true });             // current state, for the template
   result = toSignal(this.query$.pipe(
-    switchMap(q => this.api.getPage(q))));                          // a new state cancels the old call
+    switchMap(q => this.api.getPage(q).pipe(                        // a new state cancels the old call
+      catchError(() => of(null))))));                               // inside switchMap, so one error does not end the stream
 
   constructor() {
     this.search.setValue(this.query().search, { emitEvent: false }); // show the search from the URL

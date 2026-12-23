@@ -63,6 +63,7 @@ public interface IOrderClient
 public class OrderHub : Hub<IOrderClient>
 {
     // Called by Angular with connection.invoke('JoinWarehouse', 'pune').
+    // In real code, first check that this user may see this warehouse.
     public Task JoinWarehouse(string warehouse) =>
         Groups.AddToGroupAsync(Context.ConnectionId, $"warehouse-{warehouse}");
 }
@@ -120,7 +121,7 @@ app.MapHub<OrderHub>("/hubs/orders");
 export class OrderHubService {
   private readonly auth = inject(AuthService);
   private readonly connection = new signalR.HubConnectionBuilder()
-    .withUrl('/hubs/orders', { accessTokenFactory: () => this.auth.accessToken() }) // called on every connect
+    .withUrl('/hubs/orders', { accessTokenFactory: () => this.auth.accessToken() ?? '' }) // called on every connect
     .withAutomaticReconnect()  // default waits 0, 2, 10 and 30 seconds, then gives up
     .build();
 
@@ -129,15 +130,22 @@ export class OrderHubService {
   private readonly updates = new Subject<OrderStatus>();
   readonly updates$ = this.updates.asObservable();
 
-  async start(warehouse: string): Promise<void> {
+  private warehouse = '';
+
+  constructor() {
+    // Register handlers once. start() may be called again when a component is created again.
     this.connection.on('OrderStatusChanged', (u: OrderStatus) => this.updates.next(u));
     this.connection.onreconnecting(() => this.status.set('reconnecting'));
     this.connection.onreconnected(async () => {
       this.status.set('connected');
-      await this.connection.invoke('JoinWarehouse', warehouse); // new connection id, so join again
+      await this.connection.invoke('JoinWarehouse', this.warehouse); // new connection id, so join again
     });
     this.connection.onclose(() => this.status.set('disconnected'));
+  }
 
+  async start(warehouse: string): Promise<void> {
+    this.warehouse = warehouse;
+    if (this.connection.state !== signalR.HubConnectionState.Disconnected) return; // already running
     this.status.set('connecting');
     await this.connection.start();
     await this.connection.invoke('JoinWarehouse', warehouse);

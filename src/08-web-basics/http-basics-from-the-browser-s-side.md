@@ -163,7 +163,7 @@ public IActionResult GetCountries() => Ok(_countries);
 | HTTP/3 | Runs over QUIC on UDP instead of TCP. Faster on weak mobile networks. Kestrel supports it in newer .NET versions; check the docs for your version. | "HTTP/3 helps on lossy mobile networks." |
 | AngularJS 1.x | `$http` service with promises. `$httpProvider.interceptors` for auth headers. | "AngularJS had interceptors too. Angular's HttpClient keeps the idea." |
 | Angular 4.3 to 14 | `HttpClient` in `HttpClientModule`, with typed responses and class-based `HttpInterceptor`. | "HttpClient replaced the old `Http` service in Angular 4.3." |
-| Angular 15 and later | `provideHttpClient()` and functional interceptors with `withInterceptors()`. Later versions add `withFetch()` to use the Fetch API, which helps SSR. | "New apps use provideHttpClient and functional interceptors." |
+| Angular 15 and later | `provideHttpClient()` and functional interceptors with `withInterceptors()`. Angular 22 uses the Fetch API by default. Before 22, `withFetch()` turned it on. | "New apps use provideHttpClient and functional interceptors." |
 | Web API 2 (.NET Framework) | `EnableCors` from `Microsoft.AspNet.WebApi.Cors`, or `<customHeaders>` in `web.config`. Do not use both, or you get two `Access-Control-Allow-Origin` headers. | "In Web API 2 we used EnableCors, not web.config headers." |
 | ASP.NET Core | `AddCors` and `UseCors` middleware with named policies. `[EnableCors]` and `[DisableCors]` on endpoints. | "CORS is middleware in Core, so order in the pipeline matters." |
 

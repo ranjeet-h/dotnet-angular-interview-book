@@ -220,7 +220,7 @@ With code-first, the code is always the truth. The risk is that nobody reviews t
 </details>
 
 **Follow-ups:**
-- How do you send a date-only value? (`DateOnly` in .NET 6 and later, sent as `yyyy-MM-dd`)
+- How do you send a date-only value? (`DateOnly`, sent as `yyyy-MM-dd`. `System.Text.Json` supports it from .NET 7.)
 - Why do some teams send IDs as strings?
 
 **Avoid saying:** "TypeScript will convert the date string into a Date for me." The `HttpClient` does not convert types. An interface that says `Date` is just wrong at run time.

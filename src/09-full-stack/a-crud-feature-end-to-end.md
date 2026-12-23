@@ -135,6 +135,7 @@ public class ProductsController(AppDbContext db) : ControllerBase   // bigger ap
         var p = new Product { Name = dto.Name, Price = dto.Price, CategoryId = dto.CategoryId };
         db.Products.Add(p);
         await db.SaveChangesAsync(ct);                 // SQL Server fills Id and RowVersion
+        // A duplicate name breaks the unique index here. Map that error to 409 (see Mistakes).
         return CreatedAtAction(nameof(Get), new { id = p.Id },
             new ProductDto(p.Id, p.Name, p.Price, p.CategoryId, p.RowVersion));
     }
@@ -287,7 +288,7 @@ export const routes: Routes = [
 | Angular 14 to 16 | **Typed reactive forms**. `NonNullableFormBuilder` keeps fields non-null. Signals arrive in 16. | "Since Angular 14 the form value has a real type." |
 | Angular 17 and later | `@for` and `@if` built-in control flow. Signals hold screen state. Standalone is the default from 19. | "We use `@for` with `track`, and a signal for the list." |
 | .NET Framework 4.x: Web API 2 + EF6 | `ApiController` with `IHttpActionResult`: `Ok()`, `NotFound()`, `CreatedAtRoute()`, `Conflict()`. You check `ModelState.IsValid` yourself. EF6 supports `[Timestamp]` and throws `DbUpdateConcurrencyException`. | "In our 4.6.1 app we checked `ModelState` in a filter, and used `[Timestamp]` in EF6 for concurrency." |
-| ASP.NET Core 2.1 and later | `[ApiController]` returns 400 with ProblemDetails by itself. `ActionResult<T>` lets one action return a DTO or an error. | "With `[ApiController]`, invalid bodies never reach the action." |
+| ASP.NET Core 2.2 and later | `[ApiController]` returns 400 with ValidationProblemDetails by itself. `ActionResult<T>` lets one action return a DTO or an error. | "With `[ApiController]`, invalid bodies never reach the action." |
 | EF Core 7 and later | `ExecuteUpdateAsync` and `ExecuteDeleteAsync` change rows in one SQL statement without loading them. | "For bulk soft delete, `ExecuteUpdateAsync` runs one UPDATE with no tracking." |
 
 ## Interview questions

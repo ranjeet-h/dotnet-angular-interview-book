@@ -272,7 +272,7 @@ In minimal APIs, give the route a name with `.WithName("GetOrder")`. Then use `R
 1. **Using constraints for validation.** Users get 404 for bad input and think the API is down. Fix: use type constraints for routing only, and validate ranges in the model.
 2. **Two actions with the same template and verb.** The app throws `AmbiguousMatchException` on the first call. Fix: give each a unique template, or a literal segment.
 3. **Leading slash confusion.** `[HttpGet("/items")]` on an action ignores the controller's route prefix. Fix: write `"items"` without the slash, unless you mean to skip the prefix.
-4. **Mixing up `[Route]` placement after a migration.** `[RoutePrefix]` from Web API 2 does nothing in Core. Fix: put `[Route("api/...")]` on the class.
+4. **Mixing up `[Route]` placement after a migration.** `[RoutePrefix]` from Web API 2 does not exist in Core. Fix: put `[Route("api/...")]` on the class.
 5. **SPA fallback catching API typos.** A wrong API URL returns `index.html` with 200. Fix: add `app.MapFallback("api/{**rest}", ...)` that returns 404. The literal `api` is more specific, so only non-API paths get `index.html`.
 
 ## Compare with

@@ -95,7 +95,8 @@ app.MapGet("/api/antiforgery/token", (IAntiforgery antiforgery, HttpContext cont
 }).RequireAuthorization();
 
 // On controllers: check the token on every POST, PUT and DELETE.
-builder.Services.AddControllers(o => o.Filters.Add(new AutoValidateAntiforgeryTokenAttribute()));
+// Use AddControllersWithViews: plain AddControllers() does not register the antiforgery filter.
+builder.Services.AddControllersWithViews(o => o.Filters.Add(new AutoValidateAntiforgeryTokenAttribute()));
 ```
 
 Angular's `HttpClient` reads the `XSRF-TOKEN` cookie and sends `X-XSRF-TOKEN` on POST, PUT, PATCH and DELETE. It does this only for relative URLs, so same-origin calls:

@@ -131,7 +131,7 @@ public class MvcApplication : System.Web.HttpApplication
 }
 ```
 
-For integration tests with `WebApplicationFactory<Program>`, the test project must see the `Program` class. With top-level statements that class is internal. A common fix is one line at the end of `Program.cs`:
+For integration tests with `WebApplicationFactory<Program>`, the test project must see the `Program` class. With top-level statements that class is internal. On .NET 6 to 9, a common fix is one line at the end of `Program.cs`. .NET 10 does this for you.
 
 ```csharp
 public partial class Program { } // makes Program visible to the test project
@@ -311,7 +311,7 @@ For one-time start-up work, like a cache warm-up, you can create a scope before 
 <details>
 <summary>Deeper answer</summary>
 
-Another choice is `InternalsVisibleTo` for the test project. Check the docs for your version, because newer templates may handle this for you. The factory starts the app with an in-memory test server. You can replace services in `ConfigureWebHost`, for example to use a test database.
+From .NET 10, the web SDK makes `Program` public for you, so the extra line is not needed. On .NET 6 to 9 you add it yourself, or use `InternalsVisibleTo` for the test project. The factory starts the app with an in-memory test server. You can replace services in `ConfigureWebHost`, for example to use a test database.
 
 </details>
 

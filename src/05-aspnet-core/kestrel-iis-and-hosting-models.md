@@ -302,5 +302,3 @@ Classic apps can use Windows authentication and IIS modules directly. In Core, W
 - In-process (default since 3.0) runs in `w3wp.exe` with the IIS HTTP Server. Out-of-process runs Kestrel behind IIS.
 - Behind any proxy, use the forwarded headers middleware.
 - 500.30 means in-process start failure; 502.5 means out-of-process failure; 500.19 often means the Hosting Bundle is missing.
-<invoke name="Bash">
-<parameter name="command">cd /mnt/project-files/dotnet-angular-interview-book; python3 tools/check/check_pages.py src/05-aspnet-core/kestrel-iis-and-hosting-models.md

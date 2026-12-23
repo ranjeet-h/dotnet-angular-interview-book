@@ -56,7 +56,8 @@ builder.Services.AddHttpClient<IPaymentClient, PaymentClient>(client =>
     client.BaseAddress = new Uri(builder.Configuration["Payment:BaseUrl"]!);
 })
 .AddHttpMessageHandler<CorrelationIdHandler>()  // runs on every outgoing call
-.AddStandardResilienceHandler();                // timeout + retry + circuit breaker, sane defaults
+.AddStandardResilienceHandler(o =>                // timeout + retry + circuit breaker
+    o.Retry.DisableForUnsafeHttpMethods());       // never retry POST, PUT, PATCH or DELETE blindly
 
 builder.Services.AddTransient<CorrelationIdHandler>(); // handlers must be registered too
 ```
@@ -267,6 +268,8 @@ The handlers run in this order, from outside to inside:
 
 Check the docs for your package version, because defaults can change.
 
+One trap: the standard retry applies to every HTTP method, including POST. Turn it off for unsafe methods with `o.Retry.DisableForUnsafeHttpMethods()`. Newer package versions have this method. PUT and DELETE are idempotent by HTTP rules. Turn retry back on for them only if your API really behaves that way.
+
 Change the defaults like this:
 
 ```csharp
@@ -361,5 +364,3 @@ In a controller, add a `CancellationToken ct` parameter. ASP.NET Core binds it t
 - Prefer typed clients. They are transient; do not keep them in a singleton.
 - Retry short errors with backoff; use a circuit breaker for longer outages; set timeouts.
 - .NET 8+: `AddStandardResilienceHandler()`. Retry only idempotent calls.
-<invoke name="Bash">
-<parameter name="command">cd /mnt/project-files/dotnet-angular-interview-book; python3 tools/check/check_pages.py src/05-aspnet-core/httpclient-ihttpclientfactory-and-resilience.md

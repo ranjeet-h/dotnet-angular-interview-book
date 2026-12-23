@@ -203,6 +203,16 @@ Offset paging also has a data problem. If a new order is inserted while the user
 
 Use offset paging for admin grids with page numbers and modest data. Use keyset paging for infinite scroll, mobile feeds, exports and very large tables. Keyset needs an index on the sort columns, and the sort must be unique. Add the primary key as the last sort column to make it unique.
 
+When you sort by a date, send back both values of the last row:
+
+```sql
+SELECT TOP (@PageSize) OrderId, CreatedOn, Status
+FROM dbo.Orders
+WHERE CreatedOn < @LastCreatedOn
+   OR (CreatedOn = @LastCreatedOn AND OrderId < @LastOrderId)
+ORDER BY CreatedOn DESC, OrderId DESC;
+```
+
 </details>
 
 **Follow-ups:**
@@ -324,5 +334,3 @@ In T-SQL, `OFFSET FETCH` is part of the `ORDER BY` clause, so you cannot write i
 - Offset paging is easy but slow on deep pages. Keyset paging is fast but has no page jumps.
 - Always sort by a unique order before you page, and clamp the page size.
 - Build filters on `IQueryable` so SQL Server filters, not C#.
-<invoke name="Bash">
-<parameter name="command">cd /mnt/project-files/dotnet-angular-interview-book; python3 tools/check/check_pages.py src/05-aspnet-core/api-versioning-pagination-and-filtering.md

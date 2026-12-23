@@ -35,7 +35,7 @@ Every registration also has a **lifetime**. The lifetime decides how long one ob
 | --- | --- | --- |
 | Transient | every time it is asked for | small, light classes with no shared data |
 | Scoped | one HTTP request | DbContext, unit of work, per-request data |
-| Singleton | the whole app, until it stops | caches, configuration, HttpClient handlers |
+| Singleton | the whole app, until it stops | caches, configuration, shared clients that are thread-safe |
 
 ```mermaid
 flowchart LR
@@ -177,6 +177,8 @@ public class ReportCache
 ```
 
 The startup check is called **scope validation**. It is on by default only in Development.
+
+A transient inside a singleton has the same problem in a milder form. The singleton keeps that one object for the whole app. So "transient" no longer means a new object each time.
 
 </details>
 

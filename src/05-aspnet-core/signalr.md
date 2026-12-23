@@ -362,5 +362,3 @@ This is also why you do not use `async void` or start background work that uses 
 - Use `IHubContext` to push from controllers and background services.
 - Scale with Azure SignalR Service or a Redis backplane. Groups do not survive reconnects.
 - Core SignalR and SignalR 2 are not compatible. Delivery is not guaranteed; keep data in SQL Server.
-<invoke name="Bash">
-<parameter name="command">cd /mnt/project-files/dotnet-angular-interview-book; python3 tools/check/check_pages.py src/05-aspnet-core/signalr.md

@@ -62,7 +62,7 @@ public class GlobalExceptionHandler(ILogger<GlobalExceptionHandler> logger,
             ConflictException => (StatusCodes.Status409Conflict, "Conflict"),
             _ => (StatusCodes.Status500InternalServerError, "Something went wrong")
         };
-        if (status == 500) logger.LogError(exception, "Unhandled error");
+        if (status == 500) logger.LogError(exception, "Unhandled error"); // .NET 10 does not log it for you
 
         context.Response.StatusCode = status;
         return await problemDetails.TryWriteAsync(new ProblemDetailsContext
@@ -135,6 +135,7 @@ public class GlobalApiExceptionHandler : ExceptionHandler
 | ASP.NET Core 6 and later | With `WebApplication`, the developer exception page turns on by itself in Development. | "In Development we see the full error page without adding code." |
 | ASP.NET Core 8 | `IExceptionHandler` interface. Register with `AddExceptionHandler<T>()`. Handlers run in the order you register them. | "Since .NET 8, I write an IExceptionHandler class. It is testable and uses DI." |
 | ASP.NET Core 9 and later | `ExceptionHandlerOptions.StatusCodeSelector` lets you pick the status code from the exception type. | "In newer versions we can map exception types to status codes with an option." |
+| ASP.NET Core 10 | By default, the middleware no longer logs or counts an exception that your `IExceptionHandler` handles. | "From .NET 10, I log inside my handler, because the middleware stays quiet for handled errors." |
 
 ## Interview questions
 
@@ -163,7 +164,7 @@ In all three, I log the full exception on the server. I send the client only a t
 
 ### Q2. What is the difference between an exception filter and exception handling middleware?
 
-**Say this first:** An exception filter is part of MVC. It only catches errors thrown in controllers, actions and other filters. Middleware wraps the whole pipeline, so it also catches errors from routing, authentication and other middleware.
+**Say this first:** An exception filter is part of MVC. It only catches errors from controllers, model binding, action filters and actions. Middleware wraps the whole pipeline, so it also catches errors from routing, authentication and other middleware.
 
 <details>
 <summary>Deeper answer</summary>

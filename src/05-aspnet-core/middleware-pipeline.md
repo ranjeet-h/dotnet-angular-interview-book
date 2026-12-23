@@ -120,6 +120,7 @@ The usual order in `Program.cs`, as the docs suggest:
 
 ```csharp
 app.UseExceptionHandler("/error"); // first: catches errors from everything after it
+app.UseMiddleware<CorrelationIdMiddleware>(); // early, so later logs carry the ID
 app.UseHsts();
 app.UseHttpsRedirection();
 app.UseStaticFiles();              // short-circuits for files, so auth does not run for them
@@ -127,7 +128,6 @@ app.UseRouting();                  // picks the endpoint
 app.UseCors("SpaPolicy");          // after routing, before auth
 app.UseAuthentication();           // sets context.User
 app.UseAuthorization();            // checks context.User against the endpoint's policy
-app.UseMiddleware<CorrelationIdMiddleware>();
 app.MapControllers();
 ```
 

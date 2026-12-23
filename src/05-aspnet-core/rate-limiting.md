@@ -310,5 +310,3 @@ A `DelegatingHandler` in Web API 2 sees every request before the controller, so 
 - Set `RejectionStatusCode` to 429; the default is 503. Add `Retry-After`.
 - The built-in limiter is in memory, per instance. Use API Management for global limits.
 - Partition by user or client ID; IP alone is weak.
-<invoke name="Bash">
-<parameter name="command">cd /mnt/project-files/dotnet-angular-interview-book; python3 tools/check/check_pages.py src/05-aspnet-core/rate-limiting.md

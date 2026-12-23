@@ -333,5 +333,3 @@ Projection with EF Core is a big win: the SQL selects only the columns the clien
 - Fix N+1 with DataLoaders. Limit depth, cost and page size.
 - Errors often come with HTTP 200 in an `errors` array.
 - In .NET, use Hot Chocolate or GraphQL.NET; it is not built into ASP.NET Core.
-<invoke name="Bash">
-<parameter name="command">cd /mnt/project-files/dotnet-angular-interview-book; python3 tools/check/check_pages.py src/05-aspnet-core/graphql-basics-in-dotnet.md

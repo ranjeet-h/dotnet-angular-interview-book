@@ -172,7 +172,7 @@ Short-circuit by setting `context.Result` in a "before" method. The action then 
 
 **Follow-ups:**
 - Where would you put response caching? (Resource filter, or output caching middleware.)
-- Does a result filter run when an authorization filter short-circuits? (No.)
+- Does a result filter run when an authorization filter short-circuits? (No. A filter that implements `IAlwaysRunResultFilter` does.)
 
 **Avoid saying:** "Exception filters catch every error in the app." See the next question.
 

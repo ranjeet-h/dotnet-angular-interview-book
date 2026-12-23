@@ -262,6 +262,7 @@
     - [Moving from NgModules to standalone](07-angular/moving-from-ngmodules-to-standalone.md)
     - [Moving from zone.js to zoneless](07-angular/moving-from-zone-js-to-zoneless.md)
     - [Upgrading Angular with ng update](07-angular/upgrading-angular-with-ng-update.md)
+- [Micro-frontends with Angular](07-angular/micro-frontends-with-angular.md)
 
 # Part 8. Web basics, JavaScript and TypeScript
 
@@ -393,6 +394,7 @@
 - [LLD: library management](15-system-design/lld-library-management.md)
 - [LLD: elevator](15-system-design/lld-elevator.md)
 - [LLD: splitting expenses](15-system-design/lld-splitting-expenses.md)
+- [LLD: vending machine](15-system-design/lld-vending-machine.md)
 
 # Part 16. Coding round in C#
 

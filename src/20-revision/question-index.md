@@ -1,6 +1,6 @@
 # Question index
 
-> Type: Guide · Checked on: 2026-12-22
+> Type: Guide · Checked on: 2026-12-23
 
 Every interview question in the book. Open the page title to read the answers.
 
@@ -162,6 +162,7 @@ Every interview question in the book. Open the page title to read the answers.
 - What is a destructor or finalizer? How is it different from `Dispose`?
 - Why does the Dispose pattern have a `Dispose(bool disposing)` method?
 - What are primary constructors in C# 12?
+- Are constructors inherited? What happens if the parent has no parameterless constructor?
 
 ### [Access modifiers](../01-csharp/access-modifiers.md)
 
@@ -173,6 +174,7 @@ Every interview question in the book. Open the page title to read the answers.
 - Is `private` really private? Can one object read another object's private field?
 - Can you change the access modifier when you override a method?
 - What is the `file` access modifier?
+- Can a child class use a parent's protected member through any object of the parent type?
 
 ### [Static, partial, nested and anonymous types](../01-csharp/static-partial-nested-and-anonymous-types.md)
 
@@ -376,6 +378,7 @@ Every interview question in the book. Open the page title to read the answers.
 - Which return type should a method use: IEnumerable, List, or IReadOnlyList?
 - What is IAsyncEnumerable?
 - How can foreach work on a type that does not implement IEnumerable?
+- What is the difference between IEnumerable, ICollection and IList?
 
 ### [LINQ: deferred execution and common operators](../01-csharp/linq-deferred-execution-and-common-operators.md)
 
@@ -388,6 +391,7 @@ Every interview question in the book. Open the page title to read the answers.
 - Why does Distinct not remove duplicate objects, and how do you fix it?
 - What is the difference between query syntax and method syntax?
 - What is the difference between OrderBy twice and OrderBy then ThenBy?
+- How do you page results with Skip and Take?
 
 ### [async and await, Task, ValueTask, Task vs Thread](../01-csharp/async-and-await-task-valuetask-task-vs-thread.md)
 
@@ -399,6 +403,7 @@ Every interview question in the book. Open the page title to read the answers.
 - What is the difference between Task.WhenAll and Task.WaitAll?
 - What happens to an exception inside an async method?
 - Should you return the Task directly or use async/await?
+- What is `IAsyncEnumerable<T>` and `await foreach`?
 
 ### [Async pitfalls: deadlocks, async void, ConfigureAwait, cancellation](../01-csharp/async-pitfalls-deadlocks-async-void-configureawait-cancellation.md)
 
@@ -457,6 +462,7 @@ Every interview question in the book. Open the page title to read the answers.
 - How do ASP.NET attributes like [Authorize] or [HttpGet] work?
 - Can reflection read private members? Is that a problem?
 - What problems does reflection cause with trimming and Native AOT?
+- How do you create an object and call a method using reflection?
 
 ### [Serialization: System.Text.Json, Newtonsoft.Json, XML](../01-csharp/serialization-system-text-json-newtonsoft-json-xml.md)
 
@@ -545,6 +551,7 @@ Every interview question in the book. Open the page title to read the answers.
 - When is an object eligible for garbage collection?
 - Are value types always stored on the stack?
 - How do you reduce GC pressure in a busy API?
+- What is a weak reference?
 
 ### [Memory leaks in .NET and how to find them](../02-dotnet-runtime/memory-leaks-in-dotnet-and-how-to-find-them.md)
 
@@ -596,6 +603,7 @@ Every interview question in the book. Open the page title to read the answers.
 - Is .NET Framework 4.6.1 still supported?
 - How would you plan .NET upgrades for a team with many services?
 - How do Angular versions and support work, compared to .NET?
+- What is the difference between framework-dependent and self-contained deployment?
 
 ## Part 3. Classic .NET Framework 4.x
 
@@ -719,6 +727,7 @@ Every interview question in the book. Open the page title to read the answers.
 - What is CSRF, and how does MVC 5 stop it?
 - How would you add single sign-on with Microsoft Entra ID (Azure AD) to an MVC 5 app?
 - How do you keep the authentication cookie safe?
+- How do you write a custom authorization attribute?
 
 ### [Error handling and custom error pages](../03-classic-dotnet-framework/error-handling-and-custom-error-pages.md)
 
@@ -1035,7 +1044,7 @@ Every interview question in the book. Open the page title to read the answers.
 ### [Upgrade tools and a step-by-step checklist](../04-moving-to-modern-dotnet/upgrade-tools-and-a-step-by-step-checklist.md)
 
 - Which tools help you upgrade a .NET Framework app?
-- What does the .NET Upgrade Assistant do, and what does it not do?
+- What can an upgrade tool do, and what can it not do?
 - Walk me through your step-by-step plan for a migration.
 - In what order do you upgrade the projects?
 - How do you make sure the app behaves the same after the move?
@@ -1329,6 +1338,7 @@ Every interview question in the book. Open the page title to read the answers.
 - Can a browser or an Angular app call gRPC?
 - Is gRPC a replacement for WCF?
 - How do you create and reuse gRPC channels?
+- How do you add authentication and logging to a gRPC service?
 
 ### [GraphQL basics in .NET](../05-aspnet-core/graphql-basics-in-dotnet.md)
 
@@ -1517,6 +1527,7 @@ Every interview question in the book. Open the page title to read the answers.
 - What is Query Store, and how do you use it?
 - Explain Nested Loops, Merge Join and Hash Match.
 - How do you tune a slow query that EF generates?
+- How do you page through millions of rows?
 
 ### [Transactions, ACID and isolation levels](../06-data/transactions-acid-and-isolation-levels.md)
 
@@ -1528,6 +1539,7 @@ Every interview question in the book. Open the page title to read the answers.
 - What is a lost update, and how do you prevent it?
 - What should you know about TransactionScope?
 - Does EF save changes in a transaction?
+- What is MERGE, and is it safe for upserts?
 
 ### [Locks, blocking and deadlocks](../06-data/locks-blocking-and-deadlocks.md)
 
@@ -1589,6 +1601,14 @@ Every interview question in the book. Open the page title to read the answers.
 - What is SSRS?
 - A query was fast last week and slow today. How do you find out why?
 - How do you deploy database changes with Azure DevOps?
+
+### [Database design round](../06-data/database-design-round.md)
+
+- How do you model a many-to-many relationship?
+- How do you keep the history of price or status changes?
+- How would the design change for many sellers or tenants?
+- How do you change the schema of a live system without downtime?
+- How do you stop two people from booking the same seat?
 
 ### [ADO.NET: connected vs disconnected, DataReader vs DataSet](../06-data/adodotnet-connected-vs-disconnected-datareader-vs-dataset.md)
 
@@ -1654,6 +1674,7 @@ Every interview question in the book. Open the page title to read the answers.
 - What is identity resolution in EF Core?
 - What is the difference between DbSet.Find and FirstOrDefault?
 - How does SaveChanges handle transactions?
+- What are global query filters in EF Core?
 
 ### [EF Core: code-first, migrations and scaffolding](../06-data/ef-core-code-first-migrations-and-scaffolding.md)
 
@@ -1819,6 +1840,7 @@ Every interview question in the book. Open the page title to read the answers.
 - What is content projection?
 - How do two unrelated components share data?
 - What does `EventEmitter` do, and should you use it in a service?
+- What is the difference between view queries and content queries?
 
 ### [Lifecycle hooks](../07-angular/lifecycle-hooks.md)
 
@@ -2057,6 +2079,7 @@ Every interview question in the book. Open the page title to read the answers.
 - How do you build and deploy an Angular app with Azure DevOps?
 - What is AOT, and why is it the default?
 - Which CLI commands do you use every week, and what does `ng update` do?
+- What are bundle budgets, and what do you do when a build fails on one?
 
 ### [Monorepos with Nx](../07-angular/monorepos-with-nx.md)
 
@@ -2142,6 +2165,7 @@ Every interview question in the book. Open the page title to read the answers.
 - How does dependency injection work in AngularJS, and why can minification break it?
 - How do scopes talk to each other with events?
 - What is the difference between ng-if and ng-show?
+- What are filters, and why can a filter slow a page?
 
 ### [AngularJS 1.x: the digest cycle](../07-angular/angularjs-1-x-the-digest-cycle.md)
 
@@ -2194,6 +2218,16 @@ Every interview question in the book. Open the page title to read the answers.
 - How do you upgrade without stopping feature work?
 - Which breaking changes have you seen during Angular upgrades?
 
+### [Micro-frontends with Angular](../07-angular/micro-frontends-with-angular.md)
+
+- What is a micro-frontend, and when would you use one?
+- How is it different from lazy loading?
+- How do the parts share libraries?
+- How do the parts talk to each other?
+- What happens if one remote is down or broken?
+- How do you keep the same look across teams?
+- How do you test and deploy it?
+
 ## Part 8. Web basics, JavaScript and TypeScript
 
 ### [HTML: semantic tags, forms, accessibility](../08-web-basics/html-semantic-tags-forms-accessibility.md)
@@ -2219,6 +2253,7 @@ Every interview question in the book. Open the page title to read the answers.
 - What is the difference between `display: none`, `visibility: hidden` and `opacity: 0`?
 - What is the difference between `px`, `em`, `rem` and `%`?
 - How do Angular component styles stay scoped, and what is `::ng-deep`?
+- What is the difference between a pseudo-class and a pseudo-element?
 
 ### [CSS: flexbox, grid, responsive design, Bootstrap](../08-web-basics/css-flexbox-grid-responsive-design-bootstrap.md)
 
@@ -2242,6 +2277,8 @@ Every interview question in the book. Open the page title to read the answers.
 - Why does `ids.map(this.format)` fail in an Angular service?
 - What is an IIFE, and is it still used?
 - What is the scope chain and lexical scope?
+- What is prototypal inheritance?
+- What is the difference between debounce and throttle?
 
 ### [JavaScript: event loop, promises, async and await](../08-web-basics/javascript-event-loop-promises-async-and-await.md)
 
@@ -2322,6 +2359,7 @@ Every interview question in the book. Open the page title to read the answers.
 - What does strict mode change in an Angular project?
 - What is structural typing? How is it different from C#?
 - What is the difference between `as`, `satisfies` and a type annotation?
+- What is a `.d.ts` declaration file?
 
 ### [TypeScript: generics, utility types, decorators](../08-web-basics/typescript-generics-utility-types-decorators.md)
 
@@ -2378,6 +2416,7 @@ Every interview question in the book. Open the page title to read the answers.
 - How does the API validate a JWT? What is inside one?
 - What is the difference between 401 and 403?
 - How would this change with Microsoft Entra ID?
+- How do you protect the login from password guessing?
 
 ### [A CRUD feature end to end](../09-full-stack/a-crud-feature-end-to-end.md)
 
@@ -2651,6 +2690,8 @@ Every interview question in the book. Open the page title to read the answers.
 - What is the difference between Strategy and State?
 - When should you not use a design pattern?
 - What is an anti-pattern? Give some examples.
+- What is the Template Method pattern? How is it different from Strategy?
+- What are the Command and Chain of Responsibility patterns?
 
 ### [Singleton](../11-design-architecture/singleton.md)
 
@@ -2781,6 +2822,7 @@ Every interview question in the book. Open the page title to read the answers.
 - What makes a good pull request?
 - What are squash merge and cherry-pick?
 - You committed a password by mistake. What do you do?
+- What is git stash, and when do you use it?
 
 ### [CI/CD concepts](../12-cloud-devops/ci-cd-concepts.md)
 
@@ -3075,6 +3117,7 @@ Every interview question in the book. Open the page title to read the answers.
 - Would you add more servers?
 - How do you stop this from happening again?
 - The API is slow and you have only the old .NET Framework 4.6.1 app with no tracing. What do you do?
+- You see "timeout expired prior to obtaining a connection from the pool". What does it mean?
 
 ### [Memory leak in a .NET app](../14-troubleshooting/memory-leak-in-a-dotnet-app.md)
 
@@ -3342,6 +3385,13 @@ Every interview question in the book. Open the page title to read the answers.
 - How do you add a new split type?
 - A user leaves the group with a balance. What should happen?
 
+### [LLD: vending machine](../15-system-design/lld-vending-machine.md)
+
+- What are the main classes?
+- When do you use the State pattern?
+- Two people use the machine at once. Can that happen?
+- How would you test it?
+
 ## Part 16. Coding round in C#
 
 ### [How to approach a problem](../16-coding-round/how-to-approach-a-problem.md)
@@ -3435,6 +3485,7 @@ Every interview question in the book. Open the page title to read the answers.
 - An urgent bug arrives mid sprint. What do you do?
 - Scrum or Kanban, what is the difference?
 - What is done in a retrospective?
+- A story is not finished when the sprint ends. What happens?
 
 ## Part 18. Tech lead and architect rounds
 

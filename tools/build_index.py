@@ -10,7 +10,7 @@ import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 INDEX = "20-revision/question-index.md"
-CHECKED = "2026-12-22"
+CHECKED = "2026-12-23"
 FIELDS = ["id", "question", "part", "page", "level", "source", "date_added"]
 
 

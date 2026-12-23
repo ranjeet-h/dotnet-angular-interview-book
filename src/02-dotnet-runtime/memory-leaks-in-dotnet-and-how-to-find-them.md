@@ -29,7 +29,7 @@ Most .NET leaks come from a few patterns. Each one keeps a path from a root to o
 4. **Timers.** A running `System.Threading.Timer` or `System.Timers.Timer` keeps its callback, and everything the callback uses, alive.
 5. **Wrong DI lifetimes.** A singleton that holds a scoped `DbContext` keeps every tracked entity in memory.
 6. **Unmanaged leaks.** Not calling `Dispose` on things like `Bitmap`, streams or native handles. The GC heap looks fine, but process memory grows.
-7. **Dynamic code that never unloads.** In .NET Framework, some `XmlSerializer` constructors create a new hidden assembly on every call. Assemblies are never unloaded, so memory grows.
+7. **Dynamic code that never unloads.** Some `XmlSerializer` constructors create a new hidden assembly on every call. It is true in .NET Framework and in modern .NET. These assemblies are never unloaded, so memory grows.
 
 To find a leak, you follow these steps:
 
@@ -88,7 +88,7 @@ _cache.Set(customerId, customer, new MemoryCacheEntryOptions
 });
 ```
 
-**XmlSerializer leak in .NET Framework and the fix.** Only `new XmlSerializer(Type)` and `new XmlSerializer(Type, string)` reuse their generated assembly. Other constructors make a new one every time:
+**XmlSerializer leak and the fix.** Only `new XmlSerializer(Type)` and `new XmlSerializer(Type, string)` reuse their generated assembly. Other constructors make a new one every time:
 
 ```csharp
 // Leaks: a new hidden assembly on every call, never unloaded
@@ -164,7 +164,8 @@ A longer list for a senior answer:
 - A singleton that holds a scoped service like `DbContext`. This is a **captive dependency**. See [Dependency injection and service lifetimes](../05-aspnet-core/dependency-injection.md).
 - A long-lived `DbContext` that tracks thousands of entities.
 - Lambdas that capture large objects and are stored in long-lived places.
-- In .NET Framework: big objects in InProc session state, and `XmlSerializer` constructors that generate assemblies.
+- `XmlSerializer` constructors that generate a new assembly on every call.
+- In .NET Framework: big objects in InProc session state.
 - Unbounded queues where the producer is faster than the consumer.
 
 </details>

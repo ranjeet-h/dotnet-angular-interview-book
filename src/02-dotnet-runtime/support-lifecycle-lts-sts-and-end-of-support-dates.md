@@ -36,6 +36,7 @@ In one line: LTS versions get 3 years of free patches, and STS versions get 24 m
 1. .NET Framework 4.x is a **component of Windows**. Its support depends on the Windows version it runs on.
 2. 4.8.1 is the last version. There will be no 4.9.
 3. Microsoft retires old 4.x versions from time to time. **4.5.2, 4.6 and 4.6.1 lost support on 26 April 2022.**
+4. **4.6.2 support ends on 12 January 2027.** Do not plan to stay on it.
 
 ```mermaid
 gantt
@@ -66,7 +67,8 @@ gantt
 | .NET 10 | November 2025 | LTS | November 2028 |
 | .NET 11 | November 2026 | STS | About November 2028; check the official page |
 | .NET Framework 4.5.2, 4.6, 4.6.1 | 2014 to 2015 | Windows component | 26 April 2022 |
-| .NET Framework 4.6.2 to 4.8.1 | 2016 to 2022 | Windows component | Follows Windows; check the official page |
+| .NET Framework 4.6.2 | 2016 | Windows component | 12 January 2027 |
+| .NET Framework 4.7 to 4.8.1 | 2017 to 2022 | Windows component | Follows Windows; check the official page |
 
 So, as of late 2026, the supported modern versions are **.NET 10 (LTS)** and **.NET 11 (STS)**. Dates can change, so always check Microsoft's ".NET and .NET Core Support Policy" page before you plan.
 
@@ -120,13 +122,13 @@ For .NET Framework, the installed version is in the Windows registry. Read the `
 
 | Version | How it works there | What to say in the interview |
 | --- | --- | --- |
-| .NET Framework 4.x | Part of Windows. Patched through Windows Update. 4.8 and 4.8.1 are the safe targets. 4.5.2 to 4.6.1 ended 26 April 2022. | "Our app targets 4.6.1, which has been out of support since April 2022. Moving to 4.8 is a small, low-risk step." |
+| .NET Framework 4.x | Part of Windows. Patched through Windows Update. 4.8 and 4.8.1 are the safe targets. 4.5.2 to 4.6.1 ended 26 April 2022. 4.6.2 ends 12 January 2027. | "Our app targets 4.6.1, which has been out of support since April 2022. Moving to 4.8 is a small, low-risk step." |
 | .NET Core 1.0 to 3.1 | LTS and "Current" releases. Not on a fixed yearly plan yet. All are out of support. | "All .NET Core versions are past end of support. 3.1 ended in December 2022." |
 | .NET 5 to .NET 8 | Yearly November releases. LTS = 3 years. STS = 18 months. | "We moved from .NET 6 to .NET 8, from one LTS to the next." |
 | .NET 9 and later | STS raised to 24 months. So an STS and the LTS before it now end on the same day. | ".NET 8 and .NET 9 both ended on 10 November 2026. Today we target .NET 10." |
 | Azure Functions | The in-process model for .NET ends on 10 November 2026. The isolated worker model is the way forward. | "We moved our Functions to the isolated worker model before the in-process end date." |
 
-For the same idea in the front end, Angular ships a major version about every 6 months. Each major gets 18 months of support: 6 months active, then 12 months of LTS with critical fixes.
+For the front end, Angular changed its cycle with version 22 in June 2026. It now ships one major version a year. Each gets 24 months: 12 months active, then 12 months of LTS with critical fixes. Older majors came every 6 months and had 18 months.
 
 ## Interview questions
 
@@ -217,7 +219,7 @@ A simple routine:
 
 ### Q5. Is .NET Framework 4.6.1 still supported?
 
-**Say this first:** No. Support for 4.5.2, 4.6 and 4.6.1 ended on 26 April 2022. .NET Framework 4.8 and 4.8.1 are still supported as part of Windows, so the first step is to move to one of those.
+**Say this first:** No. Support for 4.5.2, 4.6 and 4.6.1 ended on 26 April 2022. I would move to 4.8 or 4.8.1, which are supported as part of Windows. I would not stop at 4.6.2, because it ends on 12 January 2027.
 
 <details>
 <summary>Deeper answer</summary>
@@ -263,12 +265,12 @@ This also makes `netstandard2.0` libraries work better, because 4.6.1 had many p
 
 ### Q7. How do Angular versions and support work, compared to .NET?
 
-**Say this first:** Angular ships a new major version about every 6 months. Each major gets 18 months of support: 6 months of active support, then 12 months of LTS with critical and security fixes. So Angular apps need upgrades more often than .NET apps.
+**Say this first:** From version 22, Angular ships one major version a year. Each gets 12 months of active support, then 12 months of LTS. Before version 22, majors came every 6 months with 18 months of support. A .NET LTS lasts 36 months, so Angular apps still upgrade more often.
 
 <details>
 <summary>Deeper answer</summary>
 
-For a full stack team, this means two upgrade cycles: Angular about once or twice a year, and .NET every one or two years. `ng update` helps move one major version at a time, for example from 19 to 20, then 20 to 21. Skipping many versions at once is harder, so small regular steps are cheaper. AngularJS (1.x) is a different, older framework. Its long-term support ended at the end of December 2021.
+For a full stack team, this means two upgrade cycles: Angular about once a year, and .NET every one or two years. In late 2026, Angular 22 is active and Angular 21 is in LTS. `ng update` helps move one major version at a time, for example from 19 to 20, then 20 to 21. Skipping many versions at once is harder, so small regular steps are cheaper. AngularJS (1.x) is a different, older framework. Its long-term support ended at the end of December 2021.
 
 </details>
 
@@ -277,6 +279,34 @@ For a full stack team, this means two upgrade cycles: Angular about once or twic
 - How do you keep the .NET API and the Angular app in step during upgrades?
 
 **Avoid saying:** "Angular and .NET use the same support policy." They have different cycles.
+
+### Q8. What is the difference between framework-dependent and self-contained deployment?
+
+**Say this first:** A framework-dependent app uses the .NET runtime already installed on the machine. A self-contained app ships the runtime inside its own folder. The first is small and gets runtime patches from the machine. The second needs no install, but I must rebuild it to patch it.
+
+<details>
+<summary>Deeper answer</summary>
+
+| | Framework-dependent | Self-contained |
+| --- | --- | --- |
+| Runtime | Installed on the server | Shipped with the app |
+| Size | Small | Much bigger |
+| Patching | Patch the server's runtime | Rebuild and redeploy |
+| Build target | Any OS with the runtime | One OS and CPU, such as `win-x64` |
+
+```bash
+dotnet publish -c Release -r win-x64 --self-contained true
+```
+
+On Azure App Service, framework-dependent is the usual choice. Self-contained helps when the server cannot have the version you need.
+
+</details>
+
+**Follow-ups:**
+- What is a single-file publish? (The app is packed into one file.)
+- Which one does Native AOT use? (It is always self-contained.)
+
+**Avoid saying:** "Self-contained apps never need patching." They carry their own runtime, so you patch them by rebuilding.
 
 ## Mistakes in real projects
 
@@ -309,4 +339,5 @@ For a full stack team, this means two upgrade cycles: Angular about once or twic
 - Only the latest monthly patch of a version counts as supported.
 - .NET 8 and .NET 9 ended on 10 November 2026; .NET 10 (LTS) runs to November 2028.
 - .NET Framework 4.5.2, 4.6 and 4.6.1 ended on 26 April 2022; 4.8 and 4.8.1 are supported with Windows.
-- Angular: new major about every 6 months, each supported for 18 months.
+- .NET Framework 4.6.2 ends on 12 January 2027, so target 4.8 or later.
+- Angular from v22: one major a year, supported for 24 months.

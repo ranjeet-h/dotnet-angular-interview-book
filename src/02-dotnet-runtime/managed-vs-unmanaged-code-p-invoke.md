@@ -23,7 +23,7 @@ Think of a housing society with a security guard. Inside the gate, the society s
 
 1. **You declare the native function.** You write a C# method signature with `extern` and the `[DllImport]` attribute. The attribute names the DLL, for example `kernel32.dll`.
 2. **The CLR loads the DLL.** On the first call, the CLR finds and loads the native DLL. If it cannot find it, you get `DllNotFoundException`. If the function name is wrong, you get `EntryPointNotFoundException`.
-3. **Marshaling converts the data.** **Marshaling** means converting data between .NET types and native types. For example, a .NET `string` becomes a C `wchar_t*`, and a .NET `bool` becomes a 4-byte Windows `BOOL`.
+3. **Marshaling converts the data.** **Marshaling** means converting data between .NET types and native types. For example, with `CharSet.Unicode` a .NET `string` becomes a C `wchar_t*`. A .NET `bool` becomes a 4-byte Windows `BOOL` by default.
 4. **The native code runs.** The GC does not track memory that the native code allocates.
 5. **The result comes back.** It is marshaled back into .NET types.
 6. **You clean up native resources.** You free handles and memory yourself, usually with `IDisposable` and `SafeHandle`.
@@ -133,7 +133,7 @@ On a server, prefer a library such as the Open XML SDK or ClosedXML. Microsoft d
 | .NET Framework 4.x | `DllImport` with run-time marshaling. Full COM interop. `Marshal.GetLastWin32Error()` for errors. Watch the "Prefer 32-bit" setting for 32-bit DLLs. | "We call a vendor C++ DLL with DllImport, and we release Office COM objects in finally blocks." |
 | .NET Core 3.0 and later | `DllImport` works on Windows, Linux and macOS. `NativeLibrary` class loads native libraries by path. COM works on Windows only. | "In .NET Core, P/Invoke also works on Linux, for example calling libc." |
 | .NET 6 | `Marshal.GetLastPInvokeError()` added. | "There is a cross-platform way to read the last error." |
-| .NET 7 and later | `LibraryImport` source generator. C# 9 function pointers (`delegate* unmanaged`) for fast callbacks. | "For new code we use LibraryImport. It generates marshaling code at compile time and works with Native AOT." |
+| .NET 7 and later | `LibraryImport` source generator. Function pointers (`delegate* unmanaged`, C# 9 and .NET 5) give fast callbacks. | "For new code we use LibraryImport. It generates marshaling code at compile time and works with Native AOT." |
 
 ## Interview questions
 
@@ -176,7 +176,7 @@ Common errors:
 - `EntryPointNotFoundException`: the function name is wrong.
 - `BadImageFormatException`: 32-bit and 64-bit mismatch.
 
-A good site for Windows signatures is pinvoke.net, but always check against Microsoft's docs.
+For Windows signatures, Microsoft's CsWin32 source generator can write them for you. Always check hand-written signatures against Microsoft's docs.
 
 </details>
 

@@ -319,6 +319,36 @@ Measure before and after with BenchmarkDotNet's `[MemoryDiagnoser]`, which shows
 
 **Avoid saying:** "Add more RAM to the server." It hides the problem and costs money.
 
+### Q10. What is a weak reference?
+
+**Say this first:** A weak reference points to an object without keeping it alive. The GC can still collect the object. I check `TryGetTarget` before I use it, because the object may be gone.
+
+<details>
+<summary>Deeper answer</summary>
+
+```csharp
+var weak = new WeakReference<byte[]>(new byte[1000]);
+
+if (weak.TryGetTarget(out byte[] data))
+{
+    Console.WriteLine(data.Length); // still alive, so use it
+}
+else
+{
+    Console.WriteLine("collected"); // rebuild or reload it
+}
+```
+
+Weak references suit caches of objects you can rebuild, and event systems that must not hold subscribers. They are not a full cache. You have no size limit or expiry, so use `IMemoryCache` for real caching.
+
+</details>
+
+**Follow-ups:**
+- What is `ConditionalWeakTable`? (It attaches extra data to an object without keeping it alive.)
+- Why is a weak reference not a good cache?
+
+**Avoid saying:** "A weak reference stops the GC from collecting the object." It does the opposite.
+
 ## Mistakes in real projects
 
 1. **Calling `GC.Collect()` to "fix" memory.** It hides a leak and slows the app. Fix: find what keeps objects alive, using a memory dump.

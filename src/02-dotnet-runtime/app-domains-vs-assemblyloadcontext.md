@@ -120,7 +120,8 @@ static WeakReference RunPlugin(string pluginPath)
     Console.WriteLine(plugin.Execute());
 
     context.Unload();                       // starts the unload
-    return new WeakReference(context);      // lets us check when it is really gone
+    // true = keep tracking until finalization is done
+    return new WeakReference(context, trackResurrection: true);
 }
 
 WeakReference weak = RunPlugin(@"C:\plugins\ReportPlugin.dll");

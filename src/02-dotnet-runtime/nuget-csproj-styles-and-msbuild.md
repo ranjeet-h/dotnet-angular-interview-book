@@ -195,7 +195,7 @@ NuGet picks the folder that best matches your project's target framework. You cr
 | Lists | All packages, direct and transitive | Only direct packages |
 | Storage | `packages` folder per solution | Global folder per user |
 | DLL paths | `HintPath` in `.csproj` | Added by MSBuild at build time |
-| Lock file | No | Yes, `packages.lock.json` |
+| Lock file | No | Optional, `packages.lock.json` |
 | `install.ps1` and `web.config` transforms | Supported | Not supported |
 
 The last row matters. Some old packages change `web.config` when installed. Those features do not run with `PackageReference`. Check this before you migrate.

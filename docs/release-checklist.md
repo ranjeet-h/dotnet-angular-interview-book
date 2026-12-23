@@ -7,8 +7,8 @@
 3. Search the book for the topics that changed: `grep -ril "<feature>" src`.
 4. On each affected page, add a row to the Version notes table. Do not rewrite the page.
 5. Update the support dates on `src/02-dotnet-runtime/support-lifecycle-lts-sts-and-end-of-support-dates.md`.
-6. Update the "Checked on" date on every page you touched.
-7. Run the checker and `mdbook build`.
+6. Update the "Checked on" date on pages whose facts you checked.
+7. Run `python3 tools/build_index.py`, the tests, the checker and `mdbook build`.
 8. Add a `CHANGELOG.md` entry.
 
 The checker warns when a page's "Checked on" date is more than 12 months old. Clear those warnings once a year.

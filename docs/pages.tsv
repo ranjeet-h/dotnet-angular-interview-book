@@ -412,3 +412,5 @@ part	group	order	title	path	status
 20		411	Mock interview: full stack	20-revision/mock-interview-full-stack.md	written
 20		412	Mock interview: tech lead	20-revision/mock-interview-tech-lead.md	written
 20		413	Question index	20-revision/question-index.md	written
+7		414	Micro-frontends with Angular	07-angular/micro-frontends-with-angular.md	written
+15		415	LLD: vending machine	15-system-design/lld-vending-machine.md	written

@@ -1,6 +1,6 @@
 # Style guide: easy English
 
-The reader knows the work. English is not her first language, and she reads this between other things. Every page must be quick to read and easy to understand on the first try.
+The reader knows the work. English may not be their first language, and they read this between other things. Every page must be quick to read and easy to understand on the first try.
 
 ## Rules the checker enforces
 
@@ -13,7 +13,7 @@ The reader knows the work. English is not her first language, and she reads this
 
 1. **One idea per sentence.** Split "X, which means Y, so Z" into three sentences.
 2. **Common words.** Use "use" not "utilize", "start" not "initiate", "show" not "demonstrate", "about" not "approximately", "so" not "therefore", "help" not "facilitate".
-3. **Explain every technical word the first time.** "Middleware is code that runs on every request, before and after your controller." Link the word to the glossary when it is in the glossary.
+3. **Explain every technical word the first time.** "Middleware is code that runs on every request, before and after your controller." Add the word to the glossary if it is missing.
 4. **Active voice.** "The container creates the object", not "The object is created by the container".
 5. **Talk to the reader as "you".**
 6. **Examples before rules.** Show a small case, then name the rule.

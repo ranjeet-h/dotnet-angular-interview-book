@@ -20,10 +20,11 @@ Tips:
 
 ## What happens next
 
-1. The question goes into `questions/bank.csv` with its page and level.
+1. The question is added to the right page.
 2. If the page already has a similar question, the page gets a new follow-up instead.
 3. If no page fits, a new page is added at the end of its part.
-4. The change is noted in `CHANGELOG.md`.
+4. The question index and `questions/bank.csv` are rebuilt from the pages.
+5. The change is noted in `CHANGELOG.md`.
 
 ## Log
 

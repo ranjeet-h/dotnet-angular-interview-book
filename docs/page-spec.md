@@ -42,7 +42,7 @@ For C#, .NET, ASP.NET, SQL, EF, Angular, RxJS, cloud, security and testing topic
 ```markdown
 ### Q1. The question in clear English?
 
-**Say this first:** 2 or 3 sentences she can say out loud in 30 seconds.
+**Say this first:** 2 or 3 sentences the reader can say out loud in 30 seconds.
 
 <details>
 <summary>Deeper answer</summary>
@@ -60,7 +60,7 @@ The full answer, with a small example if it helps.
 
 - **Mistakes in real projects:** 3 to 5 bugs or bad habits, each with the fix.
 - **Compare with:** a small table against the topic people confuse it with.
-- **Where I used this:** 3 or 4 prompts that help her write her own story (which project, what problem, what she chose, what happened).
+- **Where I used this:** 3 or 4 prompts that help the reader write their own story (which project, what problem, what they chose, what happened).
 - **Remember this:** 3 to 5 bullet lines to read the night before.
 
 ## Type B. Coding problem
@@ -90,7 +90,7 @@ A page may hold 3 to 6 problems. Start each one with `## Problem N: short name` 
 ## Remember this
 ```
 
-A page holds 4 to 8 puzzles. Start each with `## Puzzle N: short name`, then repeat the six headings for that puzzle. Put the answer inside `<details>` so she can try first.
+A page holds 4 to 8 puzzles. Start each with `## Puzzle N: short name`, then repeat the six headings for that puzzle. Put the answer inside `<details>` so the reader can try first.
 
 ## Type D. System design and production scenarios
 
@@ -107,6 +107,8 @@ A page holds 4 to 8 puzzles. Start each with `## Puzzle N: short name`, then rep
 
 "Big picture diagram" holds a Mermaid diagram. Use .NET, SQL Server, Redis and Azure in the choices.
 
+The existing scenario and design pages also have `## Interview questions` and `## Common mistakes` before "Remember this". Do the same on new ones.
+
 ## Type F. Behavioural
 
 ```markdown
@@ -120,6 +122,10 @@ A page holds 4 to 8 puzzles. Start each with `## Puzzle N: short name`, then rep
 
 Sample answers are written for a developer with about 6 years of experience in .NET and Angular. "Your story" is a fill-in template.
 
+Longer pages may add sections such as `## More sample answers`, `## A practice conversation` or `## Interview questions`. Keep the required headings in their order.
+
 ## Type Guide
 
-For Part 0 and the revision kit (cheat sheets, mock sets, index). Free headings. Same language rules.
+For Part 0, the version pages and the revision kit (cheat sheets, mock sets, index). Free headings. Same language rules.
+
+The version pages in Part 19 use these headings: `## In one line`, `## Release facts`, `## What changed that matters`, `## What interviewers ask`, `## Common mistakes`, `## Remember this`.

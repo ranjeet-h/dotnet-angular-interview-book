@@ -78,7 +78,7 @@ Most topic pages follow the same shape: why it exists, the idea in plain words, 
 
 These are short summaries. The reading paths page has the full order.
 
-**In the top bar:** one button copies the text of the current page. The printer button builds the whole book as one page for printing or saving as PDF. That is large and can take several minutes, so a loading screen stays up while it works.
+**In the top bar:** one button copies the text of the current page. The printer button builds the whole book as one page for printing or saving as PDF. That is large and can take several minutes, so a loading screen with a Close button shows while it works. Use a computer for this. A phone may not manage it.
 
 ## Add an interview question
 
@@ -94,7 +94,7 @@ python3 tools/check/check_pages.py src
 
 `build_index.py` regenerates `questions/bank.csv` and the question index from the pages, so edit the pages, not those two files.
 
-To add a whole page, follow [docs/adding-a-page.md](docs/adding-a-page.md). For a new .NET or Angular release, follow [docs/release-checklist.md](docs/release-checklist.md).
+Before changing anything, read [how this book is made](docs/how-this-book-is-made.md). To add a whole page, follow [docs/adding-a-page.md](docs/adding-a-page.md). For a new .NET or Angular release, follow [docs/release-checklist.md](docs/release-checklist.md).
 
 ## Run and build locally
 
@@ -145,7 +145,7 @@ src/          book pages; SUMMARY.md is the sidebar
 theme/        diagrams, copy button and print loading screen
 styles/       extra CSS
 tools/        page checker, question index and sidebar helpers
-docs/         page shapes, style guide and how-to notes
+docs/         how the book is made, page shapes, style guide, how-to notes
 questions/    bank.csv, generated from the pages
 book.toml     mdBook settings
 .github/      checks and GitHub Pages deploy workflows

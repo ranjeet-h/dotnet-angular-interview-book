@@ -30,7 +30,7 @@
       var container = document.createElement("div");
       container.className = "mermaid-diagram";
       container.setAttribute("role", "img");
-      container.setAttribute("aria-label", "Agentic AI engineering diagram");
+      container.setAttribute("aria-label", "Diagram");
       container.textContent = code.textContent;
       container.dataset.mermaidSource = code.textContent;
       code.parentElement.replaceWith(container);
@@ -89,7 +89,7 @@
         var container = document.createElement("div");
         container.className = "mermaid-diagram";
         container.setAttribute("role", "img");
-        container.setAttribute("aria-label", "Agentic AI engineering diagram");
+        container.setAttribute("aria-label", "Diagram");
         container.innerHTML = result.svg;
         return [code.parentElement, container];
       } catch (error) {

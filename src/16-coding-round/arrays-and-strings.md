@@ -390,6 +390,57 @@ Try each one on paper before you read the hint.
 
 For the missing number, use `long` for the sum when n is large.
 
+## Warm-up programs often asked
+
+Many first rounds start with a tiny program. Write it cleanly, then name the edge cases.
+
+```csharp
+// Reverse a string without using a built-in reverse
+public static string ReverseText(string s)
+{
+    var chars = new char[s.Length];
+    for (int i = 0; i < s.Length; i++) chars[i] = s[s.Length - 1 - i];
+    return new string(chars);
+}
+
+public static bool IsPrime(int n)
+{
+    if (n < 2) return false;                 // 0, 1 and negatives are not prime
+    for (int d = 2; (long)d * d <= n; d++)   // stop at the square root
+        if (n % d == 0) return false;
+    return true;
+}
+
+public static List<long> Fibonacci(int count)
+{
+    var list = new List<long>();
+    long a = 0, b = 1;
+    for (int i = 0; i < count; i++)
+    {
+        list.Add(a);
+        (a, b) = (b, a + b);                 // swap without a temporary, C# 7 and later
+    }
+    return list;
+}
+
+public static bool IsNumberPalindrome(int n)
+{
+    if (n < 0) return false;                 // the minus sign breaks the mirror
+    long reversed = 0;                       // long avoids overflow
+    for (int rest = n; rest > 0; rest /= 10)
+        reversed = reversed * 10 + rest % 10;
+    return reversed == n;
+}
+
+public static string FizzBuzz(int i) =>
+    i % 15 == 0 ? "FizzBuzz" : i % 3 == 0 ? "Fizz" : i % 5 == 0 ? "Buzz" : i.ToString();
+```
+
+- **Reverse text:** emoji and other two-part characters break. Say so if the input can hold them.
+- **Prime:** the cost is O(√n), not O(n).
+- **Fibonacci:** the loop is O(n). Plain recursion is exponential.
+- **FizzBuzz:** test 15 first, or it never prints `FizzBuzz`.
+
 ## How to talk while you code
 
 Say the meaning of each variable as you create it. "This is the next place to write." It shows the interviewer your plan.

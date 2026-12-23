@@ -139,7 +139,8 @@ save(changes: Partial<User>) {
 | Angular 16 to 18 | Same RxJS code, often turned into signals with `toSignal`. No resource API. | "We used `toSignal` on a `switchMap` stream." |
 | Angular 19 | `resource` and `rxResource` arrive as experimental. The options are called `request` and `loader`. `status()` returns a `ResourceStatus` enum. Angular 19.2 adds `httpResource`. | "Resources came in 19 as experimental." |
 | Angular 20 | `request` is renamed to `params`. `rxResource` uses `stream` instead of `loader`. `status()` returns a string such as `'loading'` or `'resolved'`. | "If you see `request` and `loader` in old code, that is the Angular 19 shape." |
-| Angular 21 and later | Same idea. Check the docs for your version to see if the API is stable yet, and for any renamed options. | "I check the status of the API in the docs before I use it in production code." |
+| Angular 21 | Same idea, still experimental. | "I check the status of the API before I use it in production." |
+| Angular 22 and later | `resource`, `rxResource` and `httpResource` are stable. | "Since 22 the resource APIs are stable." |
 
 ## Interview questions
 
@@ -201,7 +202,7 @@ For `resource`, the loader gets an `abortSignal`. Pass it to `fetch` so the brow
 <details>
 <summary>Deeper answer</summary>
 
-`isLoading()` is true for both `loading` and `reloading`. During `reloading`, the old value is still there. So you can keep showing it with a small spinner, which looks better than an empty page. Check `hasValue()` before `value()`. In some versions, reading `value()` in the error state throws an error. `reload()` runs the loader again with the same params. It is good for a Retry button or after a save.
+`isLoading()` is true for both `loading` and `reloading`. During `reloading`, the old value is still there. So you can keep showing it with a small spinner, which looks better than an empty page. Check `hasValue()` before `value()`. In the error state, reading `value()` throws an error. `reload()` runs the loader again with the same params. It is good for a Retry button or after a save.
 
 </details>
 
@@ -252,7 +253,7 @@ For example, a search should not call the API for an empty box. So return `undef
 <details>
 <summary>Deeper answer</summary>
 
-The RxJS version needs `switchMap`, `catchError`, a loading flag, an error flag and `toSignal`. The resource does all of that in a few lines. But RxJS has many time operators that resources do not have. In a real app, both styles live side by side. Also check the API status for your Angular version. If the team does not allow experimental APIs in production, stay with RxJS for now.
+The RxJS version needs `switchMap`, `catchError`, a loading flag, an error flag and `toSignal`. The resource does all of that in a few lines. But RxJS has many time operators that resources do not have. In a real app, both styles live side by side. Resources are stable only from Angular 22. Before that they are experimental, so some teams stay with RxJS.
 
 </details>
 
@@ -277,7 +278,7 @@ The RxJS version needs `switchMap`, `catchError`, a loading flag, an error flag 
 | Loading and error state | Built in | You write flags | You write flags |
 | Cancels old requests | Yes | No, unless you use `switchMap` | Yes |
 | Good for writes | No | Yes | No |
-| Status | Newer API, check your version | Stable for years | Stable since Angular 20 |
+| Status | Stable since Angular 22 | Stable for years | Stable since Angular 20 |
 
 ## Where I used this
 

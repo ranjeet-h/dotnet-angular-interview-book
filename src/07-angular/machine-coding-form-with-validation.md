@@ -135,7 +135,7 @@ Part of the template. The other fields follow the same pattern:
 
 - **Template-driven version:** use `ngModel` with `required`, `email`, `minlength` and `pattern` attributes. A cross-field rule needs a custom directive that implements `Validator`. Say reactive forms are easier to test and to change.
 - **Angular 2 to 13:** forms are untyped. `form.value` is `any`, so a typo like `form.value.emial` is not caught. Use `FormGroup` with `FormBuilder`.
-- **Angular 21 and later:** Signal Forms are experimental. Rules live in a schema, with functions like `required` and `validate`. Read [Signal Forms](signal-forms.md). Check the docs for your version before using them in production.
+- **Angular 21 and later:** Signal Forms arrived as experimental in 21 and are stable in 22. Rules live in a schema, with functions like `required` and `validate`. Read [Signal Forms](signal-forms.md). Check the docs for your version before using them in production.
 - **AngularJS 1.x:** a named form gives `signUp.email.$error.required` and `$touched`. Custom rules go into `ngModel.$validators`.
 - "Show the error only after the user leaves the field." Use `updateOn: 'blur'` on that control.
 
@@ -222,6 +222,7 @@ In the template:
 - **The observable never completes:** the control stays `PENDING` forever. `http.get` completes, so it is fine here. A `Subject` or `valueChanges` would not complete.
 - **Submit while pending:** `form.invalid` is false while pending, so check `form.pending` too, or disable the button.
 - **Case differences:** `Ravi@Mail.com` and `ravi@mail.com` are the same email. Lower-case it on the server.
+- **A `+` in the email:** many Angular versions left `+` unencoded in `HttpParams`, so the server read a space. Angular 22 encodes it. Test such an email on your version.
 - **Privacy:** a public "is this email taken" API lets anyone test emails. Mention rate limiting on the API.
 - **Check only on blur:** use `{ validators: [...], asyncValidators: [...], updateOn: 'blur' }` to cut calls even more.
 

@@ -137,7 +137,8 @@ On IIS, add a URL Rewrite rule in `web.config` that sends unknown paths to `/`. 
 | Angular 8 to 13 | Lazy loading uses dynamic import: `loadChildren: () => import('./admin/admin.module').then(m => m.AdminModule)`. The string syntax is removed later. | "Dynamic import lets the build check the path." |
 | Angular 14 to 15 | `loadComponent` for one standalone component. `loadChildren` can load a routes array. Route `title`. `provideRouter` with `withPreloading` and other `withX` features (14.2). Default exports work in `loadComponent` (15). | "Since 14 we lazy load standalone components and route files, with no NgModule." |
 | Angular 16 and later | `withComponentInputBinding()` binds params, query params and data to inputs. Functional guards and resolvers are the normal style. | "We read the id as an input. No ActivatedRoute code." |
-| Angular 17 and later | `withViewTransitions()` for animated page changes. `@defer` lazy loads parts of one page. Check the official release notes for newer router features. | "Routes lazy load pages. `@defer` lazy loads parts of a page." |
+| Angular 17 and later | `withViewTransitions()` for animated page changes. `@defer` lazy loads parts of one page. | "Routes lazy load pages. `@defer` lazy loads parts of a page." |
+| Angular 22 and later | Child routes inherit parent params by default. Set `paramsInheritanceStrategy: 'emptyOnly'` to get the old rule. | "In 22, child routes see parent params without extra config." |
 
 ## Interview questions
 
@@ -243,7 +244,7 @@ The default is `NoPreloading`. In standalone apps, add `withPreloading(PreloadAl
 }
 ```
 
-A child route can read its parent's params through `route.parent`. With `withComponentInputBinding`, parent params do not bind by default. Add `withRouterConfig({ paramsInheritanceStrategy: 'always' })` to get them. A guard on the parent with `canActivateChild` protects all children.
+Can a child route see its parent's params? From Angular 22, yes: they are inherited by default. Before 22, only empty-path children inherited them. You read `route.parent`, or add `withRouterConfig({ paramsInheritanceStrategy: 'always' })`. A guard on the parent with `canActivateChild` protects all children.
 
 </details>
 

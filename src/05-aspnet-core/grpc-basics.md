@@ -139,7 +139,7 @@ await foreach (var update in call.ResponseStream.ReadAllAsync(ct))
 
 | Version | How it works there | What to say in the interview |
 | --- | --- | --- |
-| .NET Framework 4.x | No built-in gRPC. Microsoft's RPC choice was WCF (SOAP, net.tcp). The old `Grpc.Core` library (native C core) worked on Framework, but it is now in maintenance only. `Grpc.Net.Client` can work on Framework with `WinHttpHandler`, but only on newer Windows versions; check the docs. | "On .NET Framework we used WCF for service calls. gRPC is the modern replacement for many WCF uses." |
+| .NET Framework 4.x | No built-in gRPC. Microsoft's RPC choice was WCF (SOAP, net.tcp). The old `Grpc.Core` library (native C core) worked on Framework, but it is deprecated and its support has ended. `Grpc.Net.Client` can work on Framework with `WinHttpHandler`, but only on newer Windows versions; check the docs. | "On .NET Framework we used WCF for service calls. gRPC is the modern replacement for many WCF uses." |
 | ASP.NET Core 3.0 | gRPC built into ASP.NET Core with `Grpc.AspNetCore`, a fully managed version. Client: `Grpc.Net.Client`. | "gRPC became a first-class part of ASP.NET Core in 3.0." |
 | .NET 5 and 6 | Speed improvements. gRPC-Web support (`Grpc.AspNetCore.Web`) for browsers. Client-side load balancing in `Grpc.Net.Client`. | "Browsers call gRPC through gRPC-Web." |
 | .NET 7 | gRPC JSON transcoding (`Microsoft.AspNetCore.Grpc.JsonTranscoding`). One gRPC service can also serve REST and JSON. | "With JSON transcoding, one service answers both gRPC and REST callers." |
@@ -200,7 +200,9 @@ message OrderReply {
 }
 ```
 
-In proto3, every field is optional. A missing number reads as its default value: 0, empty string or false.
+In proto3, a sender may leave any field out. A missing number reads as its default value: 0, empty string or false.
+
+Sometimes you must know "not set" from 0. Then mark the field with the `optional` keyword. The C# class gets a `Has...` property, such as `HasDiscount`. Another choice is a wrapper type like `google.protobuf.Int32Value`, which becomes `int?` in C#.
 
 </details>
 
@@ -320,6 +322,41 @@ One HTTP/2 connection has a limit on how many calls run at once, often 100 strea
 - Is a gRPC client thread-safe?
 
 **Avoid saying:** "Create a new channel for each call." That is slow and wastes connections, like `new HttpClient()` per call.
+
+### Q8. How do you add authentication and logging to a gRPC service?
+
+**Say this first:** gRPC runs on ASP.NET Core, so authentication and `[Authorize]` work as usual. The client sends the token as metadata, which is an HTTP header. For shared work like logging and error mapping, I write an **interceptor**.
+
+<details>
+<summary>Deeper answer</summary>
+
+An **interceptor** is code that runs around every gRPC call, like a filter or middleware for gRPC.
+
+```csharp
+public class LoggingInterceptor(ILogger<LoggingInterceptor> logger) : Interceptor
+{
+    public override async Task<TResponse> UnaryServerHandler<TRequest, TResponse>(
+        TRequest request, ServerCallContext context,
+        UnaryServerMethod<TRequest, TResponse> continuation)
+    {
+        logger.LogInformation("gRPC call {Method}", context.Method);
+        return await continuation(request, context);
+    }
+}
+
+// Program.cs
+builder.Services.AddGrpc(o => o.Interceptors.Add<LoggingInterceptor>());
+```
+
+On the client, pass the token in `Metadata`, for example `{ "Authorization", $"Bearer {token}" }`. Each call type has its own method to override, such as `ServerStreamingServerHandler`.
+
+</details>
+
+**Follow-ups:**
+- What is the difference between an interceptor and middleware?
+- How does one service pass the user's token to the next?
+
+**Avoid saying:** "gRPC needs its own security system." It uses the normal ASP.NET Core authentication.
 
 ## Mistakes in real projects
 

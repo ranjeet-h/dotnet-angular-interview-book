@@ -138,7 +138,7 @@ For a class library you share with AOT apps, add `<IsAotCompatible>true</IsAotCo
 | .NET 7 | Native AOT is supported for console apps. Not for ASP.NET Core. | "AOT came first for console apps." |
 | .NET 8 | Native AOT for ASP.NET Core: minimal APIs, gRPC and worker services. New `webapiaot` template, `CreateSlimBuilder` and the Request Delegate Generator. MVC controllers, Razor Pages and Blazor Server are not supported. EF Core is not supported yet. | "From .NET 8 we can ship minimal APIs as Native AOT. Controllers are still out." |
 | .NET 9 | Wider support. EF Core 9 adds experimental AOT support with precompiled queries. SignalR gains partial support. Check the docs for the exact list. | "Support grows each release, but I check the compatibility table first." |
-| .NET 10 and later | Same model. More libraries are marked AOT-compatible. MVC controllers are still not supported as far as I know. Check the docs for your version. | "I check the official compatibility list before I choose AOT for a service." |
+| .NET 10 and later | Same model. More libraries are marked AOT-compatible. MVC controllers are still not supported. Check the docs for your version. | "I check the official compatibility list before I choose AOT for a service." |
 
 ## Interview questions
 
@@ -362,7 +362,7 @@ If a .NET Framework team needs fast cold start, the real path is to move the ser
 1. **The API returns 500 only in production.** A response type is missing from the `JsonSerializerContext`, and local tests ran with the JIT. Fix: run integration tests or a smoke test against the published AOT build.
 2. **Trim warnings suppressed to make the build green.** A config class loses its properties and settings stay empty. Fix: treat IL2xxx and IL3xxx warnings as errors in CI.
 3. **Turning on AOT for an MVC project.** Controllers do not work, and the team loses days. Fix: check the compatibility table first, or move to minimal APIs.
-4. **`InvariantGlobalization` breaks formatting or data access.** Culture-specific formats, like Indian rupee formatting, stop working. Some older SQL Server client versions also fail in this mode. Fix: set it to `false` if you need cultures, and test your data access.
+4. **`InvariantGlobalization` breaks formatting or data access.** Culture-specific formats, like Indian rupee formatting, stop working. `Microsoft.Data.SqlClient` can also refuse to connect in this mode. Fix: set it to `false` for SQL Server or culture needs, and test your data access.
 5. **Building on Windows for a Linux container.** The publish fails or produces the wrong file. Fix: build inside a Linux SDK container or on a Linux agent.
 
 ## Compare with

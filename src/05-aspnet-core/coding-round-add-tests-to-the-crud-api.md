@@ -41,7 +41,7 @@ Write unit tests for `ProductsController`. Check that it returns 404 for a missi
 1. The controller has one dependency, `IProductService`. Create a `Mock<IProductService>` and pass `mock.Object` to the controller.
 2. For each test, tell the mock what to return with `Setup(...).ReturnsAsync(...)`.
 3. Call the action and look at the result type. `ActionResult<T>` keeps the real result in its `.Result` property.
-4. For update, three outcomes map to three codes. One `[Theory]` covers all three.
+4. For update, four outcomes map to three codes. One `[Theory]` covers all four.
 5. Do not start a web server or a database. That is the integration tests' job.
 
 ## Solution
@@ -104,6 +104,7 @@ The same class goes on with create and update:
     [InlineData(UpdateOutcome.Updated, 204)]
     [InlineData(UpdateOutcome.NotFound, 404)]
     [InlineData(UpdateOutcome.Conflict, 409)]
+    [InlineData(UpdateOutcome.DuplicateName, 409)]
     public async Task Update_maps_each_outcome_to_a_status_code(UpdateOutcome outcome, int expected)
     {
         _service.Setup(s => s.UpdateAsync(1, It.IsAny<UpdateProductRequest>(), It.IsAny<CancellationToken>()))
@@ -190,9 +191,8 @@ using Testcontainers.MsSql;
 // xUnit v2. In xUnit v3, IAsyncLifetime uses ValueTask instead of Task.
 public class ApiFactory : WebApplicationFactory<Program>, IAsyncLifetime
 {
-    private readonly MsSqlContainer _sql = new MsSqlBuilder()
-        .WithImage("mcr.microsoft.com/mssql/server:2022-latest")
-        .Build();
+    private readonly MsSqlContainer _sql = new MsSqlBuilder("mcr.microsoft.com/mssql/server:2022-latest")
+        .Build();   // older Testcontainers versions use .WithImage(...) instead
 
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {

@@ -129,7 +129,7 @@ In .NET Framework 4.x, MVC 5 had `[OutputCache(Duration = 60, VaryByParam = "id"
 | ASP.NET Core 1.0 to 6 | `IMemoryCache`, `IDistributedCache` (Redis, SQL Server), and response caching middleware with `[ResponseCache]`. No output cache. | "Core gave us IMemoryCache and IDistributedCache. Response caching only follows HTTP headers." |
 | ASP.NET Core 7 | Output caching middleware: `AddOutputCache`, `UseOutputCache`, policies, tags, eviction. | "Output caching came back in .NET 7, with tag-based eviction." |
 | ASP.NET Core 8 | Redis store for output caching (`AddStackExchangeRedisOutputCache`), so all servers share cached responses. | "Since .NET 8, output cache can live in Redis." |
-| .NET 9 and later | `HybridCache`: L1 memory plus L2 distributed, stampede protection, tags. | "For new code I use HybridCache. It handles stampedes for me." |
+| .NET 9 and later | `HybridCache`: L1 memory plus L2 distributed, stampede protection, tags. The package also works on older targets, down to .NET Framework 4.7.2. | "For new code I use HybridCache. It handles stampedes for me." |
 
 On Azure, the usual Redis choice is Azure Cache for Redis, or the newer **Azure Managed Redis**. Check which one your company uses.
 

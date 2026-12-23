@@ -191,17 +191,17 @@ Top-level fields in a query can run in parallel. Top-level fields in a mutation 
 Without a DataLoader, SQL Server gets:
 
 ```sql
-SELECT ... FROM Orders;
-SELECT ... FROM Customers WHERE Id = 1;
-SELECT ... FROM Customers WHERE Id = 2;
--- ... 48 more
+SELECT Id, CustomerId, Total FROM Orders;
+SELECT Id, Name FROM Customers WHERE Id = 1;
+SELECT Id, Name FROM Customers WHERE Id = 2;
+-- 48 more queries like these
 ```
 
 With a DataLoader:
 
 ```sql
-SELECT ... FROM Orders;
-SELECT ... FROM Customers WHERE Id IN (1, 2, 3, ...);
+SELECT Id, CustomerId, Total FROM Orders;
+SELECT Id, Name FROM Customers WHERE Id IN (1, 2, 3);  -- all the ids in one list
 ```
 
 A DataLoader also caches results within one request. So if two orders share a customer, that customer is loaded once. Hot Chocolate and GraphQL.NET both have DataLoader support.
@@ -220,6 +220,8 @@ A DataLoader also caches results within one request. So if two orders share a cu
 
 <details>
 <summary>Deeper answer</summary>
+
+In Hot Chocolate, use its own `[Authorize]` attribute from the `HotChocolate.Authorization` namespace. Also call `AddAuthorization()` on the GraphQL builder. The ASP.NET Core attribute of the same name does not protect fields.
 
 Risks that REST does not have:
 

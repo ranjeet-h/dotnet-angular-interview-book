@@ -72,7 +72,7 @@ public class ProductsController : Controller
 
 ```cshtml
 @model Product
-<form asp-action="Edit">  @* tag helper: builds the URL and adds the antiforgery token *@
+<form asp-action="Edit" method="post">  @* tag helper: builds the URL and adds the antiforgery token *@
     <input asp-for="Name" />
     <span asp-validation-for="Name"></span>
     <button type="submit">Save</button>
@@ -87,7 +87,8 @@ public class EditModel : PageModel
     private readonly AppDbContext _db;
     public EditModel(AppDbContext db) => _db = db;
 
-    [BindProperty] public Product Product { get; set; } = default!; // filled from the form on POST
+    // Filled from the form on POST. Kept short here: bind a view model in real code (see Mistakes)
+    [BindProperty] public Product Product { get; set; } = default!;
 
     public async Task<IActionResult> OnGetAsync(int id)
     {
@@ -242,7 +243,7 @@ Risks for Blazor: smaller library ecosystem, the WebAssembly download size, and 
 <details>
 <summary>Deeper answer</summary>
 
-Each connected user has a circuit with their component state in server memory. So 5,000 users means 5,000 circuits. If the connection drops, Blazor shows a reconnect message and tries to rejoin. If the server restarts or the circuit has expired, the user's state is lost.
+Each connected user has a circuit with their component state in server memory. So 5,000 users means 5,000 circuits. If the connection drops, Blazor shows a reconnect message and tries to rejoin. If the server restarts or the circuit has expired, the user's state is lost unless you saved it. .NET 10 adds more help for keeping state; check the docs.
 
 To scale on Azure, use sticky sessions (ARR affinity) or Azure SignalR Service. Because every click is a round trip, high network latency makes the UI feel slow. This matters for users far from the Azure region.
 

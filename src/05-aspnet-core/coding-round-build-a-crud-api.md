@@ -90,11 +90,11 @@ public record UpdateProductRequest(
     [Required, StringLength(100, MinimumLength = 2)] string Name,
     [Range(0.01, 1_000_000)] decimal Price,
     [Range(0, 100_000)] int Stock,
-    [Required] string Version);   // the version the client read, as Base64
+    [Required, Base64String] string Version);   // the version the client read (.NET 8 and later check the Base64)
 
 public record PagedResult<T>(IReadOnlyList<T> Items, int Page, int PageSize, int TotalCount);
 
-public enum UpdateOutcome { Updated, NotFound, Conflict }
+public enum UpdateOutcome { Updated, NotFound, Conflict, DuplicateName }
 ```
 
 The service interface and `Program.cs`:
@@ -162,7 +162,7 @@ CREATE UNIQUE INDEX [IX_Products_Name] ON [Products] ([Name]);
 - **`nvarchar(max)` by default.** Without `HasMaxLength`, EF makes `Name` an `nvarchar(max)` column. You cannot put a normal index on it. Always set a length.
 - **Money as `float`.** `float` and `double` lose cents. Use `decimal` in C# and `decimal(18,2)` in SQL Server.
 - **Connection string in code.** Keep it in `appsettings.json` for local work. Use user secrets on your machine, and Azure Key Vault or App Service settings in Azure.
-- **Missing `public partial class Program`.** Up to .NET 9, the test project cannot see the `Program` class without it. Newer SDKs may add it for you. Check the docs for your version.
+- **Missing `public partial class Program`.** Up to .NET 9, the test project cannot see the `Program` class without it. .NET 10 makes it public for you.
 - **Wrong lifetime.** A singleton service that takes `AppDbContext` shares one context across all requests. Keep the service scoped.
 
 ## Follow-up versions
@@ -447,7 +447,7 @@ Add `PUT /api/products/{id}` and `DELETE /api/products/{id}`. If two users edit 
 2. Tell EF which version the client saw, by setting the original value of `RowVersion`.
 3. Copy the new values onto the entity and call `SaveChangesAsync`.
 4. EF runs `UPDATE ... WHERE Id = @id AND RowVersion = @originalVersion`. If another user changed the row, its version is different, so zero rows match.
-5. EF then throws `DbUpdateConcurrencyException`. Catch it and return a conflict.
+5. EF then throws `DbUpdateConcurrencyException`. Catch it and return a conflict. Catch it before `DbUpdateException`, its base class.
 6. For delete, run one `DELETE` statement and check how many rows it removed.
 
 ## Solution
@@ -476,6 +476,10 @@ public async Task<UpdateOutcome> UpdateAsync(int id, UpdateProductRequest reques
     {
         return UpdateOutcome.Conflict;   // someone else saved first
     }
+    catch (DbUpdateException ex) when (ex.InnerException is SqlException { Number: 2601 or 2627 })
+    {
+        return UpdateOutcome.DuplicateName;   // renamed to a name another product has
+    }
 }
 
 public async Task<bool> DeleteAsync(int id, CancellationToken ct)
@@ -497,6 +501,8 @@ public async Task<IActionResult> Update(int id, UpdateProductRequest request, Ca
     {
         UpdateOutcome.Updated => NoContent(),
         UpdateOutcome.NotFound => NotFound(),
+        UpdateOutcome.DuplicateName => Problem(title: "A product with this name already exists.",
+                                               statusCode: StatusCodes.Status409Conflict),
         _ => Problem(title: "This product was changed by someone else. Reload it and try again.",
                      statusCode: StatusCodes.Status409Conflict)
     };
@@ -532,11 +538,11 @@ Delete:
 
 ## Edge cases
 
-- **Bad Base64 in `version`.** `Convert.FromBase64String` throws `FormatException`, which becomes a 500. Validate it and return 400 instead.
+- **Bad Base64 in `version`.** `Convert.FromBase64String` throws `FormatException`, which becomes a 500. `[Base64String]` turns it into a 400. Before .NET 8, validate it yourself.
 - **Forgetting the original value.** If you only load the row and save, EF uses the version it just read. The check always passes, and Ravi's save silently overwrites Asha's change.
 - **`ExecuteDeleteAsync` skips the change tracker.** Entities already loaded in the same `DbContext` are not updated. In a request-scoped context this rarely matters.
 - **Delete with child rows.** If `OrderLines` point to the product, SQL Server rejects the delete with a foreign key error. Decide: block it with 409, cascade, or soft delete.
-- **Rename to a name that another product has.** The unique index throws `DbUpdateException` with SQL error 2601, which becomes a 500. Catch it as in Problem 3 and return 409.
+- **Rename to a name that another product has.** The unique index throws `DbUpdateException` with SQL error 2601. Without the second `catch`, that is a 500.
 - **PUT with an id in the body that differs from the URL.** Our request type has no id, so the URL wins. If yours has one, return 400 when they differ.
 
 ## Follow-up versions

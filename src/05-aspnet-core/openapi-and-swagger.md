@@ -165,7 +165,7 @@ GlobalConfiguration.Configuration
 | .NET Framework 4.x: Web API 2 | `Swashbuckle` 5.x package. Swagger 2.0 format. Setup in `SwaggerConfig.cs`. UI at `/swagger`. NSwag also works here. | "In our Web API 2 project we used Swashbuckle 5 with XML comments." |
 | ASP.NET Core 2.x to 8 | `Swashbuckle.AspNetCore` or NSwag, both OpenAPI 3.0. From .NET 5, the `webapi` template turned on Swashbuckle by default. | "AddSwaggerGen, UseSwagger and UseSwaggerUI. ApiExplorer feeds the generator." |
 | ASP.NET Core 9 | Built-in document generation: `AddOpenApi()` and `MapOpenApi()` from `Microsoft.AspNetCore.OpenApi`. The template drops Swashbuckle and ships no UI. The document can also be made at build time with the `Microsoft.Extensions.ApiDescription.Server` package. | "From .NET 9 Microsoft generates the document itself. We add Swagger UI or Scalar for the page." |
-| ASP.NET Core 10 and later | The built-in package moves to OpenAPI 3.1 and can also serve YAML. Check the docs for your version. | "Same idea. The document format moved to OpenAPI 3.1." |
+| ASP.NET Core 10 and later | The built-in package moves to OpenAPI 3.1, can also serve YAML and can read your XML comments. Check the docs for your version. | "Same idea. The document format moved to OpenAPI 3.1." |
 
 ## Interview questions
 

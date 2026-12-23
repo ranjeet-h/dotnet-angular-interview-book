@@ -39,6 +39,47 @@ SELECT name, compatibility_level FROM sys.databases;
 
 Azure SQL Database is updated by Microsoft, so you do not pick a yearly version there.
 
+### One example per generation
+
+```sql
+-- 2012 and later: paging
+SELECT Id, Name FROM Customers
+ORDER BY Name, Id
+OFFSET 20 ROWS FETCH NEXT 10 ROWS ONLY;
+```
+
+```sql
+-- 2016 SP1 and later: no separate existence check
+CREATE OR ALTER PROCEDURE dbo.GetOrder @Id int
+AS SELECT * FROM dbo.Orders WHERE Id = @Id;
+```
+
+```sql
+-- 2017 and later: join rows into one string
+SELECT OrderId, STRING_AGG(ProductName, ', ') AS Items
+FROM dbo.OrderLines
+GROUP BY OrderId;
+```
+
+```sql
+-- 2022 and later (level 160): largest of several values
+SELECT GREATEST(CreatedOn, UpdatedOn) AS LastChange FROM dbo.Orders;
+```
+
+### Upgrading a server
+
+1. Back up and test a restore.
+2. Upgrade or move the database, and keep the old compatibility level.
+3. Turn on Query Store and collect a normal week of work.
+4. Raise the compatibility level in a test system, then in production.
+5. Compare slow queries, and force an old plan if needed.
+
+A database backup from a newer version cannot be restored on an older server. Plan your rollback with that in mind.
+
+### Lifecycle words
+
+**Mainstream support** includes fixes and features of the service. **Extended support** gives security fixes only. After that, only paid Extended Security Updates remain.
+
 ## What interviewers ask
 
 ### Q1. Which SQL Server version do you use, and what did it give you?
@@ -88,6 +129,83 @@ Some items, such as vector indexes, were still in preview at release. Check the 
 - What is a vector used for?
 
 **Avoid saying:** "All the AI features are fully released." Some are previews.
+
+### Q4. Your server is SQL Server 2016. What do you tell the manager?
+
+**Say this first:** Support ended in July 2026. We need an upgrade plan, or paid security updates while we plan.
+
+<details>
+<summary>Deeper answer</summary>
+
+Give the options: a newer SQL Server, Azure SQL Database or Azure SQL Managed Instance. Add the effort and the risk of staying.
+
+</details>
+
+**Follow-ups:**
+- What could break during the move?
+
+### Q5. What is Parameter Sensitive Plan optimisation?
+
+**Say this first:** SQL Server 2022 can keep more than one plan for one query. It picks by the size of the parameter value.
+
+<details>
+<summary>Deeper answer</summary>
+
+It helps with parameter sniffing, where one cached plan suits some values badly. It needs compatibility level 160.
+
+</details>
+
+**Follow-ups:**
+- How did you handle parameter sniffing before?
+
+### Q6. What is Intelligent Query Processing?
+
+**Say this first:** A group of optimiser features that adjust plans without code changes. Most need a newer compatibility level.
+
+<details>
+<summary>Deeper answer</summary>
+
+Examples are memory grant feedback and batch mode on row storage. See [execution plans](../06-data/execution-plans-and-query-tuning.md).
+
+</details>
+
+**Follow-ups:**
+- How do you check if a plan changed?
+
+### Q7. How is Azure SQL Database different from SQL Server on a virtual machine?
+
+**Say this first:** Azure SQL Database is managed for you. Patching and backups are handled. A virtual machine gives full control and more work.
+
+<details>
+<summary>Deeper answer</summary>
+
+Managed Instance sits between them and is closer to full SQL Server. Pick it when you need features such as SQL Agent.
+
+</details>
+
+**Follow-ups:**
+- What would stop you choosing Azure SQL Database?
+
+### Q8. What is a temporal table used for?
+
+**Say this first:** It keeps the history of rows by itself. You can query the data as it was at a past time.
+
+<details>
+<summary>Deeper answer</summary>
+
+It suits audits and "who changed the price" questions. It does not record the user by itself, so keep that in a column.
+
+</details>
+
+**Avoid saying:** "It replaces backups." It does not.
+
+## Common mistakes
+
+- Saying you use a 2022 function on a database at level 150, without checking it works.
+- Upgrading the server and the compatibility level on the same night.
+- Expecting to restore a newer backup on an older server.
+- Claiming all SQL Server 2025 AI features are final.
+- Not knowing your own server version in the interview.
 
 ## Remember this
 

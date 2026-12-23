@@ -20,7 +20,9 @@ Entity Framework started with visual designers, moved to Code First, and was the
 | EF Core 5 | 2020 | Many-to-many, split queries |
 | EF Core 7 | 2022 | Bulk update and delete, JSON columns |
 | EF Core 8 | 2023 | Complex types, primitive collections |
+| EF Core 9 | 2024 | Seeding hooks, safer migrations |
 | EF Core 10 | 2025 | Named query filters, `LeftJoin` |
+| EF Core 11 | 2026 | `FullJoin`, JSON indexes, level 160 default |
 
 ## What changed that matters
 
@@ -40,6 +42,34 @@ await db.Orders
     .Where(o => o.Status == "New" && o.CreatedOn < cutoff)
     .ExecuteUpdateAsync(s => s.SetProperty(o => o.Status, "Expired"));
 ```
+
+**EF Core 8** added complex types, for value objects such as an address. It also lets you keep a list of numbers or strings in one JSON column.
+
+**EF Core 9** added `UseSeeding` for start-up data. It also stops `Migrate()` when the model has changes without a migration.
+
+**EF Core 10** added named query filters and `LeftJoin`. It maps JSON to the native type on newer SQL Server.
+
+**EF Core 11** added `FullJoin`, `MaxBy` and `MinBy` translation, and JSON indexes. The default SQL Server level is now 160.
+
+### The same query in EF6 and EF Core
+
+```csharp
+// EF6
+var order = db.Orders.Include("Lines").FirstOrDefault(o => o.Id == id);
+
+// EF Core
+var same = await db.Orders
+    .Include(o => o.Lines)
+    .ThenInclude(l => l.Product)
+    .FirstOrDefaultAsync(o => o.Id == id);
+```
+
+### Points that bite during a move
+
+- Lazy loading is off in EF Core, so related data can be empty.
+- `GroupBy` and some functions translate differently.
+- `DbFunctions` becomes `EF.Functions`.
+- Store the SQL for key queries before the move, and compare after it.
 
 ## What interviewers ask
 
@@ -96,6 +126,84 @@ Teams often keep EF 6 during a move to modern .NET. They port the app first, the
 - What risks come with moving to EF Core?
 
 **Avoid saying:** "You can swap the package and it works." Mappings, lazy loading and queries behave differently.
+
+### Q4. What is the difference between Database First, Model First and Code First?
+
+**Say this first:** Database First builds classes from a database. Model First draws a model and creates the database. Code First starts from classes.
+
+<details>
+<summary>Deeper answer</summary>
+
+EF Core keeps two of these ideas: scaffolding from a database, and Code First with migrations. The visual model designer is gone.
+
+</details>
+
+**Follow-ups:**
+- Which fits a database that another team owns?
+
+### Q5. Why does an entity's navigation property come back empty after a move to EF Core?
+
+**Say this first:** EF Core does not lazy load by default. You must ask for the data with `Include` or a projection.
+
+<details>
+<summary>Deeper answer</summary>
+
+Projection is often best, because it reads only the columns you need. See [loading data](../06-data/loading-data-and-the-n-1-problem.md).
+
+</details>
+
+**Follow-ups:**
+- What is the N+1 problem?
+
+### Q6. What are complex types?
+
+**Say this first:** They are value objects inside an entity, such as `Address`. They have no key of their own.
+
+<details>
+<summary>Deeper answer</summary>
+
+Owned entity types did a similar job, but behave like entities. Complex types compare and copy like values.
+
+</details>
+
+**Follow-ups:**
+- How are they stored in the table?
+
+### Q7. How would you move from EF6 to EF Core?
+
+**Say this first:** After the app runs on modern .NET, I move data access in slices. Each slice gets tests that compare results.
+
+<details>
+<summary>Deeper answer</summary>
+
+EF 6.3 and later can run on modern .NET, so the two moves can be separate. That lowers risk. See [EF6 to EF Core](../04-moving-to-modern-dotnet/ef6-to-ef-core.md).
+
+</details>
+
+**Follow-ups:**
+- What happens to your EDMX file?
+
+### Q8. Why check the SQL after an EF Core upgrade?
+
+**Say this first:** Each major version can translate the same LINQ into different SQL. A plan can get slower.
+
+<details>
+<summary>Deeper answer</summary>
+
+Log the SQL for the busiest queries. Test them with real data volumes. Query Store helps you see changes in production.
+
+</details>
+
+**Follow-ups:**
+- How do you log SQL in EF Core?
+
+## Common mistakes
+
+- Saying EF Core is EF6 with a new version number.
+- Assuming lazy loading and then getting null or empty lists.
+- Running `ExecuteUpdate` and expecting tracked objects to change.
+- Upgrading the runtime and EF in one step on a large app.
+- Trusting the in-memory provider to behave like SQL Server in tests.
 
 ## Remember this
 

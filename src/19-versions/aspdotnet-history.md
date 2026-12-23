@@ -44,6 +44,51 @@ ASP.NET Core 11 shipped in 2026. Check the official release notes for the full l
 
 **Later releases** added endpoint routing, minimal APIs, rate limiting and output caching. .NET 8 added the Blazor Web App model. .NET 10 added built-in validation for minimal APIs.
 
+### The same endpoint in three eras
+
+```csharp
+// Web API 2 (.NET Framework)
+public class OrdersController : ApiController
+{
+    [HttpGet, Route("api/orders/{id:int}")]
+    public IHttpActionResult Get(int id) => Ok(_service.Find(id));
+}
+```
+
+```csharp
+// ASP.NET Core controller
+[ApiController, Route("api/orders")]
+public class OrdersController(IOrderService service) : ControllerBase
+{
+    [HttpGet("{id:int}")]
+    public ActionResult<Order> Get(int id) => Ok(service.Find(id));
+}
+```
+
+```csharp
+// ASP.NET Core 6 and later: minimal API
+app.MapGet("/api/orders/{id:int}", (int id, IOrderService s) => s.Find(id));
+```
+
+### Pipeline: then and now
+
+In ASP.NET 4.x, you wrote an HTTP module and listed it in `web.config`. In Core, you add middleware in code, and the order is visible.
+
+```csharp
+app.UseExceptionHandler("/error");
+app.UseHttpsRedirection();
+app.UseAuthentication();   // who are you
+app.UseAuthorization();    // what may you do
+app.MapControllers();
+```
+
+### Moving an old app
+
+- Move the shared business code into libraries first.
+- Put a new Core app in front, and move routes one group at a time.
+- Keep Web Forms pages running until each screen is rebuilt.
+- See [migration strategies](../04-moving-to-modern-dotnet/migration-strategies-rewrite-side-by-side-strangler-fig.md).
+
 ## What interviewers ask
 
 ### Q1. What is the difference between ASP.NET and ASP.NET Core?
@@ -101,6 +146,84 @@ In MVC 5 you inherit `Controller`. In Web API 2 you inherit `ApiController`. In 
 - What does `[ApiController]` do?
 
 **Avoid saying:** "ApiController is a base class in ASP.NET Core." In Core it is an attribute.
+
+### Q4. What is OWIN, and why did it matter?
+
+**Say this first:** It is a standard between .NET web apps and web servers. It brought a middleware pipeline to the Framework.
+
+<details>
+<summary>Deeper answer</summary>
+
+Katana is Microsoft's implementation. OAuth token sign-in in many Web API 2 apps runs on it. Its ideas led to ASP.NET Core middleware.
+
+</details>
+
+**Follow-ups:**
+- Where is `Startup` in an OWIN app?
+
+### Q5. What happened to `HttpContext.Current`?
+
+**Say this first:** ASP.NET Core has no static current context. You receive it, or you inject `IHttpContextAccessor`.
+
+<details>
+<summary>Deeper answer</summary>
+
+Static access hid dependencies and broke with background work. Pass the values you need into your service instead of the whole context.
+
+</details>
+
+**Follow-ups:**
+- Why is this hard during a migration?
+
+### Q6. Where did `web.config` settings go?
+
+**Say this first:** To `appsettings.json`, environment variables and secret stores, read through `IConfiguration`.
+
+<details>
+<summary>Deeper answer</summary>
+
+`web.config` can still exist for IIS hosting settings. See [configuration move](../04-moving-to-modern-dotnet/web-config-to-appsettings-json-and-options.md).
+
+</details>
+
+**Follow-ups:**
+- How do you keep secrets out of source control?
+
+### Q7. What is Blazor, and where does it fit?
+
+**Say this first:** It builds web screens with C# and Razor components. It can render on the server or in the browser.
+
+<details>
+<summary>Deeper answer</summary>
+
+It is one choice for replacing Web Forms. Many teams with a .NET API still choose Angular for the front end.
+
+</details>
+
+**Follow-ups:**
+- Why did your team choose Angular or Blazor?
+
+### Q8. Can ASP.NET Core run on .NET Framework?
+
+**Say this first:** Only the 2.x line could. From 3.0 it needs modern .NET.
+
+<details>
+<summary>Deeper answer</summary>
+
+Version 2.1 kept long support for Framework users. Do not plan new work on that route.
+
+</details>
+
+**Follow-ups:**
+- How would you share code between the two apps?
+
+## Common mistakes
+
+- Calling ASP.NET Core "MVC 6" and stopping there. It is a new stack.
+- Saying Web Forms can be moved to Core with tools alone.
+- Putting authorization middleware before authentication.
+- Saying minimal APIs replace MVC. Both are supported.
+- Forgetting that `System.Web` code does not compile on Core.
 
 ## Remember this
 

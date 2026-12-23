@@ -32,6 +32,44 @@ C# has grown from a basic object language in 2002 to C# 15 in 2026.
 - **Some features are only compiler features.** Others need support from the runtime or new types.
 - **Do not force a newer version** with `LangVersion` unless your team agrees.
 
+### One task, five eras
+
+```csharp
+// C# 1: a property needs a field and two accessors
+private string name;
+public string Name { get { return name; } set { name = value; } }
+
+// C# 3: auto-property
+public string Name { get; set; }
+
+// C# 6: initial value
+public string Name { get; set; } = "";
+
+// C# 9: set only at creation
+public string Name { get; init; }
+
+// C# 11: the caller must set it
+public required string Name { get; init; }
+
+// C# 14: logic without a hand-written field
+public string Name { get; set => field = value.Trim(); }
+```
+
+This is a good way to answer "How has C# changed?". Pick one small thing and walk through it.
+
+### How versions reach your project
+
+| Your target | Default C# |
+| --- | --- |
+| .NET Framework 4.x | 7.3 |
+| .NET Standard 2.0 | 7.3 |
+| .NET 6 | 10 |
+| .NET 8 | 12 |
+| .NET 10 | 14 |
+| .NET 11 | 15 |
+
+A library that targets `netstandard2.0` also gets 7.3 by default.
+
 ## What interviewers ask
 
 ### Q1. Which C# version does your project use?
@@ -69,6 +107,83 @@ Before that, code used `Task` continuations or callback methods. `async` makes t
 LINQ needed lambdas, extension methods and `var`. All three arrived together.
 
 </details>
+
+### Q4. Which version added records, and why do they matter?
+
+**Say this first:** C# 9. They make data types with value equality in one line.
+
+<details>
+<summary>Deeper answer</summary>
+
+Use them for messages, request models and value objects. Keep classes for entities with identity.
+
+</details>
+
+**Follow-ups:**
+- What does `with` do?
+
+### Q5. What is the difference between a compiler feature and a runtime feature?
+
+**Say this first:** A compiler feature is turned into older code at build time. A runtime feature needs help from the engine that runs the code.
+
+<details>
+<summary>Deeper answer</summary>
+
+`?.` is a compiler feature. Default interface methods need runtime support. That is why the Framework cannot use them.
+
+</details>
+
+**Follow-ups:**
+- Give another example of each.
+
+### Q6. Your library is used by Framework and .NET 10 apps. Which features can you use?
+
+**Say this first:** I target both, or `netstandard2.0`. The shared code stays at what the oldest target allows.
+
+<details>
+<summary>Deeper answer</summary>
+
+With several targets you can use `#if` blocks for newer APIs. Keep them few, because they double the testing.
+
+</details>
+
+**Follow-ups:**
+- What is multi-targeting?
+
+### Q7. Why did C# add nullable reference types so late?
+
+**Say this first:** Old code already allowed null everywhere. So the feature had to be optional and warning based.
+
+<details>
+<summary>Deeper answer</summary>
+
+Changing it into errors would have broken a huge amount of code. Each project turns it on when ready.
+
+</details>
+
+**Follow-ups:**
+- How would you turn it on in a large project?
+
+### Q8. Which three versions changed daily work the most?
+
+**Say this first:** C# 2 for generics, C# 3 for LINQ and C# 5 for async.
+
+<details>
+<summary>Deeper answer</summary>
+
+This is an opinion question. Give your choice and one example from your own code for each.
+
+</details>
+
+**Avoid saying:** A bare list of features with no example.
+
+## Common mistakes
+
+- Saying async came with .NET Framework 4.0. `async` and `await` came with 4.5.
+- Saying LINQ came in C# 4.
+- Linking the C# version to Visual Studio only. The target framework sets the default.
+- Guessing years. If unsure, give the version number only.
+- Calling C# 15 the version for .NET Framework projects.
 
 ## Remember this
 

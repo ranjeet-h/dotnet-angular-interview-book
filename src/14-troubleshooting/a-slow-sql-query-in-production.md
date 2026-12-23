@@ -293,6 +293,29 @@ A columnstore index stores data by column and suits large totals. A summary tabl
 **Follow-ups:**
 - Who refreshes the summary table?
 
+### Q8. An Entity Framework query is slow but its SQL looks strange. What do you check?
+
+**Say this first:** I log the generated SQL and check for large joins, filtering in memory and missing paging.
+
+<details>
+<summary>Deeper answer</summary>
+
+Calling `ToList` before `Where` pulls the whole table. Several `Include` calls on collections can multiply rows. EF Core 5 and later offers `AsSplitQuery` for that. In EF 6, load the collections in separate queries. Project into a DTO, which is a small class with only the needed fields.
+
+```csharp
+// EF Core 5 and later: one SQL query per collection, so rows do not multiply.
+var orders = await db.Orders
+    .Include(o => o.Lines)
+    .Include(o => o.Payments)
+    .AsSplitQuery()
+    .ToListAsync();
+```
+
+</details>
+
+**Follow-ups:**
+- What is the risk of split queries when data changes between them?
+
 ## Common mistakes
 
 - Wrapping the filtered column in a function or a calculation.

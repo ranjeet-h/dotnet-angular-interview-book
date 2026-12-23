@@ -152,6 +152,21 @@ In ASP.NET MVC 5 the matching feature is the `[OutputCache]` attribute. For brow
 
 Example numbers: 1,000 reads a second, and a query takes 20 ms. With 95% hits, the database sees 50 reads a second instead of 1,000. With 10% hits, the cache adds work and helps little. Measure the **hit rate**.
 
+### Caching in a .NET Framework 4.6.1 app
+
+```csharp
+// System.Runtime.Caching: an in-process cache for any .NET Framework app.
+var cache = MemoryCache.Default;
+var rates = cache.Get("rates") as List<Rate>;
+if (rates == null)
+{
+    rates = LoadRates();
+    cache.Set("rates", rates, DateTimeOffset.UtcNow.AddMinutes(10));
+}
+```
+
+IIS recycling empties this cache. A web farm has one copy per server. For shared data, the StackExchange.Redis library works on .NET Framework too.
+
 ## What can fail
 
 - One user sees another user's data because the key has no user ID.
@@ -268,6 +283,20 @@ Missing the tenant or user is a data leak. Add a version part so a new release d
 
 **Follow-ups:**
 - How do you clear all keys for one tenant?
+
+### Q8. Users see old prices for some requests and new prices for others. Why?
+
+**Say this first:** Each server probably has its own memory cache, and only one was cleared.
+
+<details>
+<summary>Deeper answer</summary>
+
+Move the data to a shared cache, or tell every server to drop the key. Redis publish and subscribe can carry that message. A short expiry limits the gap. The browser cache and CDN can cause the same effect.
+
+</details>
+
+**Follow-ups:**
+- How would you prove which layer is stale?
 
 ## Common mistakes
 

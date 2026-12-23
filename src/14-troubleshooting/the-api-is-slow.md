@@ -278,6 +278,25 @@ A simple load test in the pipeline can fail the build when P95 grows. Code revie
 **Follow-ups:**
 - How would you load test it?
 
+### Q8. The API is slow and you have only the old .NET Framework 4.6.1 app with no tracing. What do you do?
+
+**Say this first:** I turn on time-taken in IIS logs, check Query Store, and add timing logs around the database and outside calls.
+
+<details>
+<summary>Deeper answer</summary>
+
+IIS logs show slow URLs and hours. In Entity Framework 6, `context.Database.Log` can write the SQL for one test run. Performance Monitor shows CPU, memory and request queues. Then I suggest adding Application Insights, which supports .NET Framework.
+
+```csharp
+// EF 6: see every SQL statement one screen runs. Use in test, not in production.
+context.Database.Log = sql => System.Diagnostics.Trace.WriteLine(sql);
+```
+
+</details>
+
+**Follow-ups:**
+- What does a long list of near-identical SQL statements tell you?
+
 ## Common mistakes
 
 - Fixing what you guess, not what the trace shows.

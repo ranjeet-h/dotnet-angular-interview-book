@@ -291,6 +291,35 @@ A shipped order becomes a return. Keep a history row for each status change.
 **Follow-ups:**
 - What if the refund call fails?
 
+### Q8. Your existing system is a .NET Framework 4.6.1 monolith. How would you add these safeguards?
+
+**Say this first:** Add them in place: a unique key, a conditional stock update and an outbox table.
+
+<details>
+<summary>Deeper answer</summary>
+
+None of these needs a new framework. In Entity Framework 6, run the update with `Database.ExecuteSqlCommandAsync` inside a transaction. A Windows service or a scheduled job can read the outbox. Split services later only if needed.
+
+```csharp
+// EF 6: parameters are passed separately, so there is no SQL injection.
+using (var tx = db.Database.BeginTransaction())
+{
+    var rows = await db.Database.ExecuteSqlCommandAsync(
+        "UPDATE Stock SET Reserved = Reserved + @p0 " +
+        "WHERE ProductId = @p1 AND OnHand - Reserved >= @p0", qty, productId);
+    if (rows == 0) return false;      // dispose rolls back
+    db.Orders.Add(order);
+    await db.SaveChangesAsync();
+    tx.Commit();
+    return true;
+}
+```
+
+</details>
+
+**Follow-ups:**
+- What would you move out first?
+
 ## Common mistakes
 
 - Storing money as `float`.

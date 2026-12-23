@@ -257,6 +257,20 @@ Autoscale reacts too slowly for a sharp spike. Scale up before the sale starts.
 **Follow-ups:**
 - How do you test this before the day?
 
+### Q7. Two users each select seats A1 and A2 in opposite order. What can go wrong?
+
+**Say this first:** A deadlock, if each transaction updates in click order.
+
+<details>
+<summary>Deeper answer</summary>
+
+Sort the seat numbers before updating, so both lock A1 first. The loser then gets "seat just taken". If SQL Server still reports error 1205, retry the whole hold once.
+
+</details>
+
+**Follow-ups:**
+- Why must the retry be the whole transaction?
+
 ## Common mistakes
 
 - Holding a database transaction open while the user pays.

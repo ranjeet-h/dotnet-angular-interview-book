@@ -295,6 +295,20 @@ Keep the rule out of the lift's movement code. Then normal behaviour stays teste
 **Follow-ups:**
 - Could normal users starve?
 
+### Q7. How would you change the design so a lift stops only for calls in its direction?
+
+**Say this first:** Keep two sets of stops, one for up and one for down.
+
+<details>
+<summary>Deeper answer</summary>
+
+Going up, serve the up set and any car calls. At the highest point, switch to the down set. A down call at floor 5 then waits while the lift passes upward.
+
+</details>
+
+**Follow-ups:**
+- Which test would prove this?
+
 ## Common mistakes
 
 - One giant class with every rule.

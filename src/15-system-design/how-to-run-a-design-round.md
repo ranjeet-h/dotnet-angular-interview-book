@@ -258,6 +258,27 @@ Honesty plus a related example is safer than guessing. Ask what it does in their
 
 **Avoid saying:** "Yes, I know it", followed by vague words.
 
+### Q7. The interviewer says, "Design it for your current .NET Framework app." What changes?
+
+**Say this first:** I keep the same ideas and name the tools that fit: SQL Server, IIS, Redis and a background job.
+
+<details>
+<summary>Deeper answer</summary>
+
+I would not propose a rewrite first. I add the new part beside the old app and talk through a queue or an API. Then I describe a step by step move to modern .NET.
+
+</details>
+
+**Follow-ups:**
+- What is the strangler pattern?
+
+<details>
+<summary>Answer</summary>
+
+New features go into a new app. A proxy routes traffic to it, piece by piece, until the old app can go.
+
+</details>
+
 ## Common mistakes
 
 - Drawing microservices and Kubernetes for 2,000 users.

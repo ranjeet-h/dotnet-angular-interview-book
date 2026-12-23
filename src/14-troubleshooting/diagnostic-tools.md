@@ -121,6 +121,22 @@ A health check says whether an instance can serve traffic. It is not a full moni
 | Button does nothing | Browser console and network tab | API logs with the same operation id |
 | Requests hang, CPU low | Thread counters | Dump and thread stacks |
 
+### Tools for a .NET Framework 4.6.1 app on IIS
+
+| Tool | Use it for |
+|---|---|
+| IIS logs | Slow or failing URLs, by time taken |
+| Failed Request Tracing | The IIS steps of one bad request |
+| Event Viewer | Crashes and app pool recycles |
+| Performance Monitor | CPU, memory, request queue, exceptions |
+| PerfView | CPU time and allocations |
+| ProcDump | A dump on high CPU or a crash |
+
+```text
+procdump -ma -c 90 -s 10 1234    # full dump when CPU stays over 90% for 10 seconds
+procdump -ma -e 1234             # full dump on an unhandled exception
+```
+
 ## What can fail
 
 - Logging too much costs money and hides the useful lines.
@@ -223,6 +239,20 @@ Too many alerts get ignored. Add a queue length or disk space alert when it warn
 
 **Follow-ups:**
 - Who gets woken at night?
+
+### Q7. The app pool keeps recycling in production. How do you find why?
+
+**Say this first:** I read the Event Viewer entries first, then capture a crash dump if it is an exception.
+
+<details>
+<summary>Deeper answer</summary>
+
+Recycles can come from a memory limit, a schedule, a config file change or a crash. The event text usually says which. An unhandled exception on a background thread ends the process, so I check background work.
+
+</details>
+
+**Follow-ups:**
+- What happens to in-memory session on a recycle?
 
 ## Common mistakes
 

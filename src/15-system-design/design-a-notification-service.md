@@ -155,6 +155,10 @@ Store templates with a name, language, channel and version. Fill them in the wor
 
 Providers can report delivery later through a webhook. Update the status to Delivered or Bounced. Verify that the call really comes from the provider. Watch queue length, age of the oldest message and failure rate.
 
+### From a .NET Framework 4.6.1 app
+
+The old app need not send anything itself. It writes an outbox row in its own database transaction. A separate modern worker publishes and sends. This avoids new libraries inside the old app.
+
 ## What can fail
 
 - **Provider is down:** retry with delays, or switch to a second provider.
@@ -260,6 +264,20 @@ Read users in pages by ID, publish a batch, and save the progress. A restart con
 
 **Follow-ups:**
 - How do you pause a campaign?
+
+### Q7. A bug sends the same email to 50,000 users again. How do you limit the damage and prevent it?
+
+**Say this first:** Pause the consumers at once, then clear or skip the queued repeats.
+
+<details>
+<summary>Deeper answer</summary>
+
+Afterwards, add the unique request key if it was missing. Add a per-user cap, such as a few messages of one type per hour. A campaign should need a dry run and a size confirmation.
+
+</details>
+
+**Follow-ups:**
+- Where would the pause switch live?
 
 ## Common mistakes
 

@@ -163,6 +163,16 @@ finally
 
 A container has a memory limit. The platform restarts the app when it passes the limit. The logs may show only a restart. Watch the memory chart in Azure Monitor for a saw-tooth shape.
 
+### Counters on .NET Framework
+
+In Performance Monitor, watch these counters for your worker process.
+
+| Counter | What a steady rise suggests |
+|---|---|
+| `.NET CLR Memory \ # Bytes in all Heaps` | Managed objects are piling up |
+| `Process \ Private Bytes` rising alone | Unmanaged memory is growing |
+| `.NET CLR Memory \ # of Pinned Objects` | Pinned buffers from native calls |
+
 ## What can fail
 
 - Taking a full dump pauses the app and uses disk space.
@@ -265,6 +275,20 @@ A scheduled recycle is a short-term guard. I record it as a workaround with an o
 
 **Follow-ups:**
 - Why is a dump sensitive?
+
+### Q7. The managed heap is flat, but process memory grows. What next?
+
+**Say this first:** The leak is probably unmanaged: native libraries, undisposed handles or many threads.
+
+<details>
+<summary>Deeper answer</summary>
+
+I check for types that wrap native resources, such as images, fonts, COM objects and crypto handles. Each needs `Dispose`. Many assemblies loaded at run time can also grow memory, for example from repeated code generation.
+
+</details>
+
+**Follow-ups:**
+- What does `using` compile to?
 
 ## Common mistakes
 

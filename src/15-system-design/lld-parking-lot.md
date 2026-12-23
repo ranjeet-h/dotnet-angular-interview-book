@@ -311,6 +311,20 @@ Say the scope of the exercise. Then offer a repository interface, so storage can
 **Follow-ups:**
 - What would the tables be?
 
+### Q7. A truck needs two adjacent car spots. How does the design change?
+
+**Say this first:** A ticket holds a list of spots, and the finder returns a group.
+
+<details>
+<summary>Deeper answer</summary>
+
+Each spot needs a position, so the finder can check that two are neighbours. Taking them must be one step under the same lock. The interface changes from one spot to a list.
+
+</details>
+
+**Follow-ups:**
+- What would you change first in the code?
+
 ## Common mistakes
 
 - A class for every car brand or colour.

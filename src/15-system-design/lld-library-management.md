@@ -305,6 +305,20 @@ The library service should not know about email. This is the Observer idea, or a
 **Follow-ups:**
 - What if sending fails?
 
+### Q7. How would you allow renewal?
+
+**Say this first:** A method that moves the due date, only if nobody is waiting and the limit is not reached.
+
+<details>
+<summary>Deeper answer</summary>
+
+The policy gives the maximum number of renewals. The loan keeps a count. An overdue loan is usually refused until the fine is paid; confirm that rule.
+
+</details>
+
+**Follow-ups:**
+- Where would you store the renewal count?
+
 ## Common mistakes
 
 - One `Book` class with an `IsAvailable` flag.

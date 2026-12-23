@@ -283,6 +283,20 @@ People mix these words, so say what you mean. A monthly API plan is a quota and 
 **Follow-ups:**
 - Where would you store a monthly quota?
 
+### Q8. A customer says they are blocked although they are under the limit. How do you check?
+
+**Say this first:** I log the key, the policy and the count for each rejection, then look at theirs.
+
+<details>
+<summary>Deeper answer</summary>
+
+Common causes are a shared IP key, a proxy that hides the real address, and retries that count twice. Another is that all servers share a limit the customer thinks is per server.
+
+</details>
+
+**Follow-ups:**
+- How do you get the real client IP behind a proxy?
+
 ## Common mistakes
 
 - Returning 500 or 403 instead of 429.

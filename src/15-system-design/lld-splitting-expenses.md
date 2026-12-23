@@ -162,6 +162,21 @@ Save an expense and its shares in one transaction. A settlement is a row too, a 
 
 With `n` people, each loop scans all balances, so the worst case is about `n²` steps. Groups are small, so this is fine. Two heaps make it faster for very large sets. Finding the true minimum number of payments is a much harder problem.
 
+### Guarding edits
+
+```csharp
+public class ExpenseRecord
+{
+    public long Id { get; set; }
+    public long Paise { get; set; }
+
+    [Timestamp]                           // SQL Server rowversion column
+    public byte[] Version { get; set; } = Array.Empty<byte>();
+}
+```
+
+EF then includes the old version in the `UPDATE`. A second editor gets `DbUpdateConcurrencyException`. Show the new values and ask them to save again.
+
 ## What can fail
 
 - **Shares do not add up:** reject the expense.
@@ -266,6 +281,20 @@ Each type may need different input, such as weights. Let a small request object 
 
 **Follow-ups:**
 - Which principle does this follow?
+
+### Q7. A user leaves the group with a balance. What should happen?
+
+**Say this first:** Block leaving until the balance is zero, or keep them as an inactive member.
+
+<details>
+<summary>Deeper answer</summary>
+
+Never delete their expenses, because other balances depend on them. New expenses must not include an inactive member.
+
+</details>
+
+**Follow-ups:**
+- How do you model inactive members?
 
 ## Common mistakes
 

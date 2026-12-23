@@ -272,6 +272,34 @@ Make the job skip existing rows and log the count. Jobs should be safe to run ag
 **Follow-ups:**
 - How would you rerun for one employee?
 
+### Q7. HR changes a holiday after leave was approved. What happens?
+
+**Say this first:** Recalculate the affected requests and post an adjustment to the ledger.
+
+<details>
+<summary>Deeper answer</summary>
+
+Find approved requests that cover the date. Add a credit for each, with a note that names the change. Tell the employee. Closed payroll months get the correction in the next month.
+
+</details>
+
+**Follow-ups:**
+- Why not edit the old ledger row?
+
+### Q8. How would you make the monthly report fast?
+
+**Say this first:** Index by company and date, then build a summary table after each day closes.
+
+<details>
+<summary>Deeper answer</summary>
+
+A job turns raw punches into one row per employee per day. Reports read that table. It can be rebuilt from the raw data when a rule changes.
+
+</details>
+
+**Follow-ups:**
+- How fresh must the report be?
+
 ## Common mistakes
 
 - Using `float` for days, so half days add up wrongly.

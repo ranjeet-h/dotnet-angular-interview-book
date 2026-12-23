@@ -118,6 +118,18 @@ In this example, detect took 15 minutes and recovery took 40 minutes.
 
 Keep the facts, drop internal names and code. Say what happened, who was affected and what you changed. Ask your manager before sending it.
 
+### Questions that dig out more causes
+
+| Area | Question |
+|---|---|
+| Detection | Could we have known sooner? Who noticed first? |
+| Prevention | Which check should have stopped this? |
+| Response | What slowed the fix? Missing access, logs or notes? |
+| Recovery | Is any data or failed work still not repaired? |
+| Spread | Can the same fault exist in other services? |
+
+"What slowed the fix" often gives the cheapest actions, such as a written rollback guide.
+
 ## What can fail
 
 - Writing it weeks later, when facts are forgotten.
@@ -206,6 +218,20 @@ Training and reminders are weak because people forget. Also reduce time to detec
 
 **Follow-ups:**
 - Give an example from your project.
+
+### Q6. A manager wants a name in the report. What do you say?
+
+**Say this first:** I explain that naming a person makes others hide problems, and the gap in our process stays.
+
+<details>
+<summary>Deeper answer</summary>
+
+I offer roles in place of names, such as "the on-call developer". I show the actions that will prevent a repeat. That is usually what the manager needs. If there is real misconduct, that is handled separately.
+
+</details>
+
+**Follow-ups:**
+- How would you push back politely?
 
 ## Common mistakes
 

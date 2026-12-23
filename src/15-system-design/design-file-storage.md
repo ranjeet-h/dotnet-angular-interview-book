@@ -278,6 +278,41 @@ There is no transaction across database and storage. So record the status first 
 
 **Avoid saying:** "Both are saved in one transaction."
 
+### Q7. Old files are rarely read but cost money. What do you do?
+
+**Say this first:** A lifecycle rule moves them to a cooler tier after a set time.
+
+<details>
+<summary>Deeper answer</summary>
+
+Azure Blob Storage lifecycle management can do this by age. Archive is cheap but reading needs a rehydration step that takes hours. So do not archive files that users open on demand.
+
+</details>
+
+**Follow-ups:**
+- How would you tell the user a file is archived?
+
+### Q8. How do you keep one customer's files away from another?
+
+**Say this first:** Every API call checks ownership, and links are made only after that check.
+
+<details>
+<summary>Deeper answer</summary>
+
+Filter by owner or tenant ID taken from the token, never from the request body. Random blob names prevent guessing. Separate containers per tenant add one more wall where needed.
+
+</details>
+
+**Follow-ups:**
+- What is an IDOR bug?
+
+<details>
+<summary>Answer</summary>
+
+Insecure direct object reference: changing an ID in the URL shows someone else's data.
+
+</details>
+
 ## Common mistakes
 
 - Using the user's file name as the blob name.

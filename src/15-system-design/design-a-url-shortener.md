@@ -242,6 +242,20 @@ Disable a bad link without deleting it, and clear its cache entry at once.
 **Follow-ups:**
 - Why are random codes safer than sequential ones?
 
+### Q7. A product owner wants one short code per long URL. What changes?
+
+**Say this first:** Look up the URL first, using a hash column with a unique index.
+
+<details>
+<summary>Deeper answer</summary>
+
+A 2,048 character URL is too wide for an index key. Store a SHA-256 hash of the normalised URL and index that. Decide whether two users share a code, because that affects click counts and deletion.
+
+</details>
+
+**Follow-ups:**
+- What does normalising a URL mean here?
+
 ## Common mistakes
 
 - Using a case-insensitive collation, so two codes clash.

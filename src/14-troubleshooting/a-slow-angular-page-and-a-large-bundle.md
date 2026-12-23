@@ -290,6 +290,34 @@ It adds a server to run and code that must work without `window`. For an interna
 **Follow-ups:**
 - What is hydration?
 
+### Q8. The page is fine at first and gets slower after an hour of use. Why?
+
+**Say this first:** Something piles up: subscriptions, timers, event listeners or an ever-growing list.
+
+<details>
+<summary>Deeper answer</summary>
+
+I take two heap snapshots in Chrome DevTools, before and after moving between screens. I look for detached DOM nodes and components that should be gone. The fix is to clean up when the component is destroyed. The `async` pipe does this for you.
+
+</details>
+
+**Follow-ups:**
+- Which subscriptions complete by themselves?
+
+### Q9. An old AngularJS screen with 3,000 rows is slow. What would you do?
+
+**Say this first:** Page the data first, then cut watchers with one-time binding and `track by`.
+
+<details>
+<summary>Deeper answer</summary>
+
+Each binding adds a watcher, and every digest checks them all. Ten bindings on 3,000 rows is 30,000 watchers. Show 50 rows at a time. Move that screen to Angular when the migration plan reaches it.
+
+</details>
+
+**Follow-ups:**
+- What starts a digest cycle?
+
 ## Common mistakes
 
 - Measuring the development build. Always measure the production build.

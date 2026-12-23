@@ -237,6 +237,27 @@ Check GC counters for time in collection and generation 2 counts. Reduce allocat
 **Follow-ups:**
 - What is server GC?
 
+### Q7. A .NET Framework 4.6.1 app hangs under load, but CPU is low. What do you suspect?
+
+**Say this first:** Blocked threads: sync over async, slow database calls, or the connection limit for outgoing HTTP.
+
+<details>
+<summary>Deeper answer</summary>
+
+On classic ASP.NET, outgoing calls to one host are limited by `ServicePointManager.DefaultConnectionLimit` or the config setting. A dump shows where threads wait. A full SQL connection pool looks similar: requests wait, then time out.
+
+</details>
+
+**Follow-ups:**
+- What is the default size of the SQL connection pool?
+
+<details>
+<summary>Answer</summary>
+
+`Max Pool Size` is 100 by default. Leaked connections fill it.
+
+</details>
+
 ## Common mistakes
 
 - Calling a sync library method inside an async request path.

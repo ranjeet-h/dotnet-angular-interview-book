@@ -227,6 +227,20 @@ Run it inside a transaction and check the row count. Record who ran it and why.
 **Follow-ups:**
 - What if the client is shouting for it now?
 
+### Q7. The data is wrong for some customers, but nothing is down. Is it an incident?
+
+**Say this first:** Yes. Wrong data can be worse than an outage, because it spreads.
+
+<details>
+<summary>Deeper answer</summary>
+
+I stop the source first, for example by pausing the job or turning off the feature. Then I find the affected rows and keep a copy. Only then do I repair, with a reviewed script. Finance or the client may need to know.
+
+</details>
+
+**Follow-ups:**
+- Would you restore a backup over production?
+
 ## Common mistakes
 
 - Debugging for an hour before rolling back.

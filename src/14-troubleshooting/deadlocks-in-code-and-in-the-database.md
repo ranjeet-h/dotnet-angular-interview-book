@@ -249,6 +249,31 @@ Use a private readonly object. .NET 9 also has a `Lock` type for this.
 **Follow-ups:**
 - Can `lock` work across two servers?
 
+### Q7. A deadlock appears only in one stored procedure that reads and then updates. Why?
+
+**Say this first:** Two sessions read with shared locks and both try to upgrade. Neither can.
+
+<details>
+<summary>Deeper answer</summary>
+
+This happens under `REPEATABLE READ` or `SERIALIZABLE`, where read locks are held until commit. Take `UPDLOCK` on the first read, or do the check inside one `UPDATE`. .NET's `TransactionScope` uses `Serializable` by default, which surprises many teams.
+
+```csharp
+// Set the level on purpose, and let the scope flow across await.
+var options = new TransactionOptions { IsolationLevel = IsolationLevel.ReadCommitted };
+using (var scope = new TransactionScope(TransactionScopeOption.Required, options,
+           TransactionScopeAsyncFlowOption.Enabled))
+{
+    await repository.TransferAsync(fromId, toId, amount);
+    scope.Complete();
+}
+```
+
+</details>
+
+**Follow-ups:**
+- What happens if you do not call `Complete`?
+
 ## Common mistakes
 
 - Updating tables in a different order in two stored procedures.

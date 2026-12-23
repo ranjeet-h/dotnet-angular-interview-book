@@ -180,6 +180,14 @@ await this.connection.start();
 
 Show a message at once as "sending". Mark it sent when the server returns its number.
 
+### Sending files and images
+
+Do not send file bytes through the hub. The client uploads to Blob Storage with a short-lived link. Then it sends a message that holds only the file ID. The server checks that the sender owns that file.
+
+### If the interviewer asks for .NET Framework 4.6.1
+
+Use ASP.NET SignalR 2 with its own client library. It is not compatible with the ASP.NET Core SignalR client. Redis or Service Bus backplanes exist for scale-out.
+
 ## What can fail
 
 - **Connection drops:** reconnect, then fetch missed messages.
@@ -299,6 +307,20 @@ The access pattern is simple: by conversation and number. A key-value or wide-co
 
 **Follow-ups:**
 - What would you lose?
+
+### Q8. A user has a phone and a laptop. How do both stay in step?
+
+**Say this first:** Both get the push, and both fetch missed messages by sequence number.
+
+<details>
+<summary>Deeper answer</summary>
+
+SignalR's `Clients.User` reaches every connection of one user. The read position is stored on the server, so reading on one device clears the badge on the other.
+
+</details>
+
+**Follow-ups:**
+- How do you push the read update to the other device?
 
 ## Common mistakes
 
